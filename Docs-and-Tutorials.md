@@ -10,3 +10,6 @@ Tutorials
 - [Developing RESTful iOS Apps with RestKit](http://mobile.tutsplus.com/tutorials/iphone/restkit_ios-sdk/)
 - [iOS SDK: Advanced RestKit Development](http://mobile.tutsplus.com/tutorials/iphone/advanced-restkit-development_iphone-sdk/).
 
+Presentations
+=========
+- Peter Marks' [RestKit presentation](http://petermarks.info/2011/07/27/my-presentation-on-restkit/) for the Portland [CocoaHeads Group](http://cocoaheads.org/us/PortlandOregon/index.html).
