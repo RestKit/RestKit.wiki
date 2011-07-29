@@ -5,7 +5,7 @@ Purpose: This is recipe is used to create a glue object (with attributes) that c
 
 For example, a person may belong to a variety of social organizations, which in turn have many members. So you have a Core Data model for `Person` and another model for `Organization` with a many-to-many relationship between them.  But what happens when you want to stick some attributes in there to describe each of those relationships.  An example might be an attribute for a person's title or role within an organization (i.e. "President", "Social Coordinator").  These attributes don't really belong in the `Organization` model, nor on the `Person model`.  In such cases, I'll use a third entity, `Position`.  `Position` will have one `Person` and one `Organization` relationship defined.  Modeling that in Core Data is easy enough, but how do you handle this in RestKit's mapping system?
 
-In for the following recipe, we will show how to map a `SLFCommitteePosition` glue object that connects a `SLFLegislator` to a `SLFCommittee`.  A legislator will sit on many committees, which in turn have many other members who have differing roles and responsibilities.
+In the following recipe, we will show how to map a `SLFCommitteePosition` glue object that connects a `SLFLegislator` to a `SLFCommittee`.  A legislator will sit on many committees, which in turn have many other members who have differing roles and responsibilities.
 
 The JSON for the committee looks like this (truncated for legibility):
     
