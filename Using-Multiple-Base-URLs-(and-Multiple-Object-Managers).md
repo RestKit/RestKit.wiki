@@ -3,7 +3,7 @@ Using Multiple Base URLs (and Multiple Object Managers)
 
 Sometimes your application needs to access more than one REST web service to accumulate all the data you need.  You may be tempted to alter the shared object manager's client BaseURL whenever you're loading data from different servers.  However, each time you change the client, RestKit must reestablish network reachability, which takes time.  Moreover, you may also introduce additional more serious problems in other application threads when the expected base URL suddenly changes for the shared object manager and client.  Thankfully, RestKit's developers have included another mechanism to satisfy the need for loading data from multiple servers.  So, don't change your main object manager's BaseURL ... simply create another object manager and suffer no side-effects!  If you create this second object manager relatively early in the life cycle of your application, it can establish reachability earlier, perhaps avoiding an otherwise delayed response to your subsequent queries.
 
-The first object manager you create will be the shared singleton RestKit uses by default.  But by creating additional object managers, you can pull from their BaseURLs as needed, just be sure to retain these new managers.  The following snippet comes from Andras Hatvani:
+The first object manager you create will be the shared singleton RestKit uses by default.  But by creating additional object managers, you can pull from their BaseURLs as needed, just be sure to retain these new managers.  The following snippet comes from Andras Hatvani (@andrashatvani):
 
 
 ```objective-c
