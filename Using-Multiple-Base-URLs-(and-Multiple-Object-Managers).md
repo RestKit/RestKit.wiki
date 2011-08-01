@@ -15,3 +15,25 @@ The first object manager you create will be the shared singleton RestKit uses by
 
 Depending on your application, you may want to put this second object manager in a more accessible place, like a retained property on the AppDelegate, so that it's easy to pull from as needed.
 
+In the event that you need to differentiate between the results from your two (or more) object managers, simply set an identifier in the userData for the queries.  From Blake Watters (@blakewatters):
+
+```objective-c
+- (void)someAction(id)sender {
+	// .......
+	RKObjectLoader* loader = [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/whatever" delegate:self];
+	loader.userData = @"foursquare";
+	// or do this, if you need a number instead of a string
+	loader.userData = [NSNumber numberWithInt:1234];
+	// .......
+}
+
+//Then when the delegate comes back you can cast it into a string or number as appropriate:
+- (void)objectLoader:(RKObjectLoader*)objectLoader didLoadObjects:(NSArray*)objects {
+	// .......
+	 NSString* source = (NSString*) objectLoader.userData;
+	// or, if you did the NSNumber instead:
+	 NSNumber* source = (NSNumber*) objectLoader.userData;
+	// .......
+}
+```
+
