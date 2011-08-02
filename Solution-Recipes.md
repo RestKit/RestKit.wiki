@@ -10,4 +10,4 @@
   - *Topics covered:* `Core Data`, `RKClient`, `BaseURL`.
 
 ## Core Data
-1. **[[Sequencing Issue with Core Data Relationships]**
+1. **[[Sequencing Issue with Core Data Relationships]]**
