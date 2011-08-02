@@ -3,19 +3,25 @@ As of version 0.9.3, there is a sequencing issue with the Core Data relationship
 This issue will be fixed in 0.9.4, but for now you can work around it by adding the following snippet to **RKManagedObjectLoader.m**:
 
 ```objc
-// Add `NSMutableArray* _managedObjectMappings;` to ivars and init + dealloc
+// Add NSMutableArray* _managedObjects; to the ivars
 - (void)objectMapper:(RKObjectMapper*)objectMapper didMapFromObject:(id)sourceObject toObject:(id)destinationObject atKeyPath:(NSString*)keyPath usingMapping:(RKObjectMapping*)objectMapping {
     if ([objectMapping isKindOfClass:[RKManagedObjectMapping class]]) {
-        [_managedObjectMappings addObject:objectMapping];
+        if (nil == _managedObjects) {
+            _managedObjects = [NSMutableArray new];
+        }
+        [_managedObjects addObject:destinationObject];
     }    
 }
 
 - (void)objectMapperDidFinishMapping:(RKObjectMapper*)objectMapper {
-    for (RKManagedObjectMapping* objectMapping in _managedObjectMappings) {
-        NSDictionary* relationshipsAndPrimaryKeyAttributes = [(RKManagedObjectMapping*)self.objectMapping relationshipsAndPrimaryKeyAttributes];
+    RKObjectManager* manager = [RKObjectManager sharedManager];
+    
+    for (NSManagedObject* object in _managedObjects) {
+        RKManagedObjectMapping* objectMapping = (RKManagedObjectMapping *)[manager.mappingProvider objectMappingForClass:[object class]];
+        NSDictionary* relationshipsAndPrimaryKeyAttributes = [objectMapping relationshipsAndPrimaryKeyAttributes];
         for (NSString* relationshipName in relationshipsAndPrimaryKeyAttributes) {
             NSString* primaryKeyAttribute = [relationshipsAndPrimaryKeyAttributes objectForKey:relationshipName];
-            RKObjectRelationshipMapping* relationshipMapping = [self.objectMapping mappingForKeyPath:relationshipName];
+            RKObjectRelationshipMapping* relationshipMapping = [objectMapping mappingForKeyPath:relationshipName];
             id<RKObjectMappingDefinition> mapping = relationshipMapping.mapping;
             if (! [mapping isKindOfClass:[RKObjectMapping class]]) {
                 RKLogWarning(@"Can only connect relationships for RKObjectMapping relationships. Found %@: Skipping...", NSStringFromClass([mapping class]));
@@ -27,12 +33,13 @@ This issue will be fixed in 0.9.4, but for now you can work around it by adding 
             NSAssert([relationshipMapping.mapping isKindOfClass:[RKManagedObjectMapping class]], @"Can only connect RKManagedObjectMapping relationships");
             NSString* primaryKeyAttributeOfRelatedObject = [(RKManagedObjectMapping*)objectMapping primaryKeyAttribute];
             NSAssert(primaryKeyAttributeOfRelatedObject, @"Cannot connect relationship: mapping for %@ has no primary key attribute specified", NSStringFromClass(objectMapping.objectClass));
-            id valueOfLocalPrimaryKeyAttribute = [self.targetObject valueForKey:primaryKeyAttribute];
+            id valueOfLocalPrimaryKeyAttribute = [object valueForKey:primaryKeyAttribute];
             if (valueOfLocalPrimaryKeyAttribute) {
                 id relatedObject = [objectMapping.objectClass findFirstByAttribute:primaryKeyAttributeOfRelatedObject withValue:valueOfLocalPrimaryKeyAttribute];
-                [self.targetObject setValue:relatedObject forKey:relationshipName];
+                [object setValue:relatedObject forKey:relationshipName];
             }
         }
-    }
+    }        
+    
 }
 ```
