@@ -8,3 +8,6 @@
 
 1. **[[Using Multiple Base URLs (and Multiple Object Managers)]]**
   - *Topics covered:* `Core Data`, `RKClient`, `BaseURL`.
+
+## Core Data
+1. **[[Sequencing Issue with Core Data Relationships]**
