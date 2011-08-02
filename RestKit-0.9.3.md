@@ -1,4 +1,3 @@
-
 # RestKit v0.9.3
 Released: **08/02/2011**  
 [Download Now](https://github.com/RestKit/RestKit/tarball/0.9.3)
@@ -19,6 +18,7 @@ The full details of all features and fixes present in the release are available 
 * [0.9.3 Milestone](https://github.com/RestKit/RestKit/issues?milestone=5&state=closed)
 * [Comparison to 0.9.2](https://github.com/RestKit/RestKit/compare/0.9.2...0.9.3)
 * [Browse 0.9.3 Sources](https://github.com/RestKit/RestKit/tree/0.9.3)
+* [API Docs](http://restkit.org/api/0.9.3/)
 
 ## Feature Highlights
 * [Object Mapping 2.0](https://github.com/RestKit/RestKit/wiki/Object-mapping)
