@@ -12,3 +12,6 @@
 ## Developer Documentation
 * [[Running & Writing Specs]]
 * [[Authoring Documentation]]
+
+## Version History
+* [[RestKit 0.9.3]] - Release August 2, 2011
