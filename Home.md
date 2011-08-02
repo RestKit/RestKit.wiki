@@ -1,9 +1,9 @@
 # RestKit Wiki
 
-## Features
+## Features & Design
 * [[Object Mapping]]
 
-## Links
+## Support & Community
 * [[Solution Recipes]]
 * [[Docs and Tutorials]]
 * [RestKit's Google Group](https://groups.google.com/forum/#!forum/restkit)
