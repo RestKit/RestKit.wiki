@@ -14,4 +14,4 @@
 * [[Authoring Documentation]]
 
 ## Version History
-* [[RestKit 0.9.3]] - Release August 2, 2011
+* [[RestKit 0.9.3]] - Released August 2, 2011
