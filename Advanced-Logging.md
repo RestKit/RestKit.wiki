@@ -5,7 +5,7 @@ Description will go here.
 Some examples of AppLogging will go here
 
 ## A Word of Caution
-The new logging feature in RestKit is quite powerful, and can bring a new level of logging utility to your application, far beyond what NSLog() will get you.  Such power, however, must be used with a bit of caution.  It's very tempting to simply run a find/replace of `NSLog()` for `RKLogDebug()`.  The syntax of `RKLogDebug`/`RKLogInfo`/`RKLogError` (and so on) is fully compatible with 1NSLog()1, so what's the harm?  *Us*. What I mean to say is that if we were all extremely diligent coders, and were never lazy with brackets, we'd never see any issue.  But, honestly, the reason why *I* (@grgcombs) am writing up this little addendum is because I'm far from perfect and often too lazy for my own good.  Let me show you what I mean with some junky code I had lying around (in wait):
+The new logging feature in RestKit is quite powerful, and can bring a new level of logging utility to your application, far beyond what NSLog() will get you.  Such power, however, must be used with a bit of caution.  It's very tempting to simply run a find/replace of `NSLog()` for `RKLogDebug()`.  The syntax of `RKLogDebug`/`RKLogInfo`/`RKLogError` (and so on) is fully compatible with `NSLog()`, so what's the harm?  *Us*. What I mean to say is that if we were all extremely diligent coders, and were never lazy with brackets, we'd never see any issue.  But, honestly, the reason why *I* (@grgcombs) am writing up this little addendum is because I'm far from perfect and often too lazy for my own good.  Let me show you what I mean with some junky code I had lying around (in wait):
 
 ```objective-c
 // just open the url, don't bother checking for network access
