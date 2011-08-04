@@ -11,3 +11,6 @@
 
 ## Core Data
 1. **[[Sequencing Issue with Core Data Relationships]]**
+
+## Advanced Logging
+1. **[[Advanced Logging]]**
