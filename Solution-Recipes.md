@@ -11,6 +11,7 @@
 
 ## Core Data
 1. **[[Sequencing Issue with Core Data Relationships]]**
+1. **[[Reset to a Factory Fresh Persistent Store]]**
 
 ## Advanced Logging
 1. **[[Advanced Logging]]**
