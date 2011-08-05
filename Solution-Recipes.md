@@ -12,7 +12,7 @@
 1. **[[Reset to a Factory Fresh Persistent Store]]**
 
 ## GET/POST/PUT/DELETE
-1. **[[Posting Data Objects with RestKit]]**
+1. **[[Posting Data Objects]]**
 
 ## Advanced Logging
 1. **[[Advanced Logging]]**
