@@ -542,8 +542,8 @@ type of mapping definition:
 ```json
 RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class]];
 [mapping mapKeyOfNestedDictionaryToAttribute:@"username"];
-[mapping mapFromKeyPath:@"(username).email" toAttribute:@"email"];
-[mapping mapFromKeyPath:@"(username).favoriteAnimal" toAttribute:@"favoriteAnimal"];
+[mapping mapFromKeyPath:@"(username).email" toAttribute:"email"];
+[mapping mapFromKeyPath:@"(username).favoriteAnimal" toAttribute:"favoriteAnimal"];
 ```
 
 What happens with this type of object mapping is that when applied against a dictionary of data,
