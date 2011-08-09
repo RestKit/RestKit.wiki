@@ -65,3 +65,5 @@ So, let this be a lesson to all of you... don't be lazy.  All it takes is an ext
 ```
 
 The difference is subtle, but the importance warrants some extra caution.  Do a `Find All` of `NSLog()` on your projects.  My guess is you've got at least one or two of these little monsters creeping around too.
+
+**UPDATED** - This issue is likely cured with some recent modifications to the logging system.  I'll keep this here for now, though, as it's still valid advice (to use brackets on if/else/etc) when using any kind of `#define` posing as a function ... a condition may be present elsewhere that results in the omission of the statement, as it I noted previously.
