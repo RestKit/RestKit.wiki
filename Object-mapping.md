@@ -4,27 +4,15 @@ This document details the design of object mapping in RestKit as of version 0.9.
 
 ## Object Mapping Overview
 
-RestKit's key differentiating feature from other HTTP toolkits in the iOS space is the
-tightly integrated support for object mapping. Object mapping is the process of taking a representation
-of data in one format and transforming it into another form. This mechanism is used extensively within 
-RestKit to streamline the serialization and deserialization of resources exchanged with a remote
-backend application server via HTTP. Object mapping operations are performed when you load a remote 
-resource via an instance of `RKObjectManager` and when a local object is sent to the backend for processing. 
+RestKit's key differentiating feature from other HTTP toolkits in the iOS space is the tightly integrated support for object mapping. Object mapping is the process of taking a representation of data in one format and transforming it into another form. This mechanism is used extensively within RestKit to streamline the serialization and deserialization of resources exchanged with a remote backend application server via HTTP. Object mapping operations are performed when you load a remote resource via an instance of `RKObjectManager` and when a local object is sent to the backend for processing. 
 
 ### Key-Value Coding
 
-Object mapping is built on top of the key-value coding pattern that permeates the Cocoa frameworks. KVC is a mechanism
-for expressing read and write operations on an object graph in terms of simple strings. RestKit relies on KVC to identify
-mappable content within a parsed response body and dynamically update the attributes and relationships of your local domain
-objects with the appropriate content. An understanding of key-value coding is essential to fully understand and leverage the
-capabilities of the RestKit framework. Before diving into the details of RestKit's object mapping system, be sure to get a firm
-grasp on KVC.
+Object mapping is built on top of the key-value coding pattern that permeates the Cocoa frameworks. KVC is a mechanism for expressing read and write operations on an object graph in terms of simple strings. RestKit relies on KVC to identify mappable content within a parsed response body and dynamically update the attributes and relationships of your local domain objects with the appropriate content. An understanding of key-value coding is essential to fully understand and leverage the capabilities of the RestKit framework. Before diving into the details of RestKit's object mapping system, be sure to get a firm grasp on KVC.
 
 ## Object Mapping by Example
 
-To understand the object mapping subsystem of RestKit, let's consider an example. Imagine that we are building an app 
-that loads a collection of news articles from a remote system. Each article has a title, a body,
-an author, and a publication date. We expect our JSON to come back something like this:
+To understand the object mapping subsystem of RestKit, let's consider an example. Imagine that we are building an app that loads a collection of news articles from a remote system. Each article has a title, a body, an author, and a publication date. We expect our JSON to come back something like this:
 
 ```json
 { "articles": [
@@ -53,14 +41,10 @@ class to hold this data that looks like the following:
 @end
 ```
 
-Our goal is to leverage RestKit's object mapping capabilities to turn the above JSON into an array of Article instances. To make
-this happen, we must first become familiar with a few RestKit classes:
+Our goal is to leverage RestKit's object mapping capabilities to turn the above JSON into an array of Article instances. To make this happen, we must first become familiar with a few RestKit classes:
 
-1. **RKObjectMapping**: An object mapping defines the rules for transforming a parsed data payload into a local domain object. 
-Each object mapping is composed of a collection of attribute and relationship mappings that define how to transform key paths in the 
-source data into properties on the local object.
-1. **RKObjectMappingProvider**: The object mapping provider defines the rules for what key paths in a loaded set of data correspond to
-an object mapping.
+1. **RKObjectMapping**: An object mapping defines the rules for transforming a parsed data payload into a local domain object. Each object mapping is composed of a collection of attribute and relationship mappings that define how to transform key paths in the source data into properties on the local object.
+1. **RKObjectMappingProvider**: The object mapping provider defines the rules for what key paths in a loaded set of data correspond to an object mapping.
 
 Let's take a look at how we would configure RestKit to perform this operation:
 
@@ -74,10 +58,8 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
 [[RKObjectManager sharedManager].mappingProvider setMapping:articleMapping forKeyPath:@"articles"];
 ```
 
-Let's consider what we've done here. In the first line, we created an instance of `RKObjectMapping` defining a mapping
-for the `Article` class. We then configured the mapping to define rules for transforming data within the parsed payload to attributes
-on an instance of `Article`. Finally, we instructed the mapping provider to use `articleMapping` whenever it encounters data at the `@"articles"`
-key path. 
+Let's consider what we've done here. In the first line, we created an instance of `RKObjectMapping` defining a mapping for the `Article` class. We then configured the mapping to define rules for transforming data within the parsed payload to attributes on an instance of `Article`. Finally, we instructed the mapping provider to use `articleMapping` whenever it encounters data at the `@"articles"` key path. 
+
 
 Now that we have configured our object mapping, we can load this collection:
 
@@ -94,15 +76,9 @@ Now that we have configured our object mapping, we can load this collection:
 Recall the importance of key-value coding to the process. When we loaded the example JSON above via RestKit with the articleMapping configuration in
 place, the following things happened:
 
-1. RestKit created an instance of `RKObjectMapper` with the parsed JSON payload and the mapping provider. The mapper is responsible for figuring
-out how to map an opaque collection of potentially mappable data.
-1. The `RKObjectMapper` instance asked the mapping provider for a list of mappable key paths. Each key path was evaluated against the parsed
-payload using valueForKeyPath:. Since we configured a mapping for the `@"articles"` key path, RestKit invoked `valueForKeyPath:@"articles"` on the
-parsed data and found the mappable data.
-1. RestKit now knows that there is interesting data in the payload that needs to be mapped. `RKObjectMapper` notes that the mappable data is an array
-and iterates over the collection, mapping each dictionary within the array in turn. An instance of RKObjectMappingOperation is created for each element
-in the array. Each mapping operation targets one of dictionaries contained in the array returned from the `@"articles"` key path. For the example above, this
-means that we would generate two object mapping operations:
+1. RestKit created an instance of `RKObjectMapper` with the parsed JSON payload and the mapping provider. The mapper is responsible for figuring out how to map an opaque collection of potentially mappable data.
+1. The `RKObjectMapper` instance asked the mapping provider for a list of mappable key paths. Each key path was evaluated against the parsed payload using valueForKeyPath:. Since we configured a mapping for the `@"articles"` key path, RestKit invoked `valueForKeyPath:@"articles"` on the parsed data and found the mappable data.
+1. RestKit now knows that there is interesting data in the payload that needs to be mapped. `RKObjectMapper` notes that the mappable data is an array and iterates over the collection, mapping each dictionary within the array in turn. An instance of RKObjectMappingOperation is created for each element in the array. Each mapping operation targets one of dictionaries contained in the array returned from the `@"articles"` key path. For the example above, this means that we would generate two object mapping operations:
 
 ```json
 // This dictionary will processed in one mapping operation
@@ -119,35 +95,17 @@ means that we would generate two object mapping operations:
   "publication_date": "9/4/2011"
 }
 ```
+4. Once the object mapping operation takes over, a new set of KVC key paths is examined. The attribute mappings we defined via the calls to `mapKeyPath:toAttribute:` are now evaluated against the dictionary. RestKit will invoke `valueForKeyPath:@"title"`, `valueForKeyPath:@"body"`, `valueForKeyPath:@"author"`, and `valueForKeyPath:@"publication_date"` against the dictionary to determine if there is any data available for mapping. If any data is found, it will set the data on the target object by invoking `setValue:forKeyPath:`. In the above example, RestKit will find the data for the title via `valueForKeyPath:@"title"` and then set the title attribute of our Article object to "RestKit Object Mapping Intro" and "RestKit 1.0 Released", respectively. This process is repeated for all the attributes and relationships defined in the object mapping. It is worth noting that although the key paths are often symmetrical between the source and destination objects (i.e. mapping a title to a title), they do not have to be and you can store your data in more logical or idiomatic names as appropriate (i.e. we mapped `publication_date` to `publicationDate` so that it fits better with Cocoa naming conventions).
 
-1. Once the object mapping operation takes over, a new set of KVC key paths is examined. The attribute mappings we defined via the calls to
-`mapKeyPath:toAttribute:` are now evaluated against the dictionary. RestKit will invoke `valueForKeyPath:@"title"`, `valueForKeyPath:@"body"`,
-`valueForKeyPath:@"author"`, and `valueForKeyPath:@"publication_date"` against the dictionary to determine if there is any data available for
-mapping. If any data is found, it will set the data on the target object by invoking `setValue:forKeyPath:`. In the above example, RestKit will
-find the data for the title via `valueForKeyPath:@"title"` and then set the title attribute of our Article object to 
-"RestKit Object Mapping Intro" and "RestKit 1.0 Released", respectively. This process is repeated for all the attributes and relationships
-defined in the object mapping. It is worth noting that although the key paths are often symmetrical between the source and destination objects
-(i.e. mapping a title to a title), they do not have to be and you can store your data in more logical or idiomatic names as appropriate (i.e. 
-we mapped `publication_date` to `publicationDate` so that it fits better with Cocoa naming conventions).
-
-From this example, it should now be clear that object mapping can be thought of as a declarative, key-value coding chainsaw for your JSON/XML
-data.  We have declared that any time data is found underneath the `@"articles"` keyPath, it should be processed using the `articleMapping` and thus
-transformed into one or more instances of the `Article` class. Once mappable data is found, we have declared that values existing at a given source
-key path should be assigned to the target object at the destination key path. This is the fundamental trick of object mapping and all other features
-are built upon this foundation.
+From this example, it should now be clear that object mapping can be thought of as a declarative, key-value coding chainsaw for your JSON/XML data.  We have declared that any time data is found underneath the `@"articles"` keyPath, it should be processed using the `articleMapping` and thus transformed into one or more instances of the `Article` class. Once mappable data is found, we have declared that values existing at a given source key path should be assigned to the target object at the destination key path. This is the fundamental trick of object mapping and all other features are built upon this foundation.
 
 ## Object Mapping Fundamentals
 
-Now that we have established a foundation for the basics of object mapping, we can explore the remaining portions of the system. We'll examine
-various use-cases of object mapping in turn with brief discussion and code samples.
+Now that we have established a foundation for the basics of object mapping, we can explore the remaining portions of the system. We'll examine various use-cases of object mapping in turn with brief discussion and code samples.
 
 ### Type Transformation
 
-One of the notable features of object mapping is that it infers a great deal of information about your intentions by leveraging the dynamic
-features of the Objective-C runtime. RestKit will examine the source and destination types of your attribute at mapping time and perform a
-variety of type transformations for you. This feature eliminates a great deal of glue code that you would otherwise have to write if you
-were assigning a parsed data structure to your object model manually. The following table enumerates a number of available transformations 
-from a source type to a destination type that are automatically applied when you define an attribute mapping:
+One of the notable features of object mapping is that it infers a great deal of information about your intentions by leveraging the dynamic features of the Objective-C runtime. RestKit will examine the source and destination types of your attribute at mapping time and perform a variety of type transformations for you. This feature eliminates a great deal of glue code that you would otherwise have to write if you were assigning a parsed data structure to your object model manually. The following table enumerates a number of available transformations from a source type to a destination type that are automatically applied when you define an attribute mapping:
 
 <table>
     <tr style="font-weight: bold;">
@@ -173,7 +131,7 @@ from a source type to a destination type that are automatically applied when you
     <tr>
         <td>NSString</td>
         <td>NSNumber</td>
-        <td>NSString values are mapped to NSNumber properties via <pre><code>[NSNumber numberWithDouble:[(NSString*)value doubleValue]]</pre></code></td>
+        <td>NSString values are mapped to NSNumber properties via <pre><code>[NSNumber numberWithDouble:[(NSString*)value doubleValue] ]</pre></code></td>
     </tr>
     <tr>
         <td>NSString containing YES, NO, true, false, t, f</td>
@@ -193,7 +151,7 @@ from a source type to a destination type that are automatically applied when you
     <tr>
         <td>NSNumber</td>
         <td>NSDate</td>
-        <td>NSNumber values are mapped to NSDate properties via <pre><code>[NSDate dateWithTimeIntervalSince1970:[(NSNumber*)value intValue]]</pre></code></td>
+        <td>NSNumber values are mapped to NSDate properties via <pre><code>[NSDate dateWithTimeIntervalSince1970:[(NSNumber*)value intValue] ]</pre></code></td>
     </tr>
     <tr>
         <td>NSCFBoolean</td>
@@ -243,6 +201,7 @@ to represent this nested dictionary as a new type in our object model -- the Aut
 
 We also need to change `author` property type in `Article` from `NSString*` to `Author*`:
 
+
 ```objc
 @interface Article : NSObject
     @property (nonatomic, retain) NSString* title;
@@ -256,12 +215,12 @@ Now we just need to configure RestKit to map the data appropriately. Let's exten
 
 ```objc
 // Create our new Author mapping
-RKObjectMapping* authorMapping = [RKObjectMapping mappingForClass:[Author class]];
+RKObjectMapping* authorMapping = [RKObjectMapping mappingForClass:[Author class] ];
 // NOTE: When your source and destination key paths are symmetrical, you can use mapAttributes: as a shortcut
 [authorMapping mapAttributes:@"name", @"email", nil];
 
 // Now configure the Article mapping
-RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class]];
+RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
 [articleMapping mapKeyPath:@"author" toAttribute:@"author"];
@@ -292,11 +251,11 @@ options for configuring serialization that are best understood through code:
 
 ```objc
 // Configure a serialization mapping for our Article class. We want to send back title, body, and publicationDate
-RKObjectMapping* articleSerializationMapping = [RKObjectMapping mappingForClass:[NSMutableDictionary class]];
+RKObjectMapping* articleSerializationMapping = [RKObjectMapping mappingForClass:[NSMutableDictionary class] ];
 [articleSerializationMapping mapAttributes:@"name", @"body", @"publicationDate", nil];
 
 // Now register the mapping with the provider
-[[RKObjectManager sharedManager].mappingProvider setSerializationMapping:articleSerializationMapping forClass:[Article class]];
+[[RKObjectManager sharedManager].mappingProvider setSerializationMapping:articleSerializationMapping forClass:[Article class] ];
 ```
 
 We have now built an object mapping that can take our local `Article` objects and turn them back into `NSMutableDictionary` instances and 
@@ -346,7 +305,7 @@ understands and recognizes this relationship between our mappings and provides s
 
 ```objc
 // Our familiar articlesMapping from earlier
-RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class]];
+RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
 [articleMapping mapKeyPath:@"author" toAttribute:@"author"];
@@ -355,7 +314,7 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
 // Build a serialization mapping by inverting our object mapping. Includes attributes and relationships
 RKObjectMapping* articleSerializationMapping = [articleMapping inverseMapping];
 // You can customize the mapping here as necessary -- adding/removing mappings
-[[RKObjectManager sharedManager].mappingProvider setSerializationMapping:articleSerializationMapping forClass:[Article class]]; 
+[[RKObjectManager sharedManager].mappingProvider setSerializationMapping:articleSerializationMapping forClass:[Article class] ]; 
 ```
     
 ### Mapping without KVC
@@ -384,7 +343,7 @@ our mappings much the same, but a slight difference in the registration with the
 
 ```objc
 // Our familiar articlesMapping from earlier
-RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class]];
+RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
 [articleMapping mapKeyPath:@"author" toAttribute:@"author"];
@@ -399,7 +358,7 @@ we'd load this array of `Article` objects:
 
 ```objc
 - (void)loadArticlesWithoutKVC {
-    RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class]];
+    RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class] ];
     [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/articles" objectMapping:articleMapping delegate:self];
 }
 
@@ -429,7 +388,7 @@ We have configured a serialization mapping for the object and want to fetch our 
     query.pageNumber = [NSNumber numberWithInt:5];
     query.yearPublished = [NSNumber numberWithInt:2011];
     
-    RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class]];
+    RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class] ];
     [[RKObjectManager sharedManager] postObject:query mapResponseWith:articleMapping delegate:self];
 }
 ```
@@ -490,7 +449,7 @@ interface & implementation, then configure a managed object mapping:
 @end
 
 // Now for the object mappings
-RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class]];
+RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
@@ -540,10 +499,10 @@ exists as the key in a dictionary, rather than a value. We handle this by creati
 type of mapping definition:
 
 ```json
-RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class]];
+RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class] ];
 [mapping mapKeyOfNestedDictionaryToAttribute:@"username"];
-[mapping mapFromKeyPath:@"(username).email" toAttribute:@"email"];
-[mapping mapFromKeyPath:@"(username).favoriteAnimal" toAttribute:@"favoriteAnimal"];
+[mapping mapFromKeyPath:@"(username).email" toAttribute:"email"];
+[mapping mapFromKeyPath:@"(username).favoriteAnimal" toAttribute:"favoriteAnimal"];
 ```
 
 What happens with this type of object mapping is that when applied against a dictionary of data,
@@ -574,7 +533,7 @@ In these cases it is impossible for RestKit to automatically determine if the di
 a collection with dynamic attributes. In these cases, you must give RestKit a hint if you have a collection:
 
 ```json
-RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class]];
+RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class] ];
 mapping.forceCollectionMapping = YES;
 [mapping mapKeyOfNestedDictionaryToAttribute:@"username"];
 [mapping mapFromKeyPath:@"(username).email" toAttribute:"email"];
@@ -639,9 +598,9 @@ the appropriate destination mapping and class will be. Let's set it up:
 
 ```objc
 // Basic setup
-RKObjectMapping* boyMapping = [RKObjectMapping mappingForClass:[Boy class]];
+RKObjectMapping* boyMapping = [RKObjectMapping mappingForClass:[Boy class] ];
 [boyMapping mapAttributes:@"name", nil];
-RKObjectMapping* girlMapping = [RKObjectMapping mappingForClass:[Girl class]];
+RKObjectMapping* girlMapping = [RKObjectMapping mappingForClass:[Girl class] ];
 [girlMapping mapAttributes:@"name", nil];
 RKObjectDynamicMapping* dynamicMapping = [RKObjectDynamicMapping dynamicMapping];
 [boyMapping mapKeyPath:@"friends" toRelationship:@"friends" withMapping:dynamicMapping];
@@ -805,7 +764,7 @@ of the parser classes is utilized to configure the registry appropriately. For J
 ### Configuring an Object Mapping
 ```objc
 // In this use-case Article is a vanilla NSObject with properties
-RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[Article class]];
+RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[Article class] ];
 
 // Add an attribute mapping to the object mapping directly
 RKObjectAttributeMapping* titleMapping = [RKObjectAttributeMapping mappingFromKeyPath:@"title" toKeyPath:@"title"];
@@ -817,7 +776,7 @@ RKObjectAttributeMapping* titleMapping = [RKObjectAttributeMapping mappingFromKe
 [mapping mapKeyPathsToAttributes:@"some.keyPath", @"targetAttribute1", @"another.keyPath", @"targetAttribute2", nil];
 
 // Configure relationship mappings
-RKObjectMapping* commentMapping = [[RKObjectManager sharedManager] objectMappingForClass:[Comment class]];
+RKObjectMapping* commentMapping = [[RKObjectManager sharedManager] objectMappingForClass:[Comment class] ];
 // Direct configuration of instances
 RKObjectRelationshipMapping* articleCommentsMapping = [RKObjectRelationshipMapping mappingFromKeyPath:@"comments" toKeyPath:@"comments" withMapping:commentMapping];
 [mapping addRelationshipMapping:articleCommentsMapping];
@@ -840,7 +799,7 @@ RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:@"http://re
 RKManagedObjectStore* objectStore = [RKManagedObjectStore objectStoreWithStoreFilename:@"MyApp.sqlite"];
 objectManager.objectStore = objectStore;
 
-RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class]];
+RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
@@ -851,7 +810,7 @@ articleMapping.primaryKeyAttribute = @"articleID";
 ### Loading Using KeyPath Mapping Lookup
 ```objc
 RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:@"http://restkit.org"];
-RKManagedObjectMapping* articleMapping = [RKObjectMapping objectMappingForClass:[Article class]];
+RKManagedObjectMapping* articleMapping = [RKObjectMapping objectMappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [objectManager.mappingProvider setMapping:articleMapping forKeyPath:@"articles"];
 
@@ -865,7 +824,7 @@ RKObjectLoader* loader = [RKObjectManager loadObjectsAtResourcePath:@"/articles"
 
 ### Load using an explicit mapping
 ```objc
-RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class]];
+RKObjectMapping* articleMapping = [[RKObjectManager sharedManager].mappingProvider objectMappingForClass:[Article class] ];
 [RKObjectManager loadObjectsAtResourcePath:@"/objects" objectMapping:articleMapping delegate:self];
 ```
 
@@ -897,7 +856,7 @@ RKUser* user = [User new];
 user.firstName = @"Blake";
 user.lastName = @"Watters";
 
-RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[NSDictionary class]];
+RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[NSDictionary class] ];
 [mapping mapAttributes:@"firstName", @"lastName", nil];
 
 RKObjectSerializer* serializer = [RKObjectSerializer serializerWithObject:object mapping:serializationMapping];
