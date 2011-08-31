@@ -1,4 +1,11 @@
-# RestKit Wiki
+# Welcome to the RestKit Wiki
+
+RestKit is a framework for iOS and Mac OS X providing network access to RESTful HTTP web services, a powerful object mapping engine, and integration with Apple's Core Data framework for local persistence of objects existing in a remote backend system. 
+
+## Getting Started
+* [[Installing RestKit in Xcode 4.x]]
+* [[Tutorial: Introduction to RestKit]]
+* [API Documentation (master branch)](http://restkit.org/api/master/)
 
 ## Features & Design
 * [[Object Mapping]]
