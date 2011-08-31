@@ -207,12 +207,14 @@ To avoid littering code with these conventions and resource paths, RestKit offer
 are interpolated at run time. Routing is configured through the [RKObjectRouter](http://restkit.org/api/master/Classes/RKObjectRouter.html) class and every [RKObjectManager](http://restkit.org/api/master/Classes/RKObjectManager.html) has an instance of the
 router available via the [router property](http://restkit.org/api/master/Classes/RKObjectManager.html#//api/name/router). Let's take a look at how to configure routing for our Contact class:
     
+```objective-c
     // Grab the reference to the router from the manager
     RKObjectRouter *router = [RKObjectManager sharedManager].router;
     
     // Define a default resource path for all unspecified HTTP verbs
     [router routeClass:[Contact class] toResourcePath:@"/contacts/(identifier)"];
     [router routeClass:[Contact class] toResourcePath:@"/contacts" forMethod:RKRequestMethodPOST];
+```
 
 The notable piece in the configuration is the use of parentheses in the resource path for the default route. Within the parentheses you can specify any instance method on the class being configured and when RestKit generates a resource path for that object, the value returned will be interpolated into the string. This is a key-value coding key path embedded within the string. You can traverse relationships using the dot notation as well as specifying simple attribute access.
 
