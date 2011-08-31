@@ -121,7 +121,7 @@ transform data between objects. All object mappings are comprised of a source an
 
 To illustrate these points, let's imagine that our application has a lightweight contact concept containing a name, an e-mail address, and an identifier number. Let's imagine that this record lives on our remote server at `/contacts/1234`. The JSON looks like this:
 
-```json
+```javascript
     {'id': 1234,
      'name': 'Blake Watters',
      'company': 'Two Toasters'}
