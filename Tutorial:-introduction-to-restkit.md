@@ -60,15 +60,15 @@ Now that you have a client configured, you can send and process HTTP requests th
 
     - (void)sendRequests {
       // Perform a simple HTTP GET and call me back with the results
-      [[RKClient sharedClient] get:@"/foo.xml" delegate:self];
+      [ [RKClient sharedClient] get:@"/foo.xml" delegate:self];
 
       // Send a POST to a remote resource. The dictionary will be transparently
       // converted into a URL encoded representation and sent along as the request body
       NSDictionary* params = [NSDictionary dictionaryWithObject:@"RestKit" forKey:@"Sender"];
-      [[RKClient sharedClient] post:@"/other.json" params:params delegate:self];
+      [ [RKClient sharedClient] post:@"/other.json" params:params delegate:self];
 
       // DELETE a remote resource from the server
-      [[RKClient client] delete:@"/missing_resource.txt" delegate:self];
+      [ [RKClient client] delete:@"/missing_resource.txt" delegate:self];
     }
 
     - (void)request:(RKRequest*)request didLoadResponse:(RKResponse*)response {  
@@ -230,7 +230,7 @@ Now that we have configured routing, we can manipulate remote object representat
       joeBlow.company = @"Two Toasters";
 
       // POST to /contacts
-      [[RKObjectManager sharedManager] postObject:joeBlow delegate:self];
+      [ [RKObjectManager sharedManager] postObject:joeBlow delegate:self];
     }
 
     - (void)updateObject {
@@ -240,7 +240,7 @@ Now that we have configured routing, we can manipulate remote object representat
       blake.company = @"RestKit";
 
       // PUT to /contacts/1
-      [[RKObjectManager sharedManager] putObject:blake delegate:self];
+      [ [RKObjectManager sharedManager] putObject:blake delegate:self];
     }
 
     - (void)deleteObject {
@@ -248,7 +248,7 @@ Now that we have configured routing, we can manipulate remote object representat
       blake.identififer = [NSNumber numberWithInt:1];
 
       // DELETE to /contacts/1
-      [[RKObjectManager sharedManager] deleteObject:blake delegate:self];
+      [ [RKObjectManager sharedManager] deleteObject:blake delegate:self];
     }
 ```
 
@@ -301,7 +301,7 @@ Example:
     article.body = @"This is the body";
     
     // Send a POST to /articles to create the remote instance
-    [[RKObjectManager sharedManager] postObject:article delegate:self];
+    [ [RKObjectManager sharedManager] postObject:article delegate:self];
     
     // Now let's create a Comment on the Article
     Comment* comment = [Comment object];
@@ -309,10 +309,10 @@ Example:
     comment.body = @"This is the comment!";
     
     // Given Article has an ID of 1234, will send a POST to /articles/1234/comments to create the Comment
-    [[RKObjectManager sharedManager] postObject:comment delegate:self];
+    [ [RKObjectManager sharedManager] postObject:comment delegate:self];
     
     // Delete the Article. DELETE to /articles/1234
-    [[RKObjectManager sharedManager] deleteObject:comment delegate:self];
+    [ [RKObjectManager sharedManager] deleteObject:comment delegate:self];
 ```
     
 ## Conclusion
