@@ -1,6 +1,6 @@
 # RestKit Installation on Xcode 4.x as a Git Submodule
 
-This document describes the installation process for getting RestKit installed into an iOS project built using Xcode 4.x. 
+This document describes the installation process for getting RestKit installed into an iOS project built using Xcode 4.x. Please note that RestKit **requires** that your project build into the DerivedData directory. If you have trouble building or need to verify your DerivedData settings, please follow the instructions on the [[Installation Troubleshooting]] wiki page.
 
 ## Adding the Submodule
 We recommend using a Git submodule to manage your installation of RestKit. The first step to installation is to add the submodule to your project:
@@ -53,6 +53,8 @@ You have now completed installation of RestKit into your application. To verify 
 
 ```objc
 #import <RestKit/RestKit.h>
+// And if you are using Core Data...
+#import <RestKit/CoreData/CoreData.h>
 ```
 
 Build your project (⌘+B) and then switch to the Log Navigator view (⌘+7) and verify the build output. Your project should build cleanly without any issues. Congratulations! You have now successfully installed RestKit!
