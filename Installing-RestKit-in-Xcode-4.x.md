@@ -1,6 +1,6 @@
 # RestKit Installation on Xcode 4.x as a Git Submodule
 
-This document describes the installation process for getting RestKit installed into an iOS project built using Xcode 4.x. Please note that RestKit **requires** that your project build into the DerivedData directory. If you have trouble building or need to verify your DerivedData settings, please follow the instructions on the [[Installation Troubleshooting]] wiki page.
+This document describes the installation process for getting RestKit installed into an iOS project built using Xcode 4.x. If you have trouble building or running your app after completing the guide, please refer to the [[Installation Troubleshooting]] wiki page.
 
 ## Adding the Submodule
 We recommend using a Git submodule to manage your installation of RestKit. The first step to installation is to add the submodule to your project:
@@ -18,8 +18,13 @@ Now that you have cloned RestKit into your project, you need to let your project
 
 ## Configuring Your Target
 
-Now that your project is aware of RestKit, you need to configure a few settings and add some required Frameworks to your project's build configuration. Click on the top-most item in the Project Navigator to open the Project and Targets configuration pane. Then click on the **Build Settings** item and input "_other linker flags_" into the search text box in the top right of the main editing pane. Double click on the build Setting titled **Other Linker Flags**. A panel will pop-up prompting you to input the Linker Flags you wish to add. Input **-ObjC** and hit done.
+Now that your project is aware of RestKit, you need to configure a few settings and add some required Frameworks to your project's build configuration. Click on the top-most item in the Project Navigator to open the Project and Targets configuration pane. 
+
+Then click on the **Build Settings** item and input "_other linker flags_" into the search text box in the top right of the main editing pane. Double click on the build Setting titled **Other Linker Flags**. A panel will pop open prompting you to input the Linker Flags you wish to add. Input **-ObjC** and hit Done.
 ![Add Linker Flag](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Linker_Flag.png)
+
+After configuring the Linker Flag, clear the text from the search box and input "_header search path_". Double click on the build setting titled **Header Search Paths**. A panel will pop open prompting you to input the Header Search Path you wish to add. Input **"$(SOURCE_ROOT)/RestKit/Build"** and hit Done.
+![Add Header Search Path](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Header_Search_Path.png)
 
 Now click on the **Build Phases** tab and click the disclosure triangle next to the item titled **Target Dependencies**. A sheet will pop open asking you to select the target you want to add a dependency on. Click the **RestKit** aggregate target with the bullseye icon and hit the **Add** button.
 ![Add Target Dependency](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/04_Add_Target_Dependency.png)
