@@ -16,7 +16,7 @@ First and foremost, please don't take offense at any of this, it is intended to 
 
 - **Stay up to date**.  To the extent that you need submodules and third party libraries, make sure they're not dated.  As I mentioned previously, RestKit is under heavy development and we're always fixing (and occasionally breaking) things.  So do try to stay up on the master branch.  If you have several compiler warnings (or errors), make sure you address those to the extent that you can before sending off the project.
 
-- **Use the tools Steve gave you**.  If you are experiencing BAD_ACCESS or other memory related issues, use some of the memory debugging tools that you have available in Xcode, like Zombies.  Xcode 4 makes it very easy (once you find it) to turn on and off memory scramblers and retention checkers while debugging your app.
+- **Use the tools Steve gave you**.  If you are experiencing BAD_ACCESS or other memory related issues, use some of the memory debugging tools that you have available in Xcode, like Zombies.  Xcode 4 makes it very easy ([once you find it](http://blog.brechtel.us/blog/2011/03/19/xcode-thoughts/)) to turn on and off memory scramblers and retention checkers while debugging your app.
 
 - **Don't force it.**  Many times you are be trying too hard to do something, but is actually easier once you look around for the convenience methods ... So, instead of writing something like this:
 
