@@ -38,6 +38,14 @@ Xcode's indexing issues are seemingly aggravated by certain configurations. It i
 1. Eliminate recursive search paths. Do not use the **Recursive** checkbox when adding header, framework, or library search paths. Add multiple absolute paths to the directories that contain your needed headers or target a parent directory and import the headers using the full path.
 1. Enclose your import paths in quotes. As above, rather than adding a **Header Search Path** to `../Libraries/`, change it to `"$(SOURCE_ROOT)/../Libraries"`.
 
+### Solution: Build using LLVM
+
+If you are using the GCC compiler then switching to LLVM may alleviate your indexing issues.
+
+### Solution: Use Xcode 3.2 Project Format
+
+If your project is old, then you may eliminate some indexing weirdness by updating to the Xcode 3.2 format. This is done by by selecting the **View** > **Navigators** > **Project Navigator** menu item, then showing the Utilities in the right hand panel by selecting the **View** > **Utilities** > **Show Utilities** and clicking on your project in the Project navigator panel on the left of the Xcode window. In the right panel, you will see a **Project Format** menu. Select **Xcode 3.2-compatible**.
+
 ## Problem: Static Library Build Products Appear in Red
 
 After adding RestKit to my project, I have these static libraries appearing in red in my project. What gives?
