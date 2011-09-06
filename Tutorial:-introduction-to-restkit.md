@@ -212,13 +212,13 @@ router available via the [router property](http://restkit.org/api/master/Classes
     RKObjectRouter *router = [RKObjectManager sharedManager].router;
     
     // Define a default resource path for all unspecified HTTP verbs
-    [router routeClass:[Contact class] toResourcePath:@"/contacts/(identifier)"];
+    [router routeClass:[Contact class] toResourcePath:@"/contacts/:identifier"];
     [router routeClass:[Contact class] toResourcePath:@"/contacts" forMethod:RKRequestMethodPOST];
 ```
 
-The notable piece in the configuration is the use of parentheses in the resource path for the default route. Within the parentheses you can specify any instance method on the class being configured and when RestKit generates a resource path for that object, the value returned will be interpolated into the string. This is a key-value coding key path embedded within the string. You can traverse relationships using the dot notation as well as specifying simple attribute access.
+The notable piece in the configuration is the the use of a colon in the resource path for the default route. Following the colon, you can specify any instance method on the class being configured and when RestKit generates a resource path for that object, the value returned will be interpolated into the string. This is a key-value coding key path embedded within the string. You can traverse relationships using the dot notation as well as specifying simple attribute access.
 
-In our example above, have defined a default route of @"/contacts/(identifier)" which will be used for all HTTP verbs (GET, POST, PUT and DELETE) and then registered a specific route for the POST verb to /contacts. Using our Contact example above,
+In our example above, have defined a default route of @"/contacts/:identifier" which will be used for all HTTP verbs (GET, POST, PUT and DELETE) and then registered a specific route for the POST verb to /contacts. Using our Contact example above,
 this means that our resource path will be /contacts/1234 for GET, PUT, and DELETE and POST operations will be sent to /contacts.
 
 ### Manipulating Remote Objects
@@ -291,11 +291,11 @@ Example:
     
     // Configure a default resource path for Articles. Will send GET, PUT, and DELETE requests to '/articles/XXXX'
     // articleID is a property on the Article class
-    [manager.router routeClass:[Article class] toResourcePath:@"/articles/(articleID)"];
+    [manager.router routeClass:[Article class] toResourcePath:@"/articles/:articleID"];
     
     // Configure Comments on the Article. Send POST of Comment objects to '/articles/1234/comments'
     // where the Comment has a relationship to an Article.
-    [manager.router routeClass:[Comment class] toResourcePath:@"/articles/(article.articleID)/comments" forMethod:RKRequestMethodPOST];
+    [manager.router routeClass:[Comment class] toResourcePath:@"/articles/:article.articleID/comments" forMethod:RKRequestMethodPOST];
     
     // Let's create an Article
     Article* article = [Article object]; 
