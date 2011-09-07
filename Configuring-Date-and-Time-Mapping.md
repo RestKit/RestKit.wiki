@@ -1,4 +1,3 @@
-
 RestKit is capable of parsing string representations containing dates and times
 and mapping them into local NSDate attributes as well as serializing local NSDate
 properties into strings for transport over HTTP. This document details the specifics
@@ -36,3 +35,51 @@ You can also configured how dates and times are handled on a per-object mapping 
 to [RKObjectMapping defaultDateFormatters](http://restkit.org/api/master/Classes/RKObjectMapping.html#//api/name/defaultDateFormatters) if not configured.
 * [preferredDateFormatter property](http://restkit.org/api/master/Classes/RKObjectMapping.html#//api/name/preferredDateFormatter) - An NSDateFormatter to use when transforming NSDate attributes into string representations when
 this object mapping instance is being sued. Defaults to [RKObjectMapping preferredDateFormatter](http://restkit.org/api/master/Classes/RKObjectMapping.html#//api/name/preferredDateFormatter)
+
+## Examples
+
+### Setting the Date Formatters for a Particular Mapping
+Change the date handling for a particular object mapping to only use the specified formatter.
+
+```objc
+NSDateFormatter* dateFormatter = [NSDateFormatter new];
+[dateFormatter  setDateFormat:@"yyyy-MM-dd"];
+dateFormatter.timeZone = [NSTimeZone timeZoneWithAbbreviation:@"UTC"];
+dateFormatter.locale = [[[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"] autorelease];
+
+assignmentMapping.dateFormatters = [NSArray arrayWithObject: dateFormatter];
+```
+
+### Add a new Global Formatter
+Add a new formatter that will be used for all object mappings when the target attribute is an NSDate property.
+
+```objc
+// Construct our own NSDateFormatter
+NSDateFormatter *dateFormatter = [NSDateFormatter new];
+[dateFormatter  setDateFormat:@"yyyy-MM-dd"];
+dateFormatter.timeZone = [NSTimeZone timeZoneWithAbbreviation:@"UTC"];
+dateFormatter.locale = [[[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"] autorelease];
+
+[RKObjectMapping addDefaultDateFormatter:dateFormatter];
+[dateFormatter release];
+
+// Using the Convenience Methods
+NSTimeZone *EST = [NSTimeZone timeZoneWithAbbreviation:@"EST"];
+[RKObjectMapping addDefaultDateFormatterForString:@"yyyy-MM-dd" inTimeZone:EST];
+```
+
+### Setting the Preferred Output Date Formatter
+This will control how dates are outputted into your generated JSON/form encoded output.
+
+```objc
+NSDateFormatter *dateFormatter = [NSDateFormatter new];
+[dateFormatter setDateFormat:@"yyyy-MM-dd HH:mm:ss Z"];
+dateFormatter.timeZone = [NSTimeZone timeZoneWithAbbreviation:@"UTC"];
+dateFormatter.locale = [[[NSLocale alloc] initWithLocaleIdentifier:@"en_US_POSIX"] autorelease];
+
+// Set it Globally
+[RKObjectMapping setPreferredDateFormatter:dateFormatter];
+
+// Or for a Particular Object Mapping
+someObjectMapping.preferredDateFormatter = dateFormatter;
+```
