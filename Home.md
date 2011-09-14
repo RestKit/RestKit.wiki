@@ -6,7 +6,7 @@ RestKit is a framework for iOS and Mac OS X providing network access to RESTful 
 * [[Installing RestKit in Xcode 4.x]]
 * [[Tutorial: Introduction to RestKit]]
 * [API Documentation (master branch)](http://restkit.org/api/master/)
-* [Presentation: Introduction to RestKit](https://github.com/RestKit/RestKit/blob/master/Docs/Presentations/Introduction%20to%20RestKit/Introduction%20to%20RestKit.pdf)
+* [Presentation: Introduction to RestKit](https://github.com/RestKit/RestKit/raw/master/Docs/Presentations/Introduction%20to%20RestKit/Introduction%20to%20RestKit.pdf)
 
 ## Features & Design
 * [[Object Mapping]]
