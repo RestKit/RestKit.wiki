@@ -19,7 +19,7 @@ You get this information once your application is registered in the API.
 
 That information is provided by the user in order to give access to your application.
 
-Whit this information you setup the RKClient to consume the resources from the API:
+With this information you setup the RKClient to consume the resources from the API:
 
 	RKObjectManager* objectManager = [RKObjectManager sharedManager];
 	objectManager.client.baseURL = @"YOUR_BASE_URL";
