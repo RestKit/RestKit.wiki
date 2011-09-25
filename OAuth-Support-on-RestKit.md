@@ -1,6 +1,6 @@
 ##Overview
 
-RestKit includes support to consume resources from APIs which use AOuth as an access protocol for third-party applications. For OAuth1 the framework includes the TDOAuth library which implements the signature of each request. For each protocol RKClient adds the appropriate headers to the RKRequest. 
+RestKit includes support to consume resources from APIs which use AOuth as an access protocol for third-party applications. For OAuth1 the framework includes the [TDOAuth](https://github.com/tweetdeck/tdoauth) library which implements the signature of each request. For each protocol RKClient adds the appropriate headers to the RKRequest. 
 
 ##OAuth 1
 In this communication protocol the following information are used:
@@ -27,7 +27,7 @@ Whit this information you setup the RKClient to consume the resources from the A
 	
 	
 ##OAuth 2
-OAuth 2 is the newer version of this protocol, but there is still under construction. RestKit support is based on the 22 draft version of it.
+OAuth 2 is the newer version of this protocol, but there is still under construction. RestKit support is based on the [22 draft version](http://tools.ietf.org/html/draft-ietf-oauth-v2-22) of it.
 
 ###Getting an access_token
 To get an <em>access_token</em> you can use the RKOAuthClient which will require the following information:
