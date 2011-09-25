@@ -3,17 +3,21 @@
 RestKit includes support to consume resources from APIs which use AOuth as an access protocol for third-party applications. For OAuth1 the framework includes the [TDOAuth](https://github.com/tweetdeck/tdoauth) library which implements the signature of each request. For each protocol RKClient adds the appropriate headers to the RKRequest. 
 
 ##OAuth 1
-In this communication protocol the following information are used:
+To start the following information is required:
 
 <em>Application Identification</em>
 
 * Consumer Key
 * Consumer Secret
 
+You get this information once your application is registered in the API.
+
 <em>User Identification</em>
 
 * Access Token
 * Access Token Secret
+
+That information is provided by the user in order to give access to your application.
 
 Whit this information you setup the RKClient to consume the resources from the API:
 
@@ -37,11 +41,13 @@ To get an <em>access_token</em> you can use the RKOAuthClient which will require
 * Client Id
 * Client Secret
 
-Normally this information you get it after register your application in the API from where you want consume resources.
+You get this information once your application is registered in the API.
 
 <em>User Identification</em> 
 
 * Authorization Code
+
+This [authorization code](http://tools.ietf.org/html/draft-ietf-oauth-v2-22#section-1.3.1) is provided by the user.
 
 With that information you can setup the client as following:
 
