@@ -1,6 +1,6 @@
 ##Overview
 
-RestKit includes support to consume resources from APIs which use AOuth as an access protocol for third-party applications. For OAuth1 the framework includes the [TDOAuth](https://github.com/tweetdeck/tdoauth) library which implements the signature of each request. For each protocol RKClient adds the appropriate headers to the RKRequest. 
+RestKit includes support to consume resources from APIs which use AOuth as an access protocol for third-party applications. For OAuth1 the framework includes the [TDOAuth](https://github.com/tweetdeck/tdoauth) library which implements the signature of each request.
 
 ##OAuth 1
 To start the following information is required:
