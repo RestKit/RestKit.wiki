@@ -33,7 +33,7 @@ RKClient is a web client object configured to talk to a particular web server. I
 
 ```objc
     - (void)applicationDidFinishLaunching:(UIApplication*)application withOptions:(NSDictionary*)options {
-        RKClient* client = [RKClient clientWithBaseURL:@"http://restkit.org"];
+        RKClient *client = [RKClient clientWithBaseURL:@"http://restkit.org"];
     }
 ```
 
