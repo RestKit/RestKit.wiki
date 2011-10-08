@@ -176,7 +176,7 @@ We are now all set to load the data. To do this, we set up [RKObjectManager](htt
     }
 
     - (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
-        NSLog(@"Encountered an error: %@", error)
+        NSLog(@"Encountered an error: %@", error);
     }
 ```
 
