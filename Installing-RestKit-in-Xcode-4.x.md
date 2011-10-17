@@ -50,7 +50,7 @@ Now you need to add linkage to the required Apple provided frameworks as well. C
 
 * **CFNetwork.framework**
 * **CoreData.framework** - Optional. Only necessary if you are using Core Data
-* **MobileCoreServices.framework**
+* **MobileCoreServices.framework** on iOS or **CoreServices.framework** on OS X
 * **SystemConfiguration.framework**
 * **libxml2.dylib** - Optional. Only necessary if you are mapping from XML payloads and link libRestKitXMLParserLibxml.a into your app.
 
