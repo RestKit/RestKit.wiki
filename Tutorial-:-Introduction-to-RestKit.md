@@ -247,7 +247,7 @@ Now that we have configured routing, we can manipulate remote object representat
 
     - (void)deleteObject {
       Contact* blake = [Contact object];
-      blake.identififer = [NSNumber numberWithInt:1];
+      blake.identifier = [NSNumber numberWithInt:1];
 
       // DELETE to /contacts/1
       [ [RKObjectManager sharedManager] deleteObject:blake delegate:self];
