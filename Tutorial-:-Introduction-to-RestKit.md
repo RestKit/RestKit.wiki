@@ -264,7 +264,7 @@ What we have done here is used the combined power of object mapping and routing 
 Example:
 
 ```objc
-    RKClient* client = [RKClient clientWithBaseURL:@"http:///restkit.org"];
+    RKClient* client = [RKClient clientWithBaseURL:@"http://restkit.org"];
     [client get:@"/foo/bar.json" delegate:self];
 ```
     
