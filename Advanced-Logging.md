@@ -17,7 +17,7 @@ The new logging feature in RestKit is quite powerful, and can bring a new level 
         canOpenURL = YES;
     }
     else
-        NSLog(@"Can't open this URL: %@", url.description);
+        NSLog(@"Can't open this URL: %@", url);
     
     return canOpenURL;
 }
@@ -35,7 +35,7 @@ Now, what happens if we replace that `NSLog()` with our new logging facility?
         canOpenURL = YES;
     }
     else
-        RKLogError(@"Can't open this URL: %@", url.description);	
+        RKLogError(@"Can't open this URL: %@", url);	
 
     return canOpenURL;
 }			
@@ -56,7 +56,7 @@ So, let this be a lesson to all of you... don't be lazy.  All it takes is an ext
         canOpenURL = YES;
     }
     else {
-        RKLogError(@"Can't open this URL: %@", url.description);	
+        RKLogError(@"Can't open this URL: %@", url);	
     }
     
     return canOpenURL;
