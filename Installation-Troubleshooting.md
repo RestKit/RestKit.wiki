@@ -16,6 +16,23 @@ A new sheet will appear containing a pop-up menu for the **Build Location**. Sel
 
 ![Open Project Settings](https://github.com/RestKit/RestKit/raw/master/Docs/Images/DerivedData/03_Select_Build_Location.png)
 
+### Solution: Check out a stable release
+
+If you set up RestKit in your project using git it is likely that you're compiling against the master branch, which can be unstable. Instead, try checking out the last known stable release using tags:
+
+```bash
+RestKit (master)$ git tag -l
+0.9.0
+0.9.1
+0.9.1.1
+0.9.2
+0.9.3
+RestKit (master)$ git checkout 0.9.3
+Note: checking out '0.9.3'.
+
+You are in 'detached HEAD' state. You can look around, make experimental...
+```
+
 ## Problem: My Code Completion Stopped Working
 
 Xcode 4 is known to suffer from a variety of code completion indexing issues that pop up from time to time. If your code completion stops working, there are a few things that may help:
