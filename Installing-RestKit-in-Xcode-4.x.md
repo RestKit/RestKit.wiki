@@ -35,7 +35,12 @@ Now click on the **Build Phases** tab and click the disclosure triangle next to 
 Once the Target Dependency has been configured, you now need to link the RestKit static libraries and the required Frameworks into your target. Click the disclosure triangle next to the item labeled **Link Binary With Libraries** and click the plus button:
 ![Add Libraries](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/06_Add_Libraries.png)
 
-Select the RestKit static libraries appropriate for your configuration. This includes:
+Select the RestKit static libraries appropriate for your configuration. The appropriate libraries to select depends on the version you are installing. If you are installing RestKit from the current master version, then you only need to select one of two products:
+
+* **libRestKit.a** - RestKit for iOS static library
+* **RestKit.framework** - RestKit for OS X framework
+
+If you are building installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfdd053a5cf57651de4e0ea0f (December 2, 2011) then you must select your static libraries from the following list:
 
 * **libRestKitNetwork.a**
 * **libRestKitObjectMapping.a**
@@ -49,10 +54,10 @@ Select the RestKit static libraries appropriate for your configuration. This inc
 Now you need to add linkage to the required Apple provided frameworks as well. Click the plus button again and select the following Frameworks from the iOS section of the framework selection sheet:
 
 * **CFNetwork.framework**
-* **CoreData.framework** - Optional. Only necessary if you are using Core Data
+* **CoreData.framework**
 * **MobileCoreServices.framework** on iOS or **CoreServices.framework** on OS X
 * **SystemConfiguration.framework**
-* **libxml2.dylib** - Optional. Only necessary if you are mapping from XML payloads and link libRestKitXMLParserLibxml.a into your app.
+* **libxml2.dylib**
 
 ![Select Required Frameworks](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/08_Add_Required_Frameworks.png)
 
@@ -60,8 +65,6 @@ You have now completed installation of RestKit into your application. To verify 
 
 ```objc
 #import <RestKit/RestKit.h>
-// And if you are using Core Data...
-#import <RestKit/CoreData/CoreData.h>
 ```
 
 Build your project (⌘+B) and then switch to the Log Navigator view (⌘+7) and verify the build output. Your project should build cleanly without any issues. Congratulations! You have now successfully installed RestKit!
