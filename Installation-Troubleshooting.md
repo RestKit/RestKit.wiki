@@ -82,3 +82,9 @@ As of beta 7, Xcode 4.2 no longer seems to suffer from this issue and does not a
 Be sure that you are linking against the appropriate build product for your platform.
 
 On iOS, you want **libRestKit.a**. On OS X, you want **RestKit.framework**.
+
+## Problem: "command /bin/sh failed with exit code 2"
+
+### Solution: Check the Git autocrlf configuration
+
+Xcode may fail to execute the shell scripts at the end of the RestKit build process if Git is configured to use `core.autocrlf`. The script files in the repository have Unix line endings and will be mangled if autocrlf is enabled. If you run into this issue, reconfigured git to use `core.autocrlf=input`.
