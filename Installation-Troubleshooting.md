@@ -74,3 +74,11 @@ Since the release of Xcode 4 this annoyance has been around. Though the librarie
 ### Solution: Upgrade to Xcode 4.2
 
 As of beta 7, Xcode 4.2 no longer seems to suffer from this issue and does not add red static library build products to your application's project. You may need to explicitly delete them and re-add to your project to remove them after updating.
+
+## Problem: "Command /Developer/Platforms/iPhoneSimulator.platform/Developer/usr/bin/clang failed with exit code 1"
+
+### Solution: Check Your Targets
+
+Be sure that you are linking against the appropriate build product for your platform.
+
+On iOS, you want **libRestKit.a**. On OS X, you want **RestKit.framework**.
