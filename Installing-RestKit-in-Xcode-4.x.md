@@ -56,6 +56,7 @@ Now you need to add linkage to the required Apple provided frameworks as well. C
 * **CFNetwork.framework**
 * **CoreData.framework**
 * **MobileCoreServices.framework** on iOS or **CoreServices.framework** on OS X
+* **Security.framework**
 * **SystemConfiguration.framework**
 * **libxml2.dylib**
 
