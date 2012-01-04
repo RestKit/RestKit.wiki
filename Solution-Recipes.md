@@ -14,6 +14,7 @@
 
 ## GET/POST/PUT/DELETE
 1. **[[Posting Data Objects]]**
+1. **[[Posting NSDictionary as JSON]]**
 
 ## Advanced Logging
 1. **[[Advanced Logging]]**
