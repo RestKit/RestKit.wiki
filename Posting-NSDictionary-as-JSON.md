@@ -10,6 +10,7 @@ Recently, I had to send some data which was available as a NSDictionary as a JSO
         NSString *json = [parser stringFromObject:obj error:&error];
 
         // send your data
-        [[RKClient sharedClient] post:@"/some/path" params:[RKRequestSerialization serializationWithData:[json dataUsingEncoding:NSUTF8StringEncoding] MIMEType:RKMIMETypeJSON] delegate:self];
+        if (!error)
+            [[RKClient sharedClient] post:@"/some/path" params:[RKRequestSerialization serializationWithData:[json dataUsingEncoding:NSUTF8StringEncoding] MIMEType:RKMIMETypeJSON] delegate:self];
 
     }
