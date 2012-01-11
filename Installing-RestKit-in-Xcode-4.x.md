@@ -45,7 +45,7 @@ If you are installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfd
 * **libRestKitNetwork.a**
 * **libRestKitObjectMapping.a**
 * **libRestKitSupport.a**
-* **libRestKitJSONParserJSONKit**
+* **libRestKitJSONParserJSONKit.a**
 * **libRestKitXMLParserLibxml.a**
 * **libRestKitCoreData.a** - Optional. Only required if you are planning to use Core Data
 
