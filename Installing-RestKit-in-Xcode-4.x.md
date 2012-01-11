@@ -40,7 +40,7 @@ Select the RestKit static libraries appropriate for your configuration. The appr
 * **libRestKit.a** - RestKit for iOS static library
 * **RestKit.framework** - RestKit for OS X framework
 
-If you are building installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfdd053a5cf57651de4e0ea0f (December 2, 2011) then you must select your static libraries from the following list:
+If you are installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfdd053a5cf57651de4e0ea0f (December 2, 2011) then you must select your static libraries from the following list:
 
 * **libRestKitNetwork.a**
 * **libRestKitObjectMapping.a**
