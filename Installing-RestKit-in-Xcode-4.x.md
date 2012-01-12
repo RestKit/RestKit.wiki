@@ -28,7 +28,7 @@ Then click on the **Build Settings** item and input "_other linker flags_" into 
 After configuring the Linker Flag, clear the text from the search box and input "_header search path_". Double click on the build setting titled **Header Search Paths**. A panel will pop open prompting you to input the Header Search Path you wish to add. Input **"$(SOURCE_ROOT)/RestKit/Build"** (including the surrounding quotes -- they are important!) and hit Done.
 ![Add Header Search Path](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Header_Search_Path.png)
 
-Now click on the **Build Phases** tab and click the disclosure triangle next to the item titled **Target Dependencies**. A sheet will pop open asking you to select the target you want to add a dependency on. Click the **RestKit** aggregate target with the bullseye icon and hit the **Add** button.
+Now click on the **Build Phases** tab and click the disclosure triangle next to the item titled **Target Dependencies**. A sheet will pop open asking you to select the target you want to add a dependency on. Click the **RestKit** (for iOS) **OR** **RestKitFramework** (for OS X) target and hit the **Add** button.
 ![Add Target Dependency](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/04_Add_Target_Dependency.png)
 ![Select RestKit Target](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/05_Select_RestKit_Target.png)
 
