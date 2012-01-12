@@ -16,5 +16,6 @@
 1. **[[Posting Data Objects]]**
 1. **[[Posting NSDictionary as JSON]]**
 
-## Advanced Logging
+## Infrastructure
 1. **[[Advanced Logging]]**
+1. **[[Delegate Handling]]**
