@@ -11,4 +11,4 @@ Behind the scenes, this creates an RKObjectLoader that will send you delegate me
 [[RKClient sharedClient].requestQueue cancelRequestsWithDelegate:self];
 ```
 
-from the dealloc method of your UIViewController handles the situation nicely.  Thanks to Jeff Arena for letting me know about this RestKit patter.
+from the dealloc method of your UIViewController. This handles the situation nicely.  Thanks to Jeff Arena for letting me know about this RestKit patter.
