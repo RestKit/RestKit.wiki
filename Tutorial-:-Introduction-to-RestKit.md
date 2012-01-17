@@ -99,7 +99,7 @@ Now that you have a client configured, you can send and process HTTP requests th
     @end
 ```
 
-As you can see, the code is extremely succinct and readable. There are numerous delegate methods exposed by in the RKRequestDelegate protocol and a number of helper methods available on RKRequest and RKResponse to streamline common tasks. Please refer to the API docs for [RKRequestDelegate](http://restkit.org/api/master/Protocols/RKRequestDelegate.html), [RKRequest](http://restkit.org/api/master/Classes/RKRequest.html), and [RKResponse](http://restkit.org/api/master/Classes/RKResponse.html) for more information.
+There are numerous delegate methods exposed by in the RKRequestDelegate protocol and a number of helper methods available on RKRequest and RKResponse to streamline common tasks. Please refer to the API docs for [RKRequestDelegate](http://restkit.org/api/master/Protocols/RKRequestDelegate.html), [RKRequest](http://restkit.org/api/master/Classes/RKRequest.html), and [RKResponse](http://restkit.org/api/master/Classes/RKResponse.html) for more information.
 
 ### An Introduction to Object Mapping
 
