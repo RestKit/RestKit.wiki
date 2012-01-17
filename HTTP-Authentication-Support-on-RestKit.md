@@ -1,7 +1,7 @@
 HTTP Authentication is the simplest method to implement, especially if you are creating your own REST service. [RestKit supports](http://groups.google.com/group/restkit/browse_thread/thread/e8e99ff4b10c1385) HTTP AUTH digest and other flavors supported by NSURLConnection. For other authentication standards, see [[OAuth Support on RestKit]].
 
 ## Usage
-See [[Introduction to RestKit]] for a general overview. Below are details for creating an authenticated client.
+See [[Tutorial : Introduction to RestKit]] for a general overview. Below are details for creating an authenticated client.
 ```
 // Be default, this will create a client with RKRequestAuthenticationTypeHTTPBasic
 [RKClient clientWithBaseURL:@"http://example.com/api/" username:@"bob" password:@"s3cr3t"];
