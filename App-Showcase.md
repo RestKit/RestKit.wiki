@@ -1,6 +1,6 @@
 # App Showcase
 
-Have you made something awesome with RestKit?  This is the place to show off your creation with a link, your name, a brief description, and which RestKit framework your app uses (iOS or Mac OS X).  Here are some cool things that other people have made:
+Have you made something awesome with RestKit?  This is the place to show off your creation with a link, your name, a brief description, and which RestKit platforms your app supports (iOS or Mac OS X).  Here are some cool things that other people have made:
 
 ## Applications
 
