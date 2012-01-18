@@ -9,5 +9,5 @@ Have you made something awesome with RestKit?  This is the place to show off you
 * [vWorkApp](http://www.vworkapp.com) by vWorkApp Inc: The painless way to track, schedule, and dispatch jobs to mobile workers. vWorkApp is a cloud-based tool that allows central dispatchers to track mobile workers, assign them jobs, and capture data from the field. (iOS)
 * [TexLege](http://www.texlege.com) by [Greg Combs](https://github.com/grgcombs).  One-stop-shop for anything and everything related to the Texas State Legislature.
 * [OpenStates iOS](https://github.com/sunlightlabs/stateslege) by [Greg Combs](https://github.com/grgcombs) and the [Sunlight Foundation](http://sunlightfoundation.com).  One-Stop-Shop for anything and everything related to the legislatures of the 50 states.  Based on data provided by the [Open States Project](http://openstates.org).
-* [Planning Center Online Music Stand](http://get.planningcenteronline.com/music_stand/) - Uses RestKit + Core Data to handle offline persistence and loading large amounts of data from the cloud.
+* [Planning Center Online Music Stand](http://get.planningcenteronline.com/music_stand/) (iOS) - Uses RestKit + Core Data to handle offline persistence and loading large amounts of data from the cloud.
 
