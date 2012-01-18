@@ -17,6 +17,7 @@ RestKit is a framework for iOS and Mac OS X providing network access to RESTful 
 * [[Solution Recipes]]
 * [[Docs and Tutorials]]
 * [[Troubleshooting]]
+* [[App Showcase]]
 * [RestKit's Google Group](https://groups.google.com/forum/#!forum/restkit)
 * [RestKit's IRC channel #RestKit on FreeNode](irc://irc.freenode.net/%23RestKit)
 * [RestKit Tag on StackOverflow](http://stackoverflow.com/questions/tagged/restkit)
