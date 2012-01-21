@@ -10,4 +10,4 @@ Have you made something awesome with RestKit?  This is the place to show off you
 * [TexLege](http://www.texlege.com) by [Greg Combs](https://github.com/grgcombs).  One-stop-shop for anything and everything related to the Texas State Legislature.
 * [OpenStates iOS](https://github.com/sunlightlabs/stateslege) by [Greg Combs](https://github.com/grgcombs) and the [Sunlight Foundation](http://sunlightfoundation.com).  One-Stop-Shop for anything and everything related to the legislatures of the 50 states.  Based on data provided by the [Open States Project](http://openstates.org).
 * [Planning Center Online Music Stand](http://get.planningcenteronline.com/music_stand/) (iOS) - Uses RestKit + Core Data to handle offline persistence and loading large amounts of data from the cloud.
-
+* [PaperKarma](https://www.paperkarma.com) by [Readabl](https://github.com/readabl) - PaperKarma helps you get rid of junk mail and save the Earth at the same time. Uses Restkit + Core Data to store user data and unsubscribe requests for a fast, offline access layer over a Rails API. (iOS)
