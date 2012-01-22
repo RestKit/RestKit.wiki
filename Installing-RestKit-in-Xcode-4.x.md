@@ -23,8 +23,9 @@ Now that you have cloned RestKit into your project, you need to let your project
 Now that your project is aware of RestKit, you need to configure a few settings and add some required Frameworks to your project's build configuration. Click on the top-most item in the Project Navigator to open the Project and Targets configuration pane. 
 
 Then click on the **Build Settings** item and input "_other linker flags_" into the search text box in the top right of the main editing pane. Double click on the build Setting titled **Other Linker Flags**. A panel will pop open prompting you to input the Linker Flags you wish to add. Input **-ObjC -all_load** and hit Done.
-> NOTE: Try removing the **-all_load** flag if you are receiving runtime errors related
-> to selectors not being found, even thought you followed all the steps faithfully.
+```
+NOTE: Try removing the -all_load flag if you are receiving runtime errors related to selectors not being found, even thought you followed all the steps faithfully.
+```
 ![Add Linker Flag](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Linker_Flag.png)
 
 After configuring the Linker Flag, clear the text from the search box and input "_header search path_". Double click on the build setting titled **Header Search Paths**. A panel will pop open prompting you to input the Header Search Path you wish to add. Input **"$(SOURCE_ROOT)/RestKit/Build"** (including the surrounding quotes -- they are important!) and hit Done.
