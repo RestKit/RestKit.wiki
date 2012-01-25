@@ -35,7 +35,7 @@ h2. Create an account on GitHub and fork the RestKit repository.
 # Create a free account on GitHub, and log in.
 # Go to "the main RestKit page on GitHub":http://github.com/RestKit/RestKit.
 # Click the "Fork" button near the top of the screen. This will get you your own copy that you can make changes to.
-[[http://img.skitch.com/20101018-j5xmmrs6ccn9ku2gic12y13cf9.png]]
+[[https://img.skitch.com/20120125-tcm2yyc2ydy6mq8aygamhen1s9.png]]
 
 h2. Establish connectivity between your GitHub account and your development machine.
 
