@@ -448,7 +448,7 @@ interface & implementation, then configure a managed object mapping:
 @end
 
 // Now for the object mappings
-RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class] ];
+RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
@@ -800,7 +800,7 @@ RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURL:@"htt
 RKManagedObjectStore* objectStore = [RKManagedObjectStore objectStoreWithStoreFilename:@"MyApp.sqlite"];
 objectManager.objectStore = objectStore;
 
-RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping objectMappingForClass:[Article class] ];
+RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [articleMapping mapKeyPath:@"title" toAttribute:@"title"];
 [articleMapping mapKeyPath:@"body" toAttribute:@"body"];
@@ -811,7 +811,7 @@ articleMapping.primaryKeyAttribute = @"articleID";
 ### Loading Using KeyPath Mapping Lookup
 ```objc
 RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURL:@"http://restkit.org"];
-RKManagedObjectMapping* articleMapping = [RKObjectMapping objectMappingForClass:[Article class] ];
+RKManagedObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [objectManager.mappingProvider setMapping:articleMapping forKeyPath:@"articles"];
 
