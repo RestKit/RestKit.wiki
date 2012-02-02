@@ -65,7 +65,7 @@ Just give to your instance of RKClient the access_token you got as following:
 	RKObjectManager* objectManager = [RKObjectManager sharedManager];
 	objectManager.client.baseURL = @"YOUR API URL";
 	objectManager.client.OAuth2AccessToken = @"YOUR ACCESS TOKEN";
-	objectManager.client.RKRequestAuthenticationType = RKRequestAuthenticationTypeOAuth2;
+	objectManager.client.authenticationType = RKRequestAuthenticationTypeOAuth2;
 	
 ## Final Recommendations
 We strongly encourage you to keep access_token, refresh_token, clientId and clientSecret using the iOS Keychain or other secure storage ways.
