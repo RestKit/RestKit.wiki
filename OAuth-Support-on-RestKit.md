@@ -27,7 +27,7 @@ With this information you setup the RKClient to consume the resources from the A
 	objectManager.client.OAuth1ConsumerSecret = @"YOUR CONSUMER SECRET";
 	objectManager.client.OAuth1AccessToken = @"YOUR ACCESS TOKEN";
 	objectManager.client.OAuth1AccessTokenSecret = @"YOUR ACCESS TOKEN SECRET";
-	objectManager.client.RKRequestAuthenticationType = RKRequestAuthenticationTypeOAuth1;
+	objectManager.client.authenticationType = RKRequestAuthenticationTypeOAuth1;
 	
 	
 ##OAuth 2
