@@ -2,7 +2,7 @@
 
 Documentation
 =========
-- [RestKit Library Reference](http://restkit.org/api/0.9/)
+- [RestKit Library Reference](http://restkit.org/api/0.9.3/)
 
 Tutorials
 =========
