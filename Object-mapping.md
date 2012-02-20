@@ -881,7 +881,7 @@ NSString* JSONString = @"{ \"name\": \"The name\", \"number\": 12345}";
 NSString* MIMEType = @"application/json";
 NSError* error = nil;
 id<RKParser> parser = [[RKParserRegistry sharedRegistry] parserForMIMEType:MIMEType];
-id parsedData = [parser objectFromString:JSONString error:error];
+id parsedData = [parser objectFromString:JSONString error:&error];
 if (parsedData == nil && error) {
     // Parser error...
 }
