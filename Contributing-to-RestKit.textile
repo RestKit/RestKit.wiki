@@ -21,7 +21,7 @@ h1. Step-by-step (the short version)
 # Commit changes to issue branch. <pre><code> git add . ; git commit -m 'commit message'</code></pre>
 # Fetch upstream <pre><code> git fetch upstream</code></pre>
 # Update local master <pre><code> git checkout master; git pull upstream master</code></pre>
-# Repeat steps 5-8 till dev is complete
+# Repeat steps 6–9 till dev is complete
 # Rebase issue branch <pre><code> git checkout 100-new-feature; git rebase master</code></pre>
 # Push branch to GitHub $ git push origin 100-new-feature</code></pre>
 # Issue pull request Click Pull Request button
