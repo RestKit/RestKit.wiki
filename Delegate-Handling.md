@@ -1,4 +1,4 @@
-RestKit uses delegates to signal that mapping operations are complete, an error occurred or some other event has happened.  Delegates are normally lot retained.  You must be sure that when a delegate is called, it's target is an allocated, valid object.  If it is not, your app will crash.
+RestKit uses delegates to signal that mapping operations are complete, an error occurred or some other event has happened.  Delegates are normally not retained.  You must be sure that when a delegate is called, its target is an allocated, valid object.  If it is not, your app will crash.
 
 Clients will frequently fetch some objects from the server in a UIViewController like so:
 
@@ -11,4 +11,4 @@ Behind the scenes, this creates an RKObjectLoader that will send you delegate me
 [[RKClient sharedClient].requestQueue cancelRequestsWithDelegate:self];
 ```
 
-from the dealloc method of your UIViewController. This handles the situation nicely.  Thanks to Jeff Arena for letting me know about this RestKit patter.
+from the dealloc method of your UIViewController. This handles the situation nicely.  Thanks to Jeff Arena for letting me know about this RestKit pattern.
