@@ -206,9 +206,9 @@ Let's examine another example:
 	
 	// Use a block to create arbitrary expectations
 	[test expectMappingFromKeyPath:@"author.title" toKeyPath:@"title" passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
-        NSString *title = (NSString *)value;
-        return [title hasPrefix:@"RestKit"];
-    }];
+            NSString *title = (NSString *)value;
+            return [title hasPrefix:@"RestKit"];
+        }];
 	STAssertNoThrow([test verify], nil);
 }
 
