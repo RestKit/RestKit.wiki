@@ -13,6 +13,7 @@ RestKit is a framework for iOS and Mac OS X providing network access to RESTful 
 ## Features & Design
 * [[Object Mapping]]
 * [[Configuring Date and Time Mapping]]
+* [[Unit Testing with RestKit]]
 
 ## Support & Community
 * [[Solution Recipes]]
