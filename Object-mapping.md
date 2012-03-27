@@ -494,6 +494,46 @@ understand how to uniquely identify your objects and perform intelligently updat
 to look up an existing object instance by server-side primary key and map updates onto that object instance. If you do not specify a 
 primaryKeyAttribute, then you will get new objects created every time you trigger object mapping.
 
+### Handling Multiple Root Objects in Core Data Post/Put
+
+Sometimes when performing a Put/Post with a RKManagedObject using RKObjectManager, you want to receive more than just the original object in response from the server. For example, your JSON may look like the following if you were using Primary Keys to build relationships:
+
+```json
+{
+    "article": { "title": "RestKit Object Mapping Intro",
+                "body": "This article details how to use RestKit object mapping...",
+                "authorIds": [13, 15],
+                "publication_date": "7/4/2011"
+            },
+    "authors": [
+        {
+            "name": "Blake Watters",
+            "email": "blake@gmail.com",
+            "id": 13
+        },
+        {
+            "name": "Bob Spryn",
+            "email": "bob@gmail.com",
+            "id": 15
+        }
+    ]
+}
+```
+
+By default when `postObject` or `putObject` are used, RestKit is automatically going to try to map the JSON result into the sourceObject that was posted.
+
+In our scenario what you need to do is nil out the `targetObject` in a block, and then the standard key-value coding mapping will take over (assuming your root objects are keyed correctly in the json).
+
+If you still need the delegate methods to fire, you can set loader.delegate 
+
+```objc
+[objectManager postObject:guestCard usingBlock:^(RKObjectLoader *loader){
+    loader.targetObject = nil;
+    loader.delegate = self;
+}];
+```
+
+
 ### Handling Dynamic Nesting Attributes
 
 A common, though somewhat annoying pattern in some JSON API's is the use of dynamic attributes as the keys for mappable object data.
