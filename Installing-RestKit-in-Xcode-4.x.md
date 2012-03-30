@@ -57,7 +57,7 @@ If you are installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfd
 
 Now you need to add linkage to the required Apple provided frameworks as well. Click the plus button again and select the following Frameworks from the iOS section of the framework selection sheet:
 
-* **CFNetwork.framework**
+* **CFNetwork.framework** on iOS
 * **CoreData.framework**
 * **MobileCoreServices.framework** on iOS or **CoreServices.framework** on OS X
 * **Security.framework**
