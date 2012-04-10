@@ -4,7 +4,7 @@ RestKit includes a number of helpful classes to aid in the process of testing yo
 
 This guide focuses on the Xcode integrated SenTestingKit support as the lowest common denominator but the classes themselves will work fine under any harness.
 
-**NOTE** - The testing classes are part of 0.9.4 and currently require sources from the **development** branch.
+**NOTE** - The testing classes are available as of 0.10.0.
 
 ## Getting Started
 
