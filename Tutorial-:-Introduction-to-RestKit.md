@@ -33,7 +33,7 @@ RKClient is a web client object configured to talk to a particular web server. I
 
 ```objc
     - (void)applicationDidFinishLaunching:(UIApplication*)application withOptions:(NSDictionary*)options {
-        RKClient *client = [RKClient clientWithBaseURL:@"http://restkit.org"];
+        RKClient *client = [RKClient clientWithBaseURLString:@"http://restkit.org"];
     }
 ```
 
@@ -68,7 +68,7 @@ Now that you have a client configured, you can send and process HTTP requests th
       [ [RKClient sharedClient] post:@"/other.json" params:params delegate:self];
 
       // DELETE a remote resource from the server
-      [ [RKClient client] delete:@"/missing_resource.txt" delegate:self];
+      [ [RKClient sharedClient] delete:@"/missing_resource.txt" delegate:self];
     }
 
     - (void)request:(RKRequest*)request didLoadResponse:(RKResponse*)response {  
