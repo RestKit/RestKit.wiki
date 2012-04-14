@@ -139,15 +139,16 @@ The following code block goes in your object loader delegate.  (This case, that'
 ```
 
 Now, back in the app delegate (or wherever you normally set up your initial mappings:
+
 ```objective-c
-	RKManagedObjectMapping* posMapping = [RKManagedObjectMapping mappingForClass:[SLFCommitteePosition class]];
-	posMapping.primaryKeyAttribute = @"posID";
-	[posMapping mapAttributes:@"posID", @"positionType",@"legID",@"legislatorName",@"committeeID",@"committeeName",nil];
-	
-	[comMapping mapKeyPath:@"members" toRelationship:@"positions" withObjectMapping:posMapping];
-	[legMapping mapKeyPath:@"roles" toRelationship:@"positions" withObjectMapping:posMapping];
-		
-	[objectManager.mappingProvider setObjectMapping:comMapping forKeyPath:@"committee"];
-	[objectManager.mappingProvider setObjectMapping:legMapping forKeyPath:@"legislator"];
-	[objectManager.mappingProvider setObjectMapping:posMapping forKeyPath:@"position"];
+RKManagedObjectMapping* posMapping = [RKManagedObjectMapping mappingForClass:[SLFCommitteePosition class]];
+posMapping.primaryKeyAttribute = @"posID";
+[posMapping mapAttributes:@"posID", @"positionType",@"legID",@"legislatorName",@"committeeID",@"committeeName",nil];
+
+[comMapping mapKeyPath:@"members" toRelationship:@"positions" withObjectMapping:posMapping];
+[legMapping mapKeyPath:@"roles" toRelationship:@"positions" withObjectMapping:posMapping];
+
+[objectManager.mappingProvider setObjectMapping:comMapping forKeyPath:@"committee"];
+[objectManager.mappingProvider setObjectMapping:legMapping forKeyPath:@"legislator"];
+[objectManager.mappingProvider setObjectMapping:posMapping forKeyPath:@"position"];
 ```
