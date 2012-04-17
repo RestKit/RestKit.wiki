@@ -9,7 +9,7 @@ We recommend using a Git submodule to manage your installation of RestKit. The f
 $ cd /path/to/MyApplication
 # If this is a new project, initialize git...
 $ git init
-$ git submodule add -b master git://github.com/RestKit/RestKit.git
+$ git submodule add git://github.com/RestKit/RestKit.git
 $ open RestKit
 ```
 You can substitute an alternative branch (i.e. development) via the -b switch to the git submodule invocation. (i.e. `git submodule add -b development git://github.com/RestKit/RestKit.git`)
