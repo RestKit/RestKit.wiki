@@ -1,0 +1,509 @@
+# Unit Testing with RestKit
+
+RestKit includes a number of helpful classes to aid in the process of testing your object mappings and loaders. The testing support has no external dependencies and has no opinion about what testing library you use, except that you should definitely be using one.
+
+This guide focuses on the Xcode integrated SenTestingKit support as the lowest common denominator but the classes themselves will work fine under any harness.
+
+**NOTE** - The testing classes are available as of 0.10.0.
+
+## Getting Started
+
+This guide assumes that you have either already integrated RestKit into your iOS app or are familiar with the installation process. If you need to first tackle installation, please visit the [Installation Guide](https://github.com/RestKit/RestKit/wiki/Installing-RestKit-in-Xcode-4.x).
+
+Before you can get started testing your RestKit utilization, you are first going to need an Xcode Testing Target. 
+
+### Preparing a New Project
+
+If you have just created your project, then checking the **"Include Unit Tests"** checkbox during project creation will suffice to provision the necessary target.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/01-Create_Project.png)
+
+Once Xcode has finished building your project, you'll need to configure the **Header Search Path** to include the RestKit headers. To do so:
+
+1. Switch to the **Project Navigator** via the **View > Navigators > Show Project Navigator** menu item.
+2. Click on your project's name to reveal the Project / Targets editor in Xcode's main editing pane.
+3. Select the **Build Settings** tab along the top of Xcode's main editing pane.
+4. Input *"header search paths"* into the search bar on the top right of Xcode's main editing pane to filter the Build Settings. Double click on the **Header Search Paths** setting to reveal the editing sheet. Click the **+** button to add a new entry, input `"$(BUILT_PRODUCTS_DIR)/../../Headers"` and type enter to save the entry. Click outside of the dialog to dismiss it and save the entry.
+
+![Add Header Search Path](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/08-Add_Header_Search_Path.png)
+
+
+
+### Preparing an Existing Project
+
+If you have an existing project without a Tests target, you'll need to add a new one. To do so:
+
+1. Switch to the **Project Navigator** via the **View > Navigators > Show Project Navigator** menu item.
+2. Click on your project's name to reveal the Project / Targets editor in Xcode's main editing pane.
+3. Click on **Add Target** button at the bottom of the screen to reveal the Target template selection sheet. Select the **iOS** > **Other** > **Cocoa Touch Unit Testing Bundle** and click **Next**.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/02-Add_Target.png)
+4. Give your new Target a reasonable name and hit **Finish**.
+5. Xcode will now select your new target and navigate you to the **Build Phases** tab within the Project / Targets editor. Click the disclosure triangle next to the **Target Dependencies** section header to open the Target Dependencies list editor.
+6. Click the **+** button to open the Target Selection sheet, select your main application target, and click **Add**.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/04-Add_New_Dependency.png)  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/05-Add_Dependency.png)
+7. Now select the **Build Settings** tab along the top of Xcode's main editing pane.
+8. Input *"bundle loader"* into the search bar on the top right of Xcode's main editing pane to filter the list of Build Settings. Double click on **Bundle Loader** and input `"$(BUILT_PRODUCTS_DIR)/YOUR_APP_NAME_HERE.app/YOUR_APP_NAME_HERE"`, appropriately substituting **YOUR_APP_NAME_HERE** with the actual name of your app. In the example case, the app name is `RKTestingExample`, so the value for the Bundle Loader setting configured as `$(BUILT_PRODUCTS_DIR)/RKTestingExample.app/RKTestingExample`. Type enter to dismiss the dialog.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/06-Set_Bundle_Loader.png)
+9. Clear the search text and replace it with *"test host"*. Double click on the **Test Host** setting to reveal the editing sheet and enter `$(BUNDLE_LOADER)` into the text field, then type enter to dismiss the dialog.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/07-Set_Test_Host.png)
+8. Clear the search text and replace it with *"header search paths"*. Double click on the **Header Search Paths** setting to reveal the editing sheet. Click the **+** button to add a new entry, input `"$(BUILT_PRODUCTS_DIR)/../../Headers"` and type enter to save the entry. Click outside of the dialog to dismiss it and save the entry.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/08-Add_Header_Search_Path.png)
+
+### Verifying the Setup
+
+Before diving into the testing, verify that everything is configured properly. To do so, create a new unit test file and import the RestKit testing interfaces:
+
+1. Select the **File** menu > **New** > **File…** (or hit Command + N) to open the new file template selection sheet.
+2. Highlight the **Cocoa Touch** section underneath the **iOS heading** in the left hand pane of the sheet.
+3. Select the template labeled **Objective-C test case class** and hit the Next button.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/09-Create_Test_Case.png)
+4. Give your test class a name and select the appropriate directory to store the new class, then hit the Create button.
+5. Open the newly created test class and add the following imports:
+```objc
+	#import <RestKit/RestKit.h>
+	#import <RestKit/Testing.h>
+```
+6. Select the **Product** > **Test** menu (or hit Command + U). Build activity should kick off compiling RestKit, your application, and then the unit testing target.
+
+Now that you have configured your application's unit testing target, you are prepared to begin unit testing your RestKit integration.
+
+## Test Fixtures
+
+A good habit to form when working with RestKit's object mapping system is to collect sets of example data that represent realistic snapshots of the kind of information your application will need to process. These files can be added to your unit testing target as **Test Fixtures** and then fed into RestKit to verify your mappings are configured appropriately. Because the fixtures are added to the testing target, they will never make it into your main application bundle to clutter things up and bloat your app size.
+
+### Creating a Fixture
+
+To create a fixture, you must author or download the JSON/XML you wish to use and then add it to your target. For example, let's pretend that we wish to do some testing on the following payload:
+
+```objc
+{ "article": {
+    "title": "RestKit Unit Testing",
+    "author": "Blake Watters",
+    "tags": ["RestKit", "testing", "tutorials"],
+    "created_at": "03/01/2012"
+  }
+}
+```
+
+Let's add this fixture to your project so we can perform some testing:
+
+1. Create a new Group under your Tests group in Xcode to organize the fixtures by control clicking on the group in Xcode and selecting **New Group** from the context menu. Set the name of the new groups to **Fixtures**. ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/10-Create_Fixtures_Group.png)
+1. Create a new file within the group by control clicking on the **Fixtures** group and selecting the **Other** > **Empty** template within Xcode.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/11-New_File.png)  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/12-Create_Fixture_File.png)
+2. Hit the Next button and the File creation sheet will slide in.
+3. Create a new folder under your target's Tests directory named **Fixtures**. 
+4. Select the newly created **Fixtures** directory and ensure that only the Tests target is checked in the **Targets** section of the sheet. Enter `article.json` in the **Save As:** text field and hit **Create**.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/13-Create_Fixtures_Directory.png)  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/14-Verify_Target_Selection.png)
+5. Paste the JSON source into the new file using the **Edit** > **Paste and Preserve Formatting** menu.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/15-Paste_Fixture_Data.png)
+
+You now have a simple JSON fixture added to your test target.
+
+### Determing the Testing Bundle Identifier
+
+Once fixtures have been added to your testing target, we will need to determine the **Bundle Identifier** for the testing target so that we can access the fixtures within our tests. If you have not made any significant changes to your testing target's Build Settings configuration, then the bundle identifier will follow a simple scheme and is easily determined:
+
+1. Click on the Project in the top left of the Xcode Project Navigator panel in the left-most pane of Xcode to reveal the Project and Targets editor.
+2. Click on your main application target and then click on the **Summary** tab in the top of Xcode's main editing pane.
+3. In the section labeled **iOS Application Target** you will see the **Bundle Identifier**. This is the Bundle Identifier for your application.
+4. Append *Tests* to the Bundle Identifier of your main target and you will have the Bundle Identifier for your Testing Target's Bundle. 
+
+ ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/16-Bundle_Identifier.png)
+
+**Note** - In the example application pictured, the app was configured with the *org.restkit.* company identifier and was named *RKTestingExample*, so the Bundle Identifier for the testing target is *org.restkit.RKTestingExampleTests*. Note that you can also manually override the Bundle Identifier for your test target by visiting the **Build Settings** > **Info** section within the Xcode target editor.
+
+### Accessing Fixtures
+
+Now that fixtures have been added to the target and we have determined the bundle identifier for the testing bundle, we are ready to begin working with the fixtures within our tests. To do so, we will work with RestKit's `RKTestFixture` class ([API Docs](http://restkit.org/api/development/Classes/RKTestFixture.html])). RKTestFixture provides a simple static interface for retrieving resources within a designated fixture bundle. To configure the interface, we'll obtain a reference to our Testing Target's bundle and set it as the fixture bundle:
+
+```objc
+// NOTE: Replace org.restkit.RKTestingExampleTests with your target's bundle identifier
+NSBundle *testTargetBundle = [NSBundle bundleWithIdentifier:@"org.restkit.RKTestingExampleTests"];
+[RKTestFixture setFixtureBundle:testTargetBundle];
+```
+Once the testing bundle has been configured, we can leverage the `RKTestFixture` interface to easily access fixtures within the bundle:
+
+```objc
+// Read the contents of a fixture as a string
+NSString *JSONString = [RKTestFixture stringWithContentsOfFixture:@"article.json"];
+
+// Read the contents of a fixture as data
+NSData *JSONData = [RKTestFixture dataWithContentsOfFixture:@"article.json"];
+
+// Parse the contents of a fixture using the appropriate parser configured via RKParserRegistry
+id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+
+// Determine the MIME Type of a fixture (will return @"application/json")
+NSString *MIMEType = [RKTestFixture MIMETypeForFixture:@"article.json"];
+
+// Read the contents of a fixture as an image
+UIImage *image = [RKTestFixture imageWithContentsOfFixture:@"file.png"];
+```
+
+**Note** - RKTestFixture is merely a convenience wrapper for functionality provided by NSBundle+RKAdditions. See the [API docs](http://restkit.org/api/development/Categories/NSBundle+RKAdditions.html) for more info.
+
+## Testing Object Mappings
+
+Now that we can easily access test data via the `RKTestFixture` interface, we can begin unit testing our object mappings. To do so, we'll work with the `RKMappingTest` class ([API Docs](http://restkit.org/api/development/Classes/RKMappingTest)). RKMappingTest provides an interface for setting expectations about how an object mapping operation should transform data at a source keyPath into a new representation on a destination keyPath.
+
+Let's take a look at an example:
+
+```objc
+#import <SenTestingKit/SenTestingKit.h>
+#import <UIKit/UIKit.h>
+#import <RestKit/RestKit.h>
+#import <RestKit/Testing.h>
+
+@interface RKArticleMappingTest : SenTestCase
+@end
+
+@implementation RKArticleMappingTest
+
+- (void)setUp
+{
+	// Configure RKTestFixture
+	NSBundle *testTargetBundle = [NSBundle bundleWithIdentifier:@"org.restkit.RKTestingExampleTests"];
+	[RKTestFixture setFixtureBundle:testTargetBundle];
+}
+
+- (RKObjectMapping *)articleMapping
+{
+	return [RKObjectMapping mappingForClass:[RKArticle class] usingBlock: ^(RKObjectMapping *mapping) {
+		[mapping mapKeyPath:@"article.title" toAttribute:@"title"];
+		[mapping mapKeyPath:@"article.author" toAttribute:@"author"];
+		[mapping mapKeyPath:@"article.tags" toAttribute:@"tags"];
+	}];
+}
+
+- (void)testMappingOfTitle
+{
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title"];
+	STAssertNoThrow([test verify], nil);
+}
+
+@end
+```
+
+In this test case, we have configured `RKTestFixture` to fetch fixture data from within our testing bundled as discussed previously, then defined a simple object mapping for our example article data, and then actually performed a test by retrieving the *article.json* fixture from the bundle, configuring a single expectation, and verifying the mapping.
+
+Internally, `RKMappingTest` is implemented by conforming to the `RKObjectMappingOperationDelegate` (**INSERT API LINK**) protocol and instantiating an `RKObjectMappingOperation` ([API Docs](http://restkit.org/api/development/Classes/RKObjectMappingOperation.html)) to perform the mapping expressed in the test. Each keyPath that is successfully mapped during the execution of the operation is recorded as an event. If mapping completes sucessfully, each expectation added to the mapping test is evaluated by searching for an event that satisfies the expectation. If any expectation should fail to be satisfied, an exception is raised to fail out the test. To get Xcode to report the correct line number in case of failure, the `verify` invocation is wrapped in an `STAssertNoThrow` macro.
+
+### Expecting More than just KeyPaths
+
+In the example above, we have done the bare minimum amount of testing for our mappings by expecting that one keyPath in the source object was mapped onto another keyPath in an auto-created destination object. `RKMappingTest` provides two additional expectation primitives and support for specifying the destination object explicitly.
+
+Let's examine another example:
+
+```objc
+// NOTE: setUp and articleMapping are omitted for brevity
+@implementation RKArticleMappingTest
+
+- (void)testMappingOfTitleWithValue
+{
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	
+	// Check the value as well as the keyPaths
+	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"];
+	STAssertNoThrow([test verify], nil);
+}
+
+- (void)testMappingOfTitleUsingBlock
+{
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	
+	// Use a block to create arbitrary expectations
+	[test expectMappingFromKeyPath:@"author.title" toKeyPath:@"title" passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+            NSString *title = (NSString *)value;
+            return [title hasPrefix:@"RestKit"];
+        }];
+	STAssertNoThrow([test verify], nil);
+}
+
+- (void)testMappingToExplicitObject
+{
+	RKArticle *article = [RKArticle new];
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:article];
+	
+	// Check the value as well as the keyPaths
+	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"];
+	STAssertNoThrow([test verify], nil);
+}
+
+@end
+```
+
+### Creating Higher Level Expectations
+
+RKMappingTest is designed for extensibility. The block based expectations provide an easy customization path for your application's specific mapping needs. When combined with a category on the `RKMappingTest` class, one can build a library of expectations for easy re-use. Let's consider an example. Suppose that we wish to quickly verify that mappings occur into a collection class (either an NSArray or an NSSet), optionally verifying the count of objects mapped. We can extend RKMappingTest to include our new expectations like so:
+
+```objc
+@interface RKMappingTest (RKTestingExampleExpectations)
+
+/**
+ Adds an expectation that a mapping occurred between source and destination keyPath with a value that is either an NSSet or an NSArray
+ 
+ @param sourceKeyPath A key path on the sourceObject that should be mapped from.
+ @param destinationKeyPath A key path on the destinationObject that should be mapped to.
+ */
+- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath
+{
+  [self expectMappingFromKeyPath:sourceKeyPath toKeyPath:destinationKeyPath passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+  	return [value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]];
+  }];
+}
+
+/**
+ Adds an expectation that a mapping occurred between source and destination keyPath with a value that is either an NSSet or an NSArray and has a specific number of objects in the mapped collection.
+ 
+ @param sourceKeyPath A key path on the sourceObject that should be mapped from.
+ @param destinationKeyPath A key path on the destinationObject that should be mapped to.
+ @param count The number of objects the value is expected to contain.
+ */
+- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath withCount:(NSUInteger)count
+{
+  [self expectMappingFromKeyPath:sourceKeyPath toKeyPath:destinationKeyPath passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+  	return ([value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]]) && [(NSArray *)value count] == count;
+  }];
+}
+
+@end
+
+@implementation RKMappingTest (ExampleExpectation)
+
+- (void)testMappingOfTags
+{
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	
+	[test expectMappingFromKeyPath:@"article.tags" toCollectionAtKeyPath:@"tags"];
+	STAssertNoThrow([test verify], nil);
+}
+
+- (void)testMappingOfTagsWithCount
+{
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	
+	[test expectMappingFromKeyPath:@"article.tags" toCollectionAtKeyPath:@"tags" withCount:3];
+	STAssertNoThrow([test verify], nil);
+}
+
+@end
+```
+
+### Immediate Verification
+
+If you are the sort of developer who conforms to the one expectation per test pattern, `RKMappingTest` can be configured to be less verbose. Consider another example:
+
+```objc
+
+@interface RKArticleMappingTest
+
+- (RKMappingTest *)articleMappingTest
+{
+	RKMappingTest *articleTest = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	articleTest.verifiesOnExpect = YES;
+	return articleTest;
+}
+
+- (void)testMappingOfTitle
+{
+	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"], nil);
+}
+
+- (void)testMappingOfAuthor
+{
+	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.author" toKeyPath:@"author" withValue:@"Blake Watters"], nil);
+}
+
+- (void)testMappingOfTags
+{
+	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.tags" toKeyPath:@"tags" withValue:[NSArray arrayWithObjects:@"RestKit", @"testing", @"tutorials"), nil);
+}
+
+@end
+```
+
+## Testing Object Loaders
+
+Up to this point we have been focused on unit testing by working with fixture data available within our application's unit testing bundle. This is a great way to test the low level details of object mapping, but what happens once we begin leveraging RestKit's object mapping engine within the context of an `RKObjectLoader` request/response cycle? To test this piece of the puzzle, we turn to the `RKTestResponseLoader` class [API docs](http://restkit.org/api/development/Classes/RKTestResponseLoader.html). The RKTestResponseLoader class provides an interface for performing asynchronous RestKit requests, but making them *feel* synchronous within the test body. This allows you to write tests in straightforward manner without worrying about callbacks and threading concerns. Instances of `RKTestResponseLoader` can act as the delegate for an `RKRequest` or an `RKObjectLoader` object and will spin the `NSRunLoop` to block the execution of the test when `waitForResponse` is invoked, allowing an asynchronous operation to execute in the background. Once a response is loaded (or a configurable timeout expires), the response loader will stop spinning the run loop and allow the test to continue executing.
+
+Let's take a look at an example, again using our article.json fixture:
+
+```objc
+- (void)testArticleObjectLoader
+{
+	RKObjectMappingProvider *mappingProvider = [RKObjectMappingProvider new];
+	[mappingProvider setObjectMapping:[self articleMapping] forResourcePathPattern:@"/article.json"];
+	RKURL *URL = [RKURL URLWithString:@"http://localhost:4567/article.json"];
+	RKObjectLoader *loader = [RKObjectLoader loaderWithURL:URL mappingProvider:mappingProvider];
+	
+	RKTestResponseLoader *responseLoader = [RKTestResponseLoader new];
+	loader.delegate = responseLoader;
+	[responseLoader waitForResponse];
+	STAssertTrue([responseLoader wasSuccessful], @"Expected 200 response");
+	STAssertEquals([responseLoader.objects count], 1, @"Expected to load one article");
+}
+```
+
+The `RKTestResponseLoader` instance provides access to everything you might want to write tests against, including
+
+* `response` - The `RKResponse` returned from the dispatched request.
+* `objects` - The collection of object mapping results returned by the object loader.
+* `error` - The error (if any) generated by the dispatched request.
+
+Review the [API documentation](http://restkit.org/api/development/Classes/RKTestResponseLoader.html) for a complete reference.
+
+
+### Leveraging Sinatra as a Test Server
+
+The astute reader may have noticed in the test case above that the `RKObjectLoader` instance initialized for testing targets localhost on port 4567. This is the default port number for [Sinatra](http://www.sinatrarb.com/), an excellent and very simple DSL for creating web applications in Ruby. Within the RestKit framework's own unit tests, we leverage Sinatra to serve test fixtures and to construct responses for specific test cases. We recommend doing testing against some sort of web server that is isolated from your backend environment and find Sinatra to be an excellent choice. Feel free to pick an alternate server in the language of your choice, but we offer the examples below to highlight how easy Sinatra is to work with from RestKit tests:
+
+```ruby
+# RestKit Sinatra Testing Server
+# Place at Tests/server.rb and run with `ruby Tests/Server.rb` before executing the test suite within Xcode
+
+require 'rubygems'
+require 'sinatra'
+require 'json'
+
+configure do
+  set :logging, true
+  set :dump_errors, true
+  set :public_folder, Proc.new { File.expand_path(File.join(root, 'Fixtures')) }
+end
+
+def render_fixture(filename)
+  send_file File.join(settings.public_folder, filename)
+end
+
+# Creates a route that will match /articles/<category name>/<article ID>
+get '/articles/:category/:id' do
+  render_fixture('article.json')
+end
+
+# Return a 503 response to test error conditions
+get '/offline' do
+  status 503
+end
+
+# Simulate a JSON error
+get '/error' do
+  status 400
+  content_type 'application/json'
+  "{\"error\": \"An error occurred!!\"}"
+end
+```
+
+In the above example, we have done a couple of things:
+
+1. Configured Sinatra to serve our test fixtures stored in the Tests/Fixtures directory. All files placed in the directory become immediately available from the server. This enables us to use `RKTestResponseLoader` to access the same fixtures we previously used for our mapping unit tests.
+1. Defined an offline route at /offline. When we send a GET request to /offline, Sintra will send us back a 503 (Service Unavailable) response. We can use to check how the application behaves when the backend is offline or unavailable.
+1. Defined an error route at /error. When we issue a GET request to /error, Sintra will send us back a response with a 400 status code containing a JSON fragment with dummy error content. We can use this route to test how our application handles error conditions.
+
+## Test Factories
+
+In addition to mapping tests and response loaders, RestKit also includes the `RKTestFactory` class to streamline common tasks every developer must face when authoring tests. The test factory provides a simple, static method interface for tasks such as:
+
+* Setting up and tearing down framework & application state. RestKit relies on a number of shared instance objects. In order to guarantee isolation between test cases, these instances must be reset between tests.
+* Initialization of common objects. The factory provides a global configuration point for the baseURL of all client and object manager instances it initializes on your behalf.
+* Working from a clean persistent store when testing Core Data components.
+
+Let's take a look at some example code highlighting how to work with the test factory:
+
+```objc
+
+@interface RKTestFactoryExamples : SenTestCase
+@end
+
+@implementation RKTestFactoryExamples
+
+- (void)setUp
+{
+	[RKTestFactory setUp];
+}
+
+- (void)tearDown
+{
+	[RKTestFactory tearDown];
+}
+
+- (void)testSharedSingleton
+{
+	RKClient *client = [RKTestFactory client];
+	STAssertEquals(client, [RKClient sharedClient], nil);
+}
+
+- (void)testTearDownOfSharedClient
+{
+	STAssertNil([RKClient sharedClient], nil);
+}
+
+- (void)testPersistenceToObjectStore
+{
+	RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
+	RKArticle *article = [RKArticle createEntity];
+	article.title = @"Whatever";
+	STAssertNoThrow([objectStore save:nil], nil);
+}
+
+- (void)testIsolationOfTestCases
+{
+	// Create a new Core Data store
+	[RKTestFactory managedObjectStore];
+	STAssertEqualsValue(0, [RKArticle count]);
+}
+
+@end
+
+```
+
+### Customizing the Factory
+
+Out of the box, the test factory provides support for instantiating `RKClient`, `RKObjectManager`, and `RKManagedObjectStore` instances for you. During tear down, all shared singletons are disposed of. This provides adequate management of the RestKit framework level state, but what about your application's own data model concepts? To make things easy, RestKit provides a few optional callbacks into the factory for the application developer. Let's take a look at some more code:
+
+```objc
+@interface RKTestFactory (AppExtensions)
+
+/**
+  Create and return an RKArticle object for use in tests.
+ */
++ (RKArticle *)article;
+
+@end
+
+@implementation RKTestFactory (AppExtensions)
+
+// Perform any global initialization of your testing environment
++ (void)didInitialize
+{
+	// This is a great place to configure your test bundle
+	NSBundle *testTargetBundle = [NSBundle bundleWithIdentifier:@"org.restkit.RKTestingExampleTests"];
+	[RKTestFixture setFixtureBundle:testTargetBundle];
+	
+	// Or set logging levels for your tests
+	RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
+}
+
+// Perform any actions you'd like to occur when [RKTestFactory setUp] is invoked
++ (void)didSetUp
+{
+	// Maybe clear the cache between tests?
+	[RKTestFactory clearCacheDirectory];
+}
+
+// Perform any actions you'd like to occur when [RKTestFactory tearDown] is invoked
++ (void)didTearDown
+{
+	// Clear out the current User in our data model
+	[RKUser setCurrentUser:nil];	
+}
+
+// Add a new method that returns an Article
++ (RKArticle *)article
+{
+	RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
+	RKArticle *article = [RKArticle createEntity];
+	article.title = @"RestKit Unit Testing";
+	article.body = @"This is some great text.";
+	
+	return article;
+}
+
+@end
+
+```
