@@ -25,12 +25,12 @@ Now that your project is aware of RestKit, you need to configure a few settings 
 
 Then click on the **Build Settings** item and input "_other linker flags_" into the search text box in the top right of the main editing pane. Double click on the build Setting titled **Other Linker Flags**. A panel will pop open prompting you to input the Linker Flags you wish to add. Input **-ObjC -all_load** and hit Done.
 ```
-NOTE: Try removing the -all_load flag if you are receiving runtime errors related to selectors not being found, even thought you followed all the steps faithfully.
+NOTE: Try removing the -all_load flag if you are receiving runtime errors related to selectors not being found, even though you followed all the steps faithfully.
 ```
 ![Add Linker Flag](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Linker_Flag.png)
 
 After configuring the Linker Flag, clear the text from the search box and input "_header search path_". Double click on the build setting titled **Header Search Paths**. A panel will pop open prompting you to input the Header Search Path you wish to add. Input **"$(BUILT_PRODUCTS_DIR)/../../Headers"**. Be sure to include the surrounding quotes (-- they are important!) and hit Done.
-![Add Header Search Path](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/03_Add_Header_Search_Path.png)
+![Add Header Search Path](https://github.com/RestKit/RestKit/raw/development/Docs/Images/Installation/03_Add_Header_Search_Path.png)
 
 Now click on the **Build Phases** tab and click the disclosure triangle next to the item titled **Target Dependencies**. A sheet will pop open asking you to select the target you want to add a dependency on. Click the **RestKit** (for iOS) **OR** **RestKitFramework** (for OS X) target and hit the **Add** button.
 ![Add Target Dependency](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/04_Add_Target_Dependency.png)
@@ -43,15 +43,6 @@ Select the RestKit static libraries appropriate for your configuration. The appr
 
 * **libRestKit.a** - RestKit for iOS static library
 * **RestKit.framework** - RestKit for OS X framework
-
-If you are installing 0.9.3 or a revision of RestKit prior to 5b718890acc743acfdd053a5cf57651de4e0ea0f (December 2, 2011) then you must select your static libraries from the following list:
-
-* **libRestKitNetwork.a**
-* **libRestKitObjectMapping.a**
-* **libRestKitSupport.a**
-* **libRestKitJSONParserJSONKit.a**
-* **libRestKitXMLParserLibxml.a**
-* **libRestKitCoreData.a** - Optional. Only required if you are planning to use Core Data
 
 ![Select RestKit Static Libraries](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/07_Add_RestKit_Static_Libraries.png)
 
