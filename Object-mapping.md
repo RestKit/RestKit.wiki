@@ -116,7 +116,7 @@ POST parameters can be provided by setting the RKObjectLoader's params property:
 ```objc
 - (void)saveArticleWithAdditionalParams:(NSDictionary *)extraPOSTParams {
     RKObjectLoader* loader = [objectManager sendObject:human delegate:responseLoader block:^(RKObjectLoader* loader) {
-    loader.method = RKRequestMethodPOST;
+        loader.method = RKRequestMethodPOST;
         loader.resourcePath = @"/articles/create";
         loader.params = extraPOSTParams;
     }];
