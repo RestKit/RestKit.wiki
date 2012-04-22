@@ -218,8 +218,8 @@ router available via the [router property](http://restkit.org/api/master/Classes
 
 The notable piece in the configuration is the the use of a colon in the resource path for the default route. Following the colon, you can specify any instance method on the class being configured and when RestKit generates a resource path for that object, the value returned will be interpolated into the string. This is a key-value coding key path embedded within the string. You can traverse relationships using the dot notation as well as specifying simple attribute access.
 
-In our example above, have defined a default route of @"/contacts/:identifier" which will be used for all HTTP verbs (GET, POST, PUT and DELETE) and then registered a specific route for the POST verb to /contacts. Using our Contact example above,
-this means that our resource path will be /contacts/1234 for GET, PUT, and DELETE and POST operations will be sent to /contacts.
+In our example above, we have defined a default route of @"/contacts/:identifier" which will be used for all HTTP verbs (GET, POST, PUT and DELETE) and then registered a specific route for the POST verb to /contacts. Using our Contact example above,
+this means that our resource path will be /contacts/1234 for GET, PUT, and DELETE, and POST operations will be sent to /contacts.
 
 ### Manipulating Remote Objects
 
