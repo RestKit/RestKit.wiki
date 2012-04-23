@@ -490,7 +490,7 @@ a string (i.e. a UUID or permalink).
 1. We have added a new key-path to attribute mapping specifying that we expect an "id" attribute in the payload. In our JSON,
 we'd see a fragment like `"id": 12345` added to the dictionary for each Article.
 1. We have a new property set on the articleMapping: `primaryKeyAttribute`. This property is significant because it helps RestKit
-understand how to uniquely identify your objects and perform intelligently update existing instances. The primaryKeyAttribute is used
+understand how to uniquely identify your objects and perform intelligent updates of existing instances. The primaryKeyAttribute is used
 to look up an existing object instance by server-side primary key and map updates onto that object instance. If you do not specify a 
 primaryKeyAttribute, then you will get new objects created every time you trigger object mapping.
 
