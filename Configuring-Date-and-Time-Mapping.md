@@ -28,7 +28,7 @@ processing. Defaults to `@"yyyy-MM-dd HH:mm:ss Z"` in the UTC time zone.
 * [+ setPreferredDateFormatter:](http://restkit.org/api/master/Classes/RKObjectMapping.html#//api/name/setPreferredDateFormatter:) - Sets the preferred date formatter to a new
 NSDateFormatter object. This formatter will be used during serialization.
 
-You can also configured how dates and times are handled on a per-object mapping basis via properties on instances of
+You can also configure how dates and times are handled on a per-object mapping basis via properties on instances of
 [RKObjectMapping](http://restkit.org/api/master/Classes/RKObjectMapping.html):
 
 * [dateFormatters property](http://restkit.org/api/master/Classes/RKObjectMapping.html#//api/name/dateFormatters) - An array of NSDateFormatter objects to apply to any strings being mapped into NSDate attributes. Defaults
