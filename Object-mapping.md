@@ -940,7 +940,7 @@ id<RKRequestSerializable>serializable = [serializer serializationForMIMEType:RKM
 This is handled for you when using loadObjectAtResourcePath:, presented here for reference:
 
 ```objc
-NSString* JSONString = @"{ \"name\": \"The name\", \"number\": 12345}";
+NSString* JSONString = @"{ \\"name\\": \\"The name\\", \\"number\\": 12345}";
 NSString* MIMEType = @"application/json";
 NSError* error = nil;
 id<RKParser> parser = [[RKParserRegistry sharedRegistry] parserForMIMEType:MIMEType];
