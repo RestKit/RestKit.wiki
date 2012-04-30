@@ -66,5 +66,9 @@ You have now completed installation of RestKit into your application. To verify 
 
 Build your project (⌘+B) and then switch to the Log Navigator view (⌘+7) and verify the build output. Your project should build cleanly without any issues. Congratulations! You have now successfully installed RestKit!
 
+PLEASE NOTE: There is an error in below image. RKClient clientWithBaseURL: requires an NSURL not an NSString example should show:
+
+[RKClient clientWithBaseURL:[NSURL URLWithString:@"http://restkit.org"]];
+
 ![Add Import to App Delegate](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/09_Add_To_AppDelegate.png)
 ![Verify Build](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/10_Verify_Build.png)
