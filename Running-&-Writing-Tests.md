@@ -1,4 +1,4 @@
-### This guide applies only for the development branch.
+### This guide applies only for the development branch
 
 RestKit Test Environment
 ========================
