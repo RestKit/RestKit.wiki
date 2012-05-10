@@ -10,6 +10,9 @@ tests, you need to do a little bit of setup. These instructions are value for **
 1. Install the Xcode **Command Line Tools** by selecting the **Xcode** > **Preferences…** menu and then navigating to the **Downloads** tab, then clicking the **Install** button next to the appropriate entry in the table.
 2. After installation completes, ensure your command line Xcode installation is configured by executing `xcode-select -print-path`. If no path is returned, configure xcode-select by executing `xcode-select -switch /Applications/Xcode.app/Contents/Developer`.
 1. Ensure that you have **Ruby 1.9.2** available. We recommend installation via [RVM](http://beginrescueend.com/rvm/install/) or [Homebrew](http://mxcl.github.com/homebrew/). When installing via RVM, it is necessary to specify a GCC switch in order to build with the clang compiler that ships with Xcode 4.3.x: `rvm install 1.9.2 --with-gcc=clang`
+  1. **RVM Only** Switch to Ruby 1.9.2: `rvm use 1.9.2`
+  1. **RVM Only** Create RestKit Gemset: `rvm gemset create RestKit`
+  1. **RVM Only** Use Ruby 1.9.2 on the RestKit Gemset: `rvm use 1.9.2.@RestKit`
 1. Install the Ruby Bundler Gem (if necessary): `gem install bundler`
 1. Install the other required Gems via Bundler: `bundle`
 1. Start the Test server: `rake server`
