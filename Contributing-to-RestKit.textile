@@ -4,7 +4,7 @@ h1. Quickfire Do's and Don't's
 
 p. If you're familiar with git and GitHub, here's the short version of what you need to know. Once you fork and clone the RestKit code:
 
-*  *Don't develop on the master branch.* Always create a development branch specific to "the issue":https://github.com/RestKit/RestKit/issues you're working on. Name it by issue # and description. For example, if you're working on Issue #359, an aspect naming fix, your development branch should be called 359-aspect-names. If you decide to work on another issue mid-stream, create a new branch for that issue--don't work on both in one branch.
+*  *Don't develop on the master branch.* Always create a development branch specific to "the issue":https://github.com/RestKit/RestKit/issues you're working on. Name it by issue # and description. For example, if you're working on Issue #359, an aspect naming fix, your development branch should be called 359-aspect-names. If you decide to work on another issue mid-stream, create a new branch for that issue--don't work on both in one branch. Your branch should be based off of the **development** branch.
 
 * *Do not merge* the upstream master with your development branch; *rebase* your branch on top of the upstream master.
 
@@ -16,7 +16,7 @@ h1. Step-by-step (the short version)
 # Clone to computer <pre><code> git clone git@github.com:you/RestKit.git </code></pre>
 # Don't forget to cd into your repo: <pre><code> cd RestKit/ </code></pre>
 # Set up remote upstream <pre><code> git remote add upstream git://github.com/RestKit/RestKit.git</code></pre>
-# Create a branch for new issue <pre><code> git checkout -b 100-new-feature</code></pre>, if you don't have a bug report no worries just skip the number 
+# Create a branch for new issue based on the development branch <pre><code> git checkout -b 100-new-feature development</code></pre>, if you don't have a bug report no worries just skip the number 
 # Develop on issue branch. _[Time passes, the main RestKit repository accumulates new commits]_
 # Commit changes to issue branch. <pre><code> git add . ; git commit -m 'commit message'</code></pre>
 # Fetch upstream <pre><code> git fetch upstream</code></pre>
@@ -95,7 +95,7 @@ p. Before you start working on a new feature or bugfix, create a new branch in y
 
 <pre>
 <code>
-$ git checkout -b 359-aspect-names
+$ git checkout -b 359-aspect-names development
 </code>
 </pre>
 
