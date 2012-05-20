@@ -106,7 +106,7 @@ GET query parameters should be added with the new NSString method appendQueryPar
 ```objc
 - (void)loadArticlesContainingText:(NSString *)searchText {
     NSDictionary *queryParams = [NSDictionary dictionaryWithObject:searchText forKey:@"q"];
-    NSString *resourcePath = [@"/articles" appendQueryParameters:queryParams];
+    NSString *resourcePath = [@"/articles" stringByAppendingQueryParameters:queryParams];
     [[RKObjectManager sharedManager] loadObjectsAtResourcePath:resourcePath delegate:self];
 }
 ```
