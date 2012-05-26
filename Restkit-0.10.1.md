@@ -22,7 +22,7 @@ The full details of all features and fixes present in the release are available 
 
 ## Contributors
 * [Blake Watters](https://github.com/blakewatters)
-* Boris Dušek
+* Christopher Swasey
 * Jawwad Ahmad
 * [Camilo Lopez](https://github.com/decklord)
 * [Boris Dušek](https://github.com/dusek)
