@@ -9,7 +9,7 @@ The full details of all features and fixes present in the release are available 
 
 * [0.10.1 Milestone](https://github.com/RestKit/RestKit/issues?milestone=16&page=1&state=closed)
 * [Comparison to 0.10.0](https://github.com/RestKit/RestKit/compare/v0.10.0...v0.10.1)
-* [Browse 0.10.1 Sources](https://github.com/RestKit/RestKit/tree/0.10.1)
+* [Browse 0.10.1 Sources](https://github.com/RestKit/RestKit/tree/v0.10.1)
 * [API Docs](http://restkit.org/api/0.10.1/)
 
 ## Release Highlights
