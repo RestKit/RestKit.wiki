@@ -31,3 +31,4 @@ RestKit is a framework for iOS and Mac OS X providing network access to RESTful 
 
 ## Version History
 * [[RestKit 0.9.3]] - Released August 2, 2011
+* [[RestKit 0.10.1]] - Release May 25, 2012
