@@ -53,7 +53,7 @@ Now you need to add linkage to the required Apple provided frameworks as well. C
 * **MobileCoreServices.framework** on iOS or **CoreServices.framework** on OS X
 * **Security.framework**
 * **SystemConfiguration.framework**
-* **QuartzCore.framework** on iOS when using the development branch
+* **QuartzCore.framework** on iOS
 * **libxml2.dylib**
 
 ![Select Required Frameworks](https://github.com/RestKit/RestKit/raw/master/Docs/Images/Installation/08_Add_Required_Frameworks.png)
