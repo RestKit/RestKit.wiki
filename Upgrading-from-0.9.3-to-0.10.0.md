@@ -8,6 +8,7 @@ parser and the libXML based parser. Other parsers can still be plugged in, but w
 * Moved RestKit + Three20 to a separate project. I no longer use Three20 at all and will not be supporting the integration going forward. 
 * Ditched the UISpecRunner unit test harness in favor of Xcode's integrated SenTest support. 
 * RestKit header files all now live under RestKit/. Any "deep" imports such as RestKit/CoreData/CoreData.h are now RestKit/CoreData.h 
+* Removed RKManagedObjectCache. See [this topic in the Google Group](https://groups.google.com/d/topic/restkit/518zWReKuCU/discussion) for more information.
 
 ## Upgrading Legacy Installations
 
