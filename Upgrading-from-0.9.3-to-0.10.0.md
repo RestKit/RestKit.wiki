@@ -19,5 +19,5 @@ To upgrade to the latest version of RestKit in a project utilizing the Git submo
 * Edit your project settings. Remove all static library targets for RestKit (i.e. anything beginning with libRestKit). Add libRestKit.a to the linked libraries (or RestKit.framework on OS X) 
 * Add CoreData.framework, Security.framework and libxml2.dylib to your "Link Binary with Libraries" Build Phase
 * Replace any deep imports of RestKit headers (i.e. RestKit/CoreData/CoreData.h -> RestKit/CoreData.h) 
-* Hit Apple+Option+Shift+K to clean the Build Folder for your project 
+* Hit Command+Shift+K to clean the Build Folder for your project 
 * Build the project 
