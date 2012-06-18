@@ -325,4 +325,3 @@ This article has explored the basics of working with RestKit. You should now hav
 * RestKit: http://restkit.org
 * Github: https://github.com/RestKit/RestKit
 * Google Group: http://groups.google.com/group/restkit
-* Brought to you by Two Toasters: http://twotoasters.com/
