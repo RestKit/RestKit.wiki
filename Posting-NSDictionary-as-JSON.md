@@ -7,7 +7,7 @@ Recently, I had to send some data which was available as a NSDictionary as a JSO
         // create a JSON string from your NSDictionary 
         id<RKParser> parser = [[RKParserRegistry sharedRegistry] parserForMIMEType:RKMIMETypeJSON];
         NSError *error = nil;
-        NSString *json = [parser stringFromObject:obj error:&error];
+        NSString *json = [parser stringFromObject:dictionary error:&error];
 
         // send your data
         if (!error)
