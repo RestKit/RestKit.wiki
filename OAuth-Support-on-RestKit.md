@@ -51,7 +51,8 @@ This [authorization code](http://tools.ietf.org/html/draft-ietf-oauth-v2-22#sect
 
 With that information you can setup the client as following:
 
-	oauthClient = [RKClientOAuth clientWithClientID:[Client Id] secret:[Client Secret] delegate:[Your Delegate]];
+	oauthClient = [RKOAuthClient clientWithClientID:[Client Id] secret:[Client Secret]];
+    [oauthClient setDelegate:[Your Delegate]];
     [oauthClient setAuthorizationCode:[User Authorization Code]];
     [oauthClient setAuthorizationURL:[Authorization Endpoint]];
     [oauthClient setCallbackURL:[Your application callbackurl]];
