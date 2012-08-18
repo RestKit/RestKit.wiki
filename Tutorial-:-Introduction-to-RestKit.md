@@ -165,7 +165,7 @@ We are now all set to load the data. To do this, we set up [RKObjectManager](htt
         [objectMapping mapKeyPath:@"name" toAttribute:@"name"];
         [objectMapping mapKeyPath:@"company" toAttribute:@"company"];
         RKObjectManager* manager = [RKObjectManager objectManagerWithBaseURLString:@"http://restkit.org"];
-        [manager loadObjectsAtResourcePath:@"/contacts/1" objectMapping:objectMapping delegate:self]
+        [manager loadObjectsAtResourcePath:@"/contacts/1" objectMapping:objectMapping delegate:self];
     }
 
     // RKObjectLoaderDelegate methods
