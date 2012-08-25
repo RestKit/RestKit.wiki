@@ -20,8 +20,8 @@ tests, you need to do a little bit of setup. These instructions are value for **
 
 If you try to do this with Ruby 1.9.3 you probably get an error like:
 
-> $ rake server
-> rake aborted!
+> $ rake server  
+> rake aborted!  
 > dlopen(/Users/[you]/.rvm/gems/ruby-1.9.3-p0/gems/ruby-debug-base19-0.11.25/lib/ruby_debug.bundle, 9): Symbol not found: _ruby_current_thread
 
 If the project builds the RestKitTests target correctly and executes the suite, then
