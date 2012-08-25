@@ -14,9 +14,15 @@ tests, you need to do a little bit of setup. These instructions are value for **
   1. **RVM Only** Create RestKit Gemset: `rvm gemset create RestKit`
   1. **RVM Only** Use Ruby 1.9.2 on the RestKit Gemset: `rvm use 1.9.2@RestKit`
 1. Install the Ruby Bundler Gem (if necessary): `gem install bundler`
-1. Install the other required Gems via Bundler: `bundle`
+1. Install the other required Gems via Bundler: `bundle install`
 1. Start the Test server: `rake server`
 1. Build and execute the tests within Xcode via the **Product** > **Test** menu or on the command line via `rake`.
+
+If you try to do this with Ruby 1.9.3 you probably get an error like:
+
+> $ rake server
+> rake aborted!
+> dlopen(/Users/[you]/.rvm/gems/ruby-1.9.3-p0/gems/ruby-debug-base19-0.11.25/lib/ruby_debug.bundle, 9): Symbol not found: _ruby_current_thread
 
 If the project builds the RestKitTests target correctly and executes the suite, then
 you are all set. If there are any issues, you may need to reach out to us via a Github issue for help debugging.
