@@ -436,7 +436,7 @@ flexibility, offline access, etc. Apple has provided a great solution in Core Da
 your remote server backend and your local object model. Since Core Data managed objects are KVC compliant, we get much of the integration "for free".
 But there are some Core Data specific steps and features that you must understand to leverage the persistence.
 
-First off, when you begin using Core Data you must import the Core Data headers, then configure an object store and connect it your object manager. 
+First off, when you begin using Core Data you must import the Core Data headers, then configure an object store and connect it to your object manager. 
 The object store is a RestKit component that handles the details of setting of a Core Data environment that is backed with a SQLite database. Let's
 take a look at how this works:
 
