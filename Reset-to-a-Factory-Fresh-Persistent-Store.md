@@ -36,7 +36,7 @@ Sometimes you might want to give your users the option of resetting the whole da
 
 - (void) resetSavedDatabase:(id)sender {
     RKManagedObjectStore *objectStore = [[RKObjectManager sharedManager] objectStore];
-    [objectStore deletePersistantStore];
+    [objectStore deletePersistentStore];
     [objectStore save:nil];    
     [[NSNotificationCenter defaultCenter] postNotificationName:@"DATA_STORE_RELOAD" object:nil];
 
