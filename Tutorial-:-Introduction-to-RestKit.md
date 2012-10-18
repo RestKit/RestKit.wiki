@@ -314,7 +314,7 @@ Example:
     [ [RKObjectManager sharedManager] postObject:comment delegate:self];
     
     // Delete the Article. DELETE to /articles/1234
-    [ [RKObjectManager sharedManager] deleteObject:comment delegate:self];
+    [ [RKObjectManager sharedManager] deleteObject:article delegate:self];
 ```
     
 ## Conclusion
