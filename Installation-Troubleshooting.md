@@ -16,6 +16,8 @@ A new sheet will appear containing a pop-up menu for the **Build Location**. Sel
 
 Note: As of xCode 4.5 the screenshot does not match the one below... Your options now are "(*) Unique, (*) Shared Folder, (*) Custom [Relative to derived directory], and (*) Legacy".  Have tried both the default (*) Unique, and "(*) Custom [Relative to derived directory] and neither has solved the Archive problem (Build works fine, but Archive results in file not found on #import <RestKit/RestKit.h>)
 
+Note 2: In xCode 4.5.1 I used the ![Open Workspace Settings] and in the **Build Location** set (*) Unique and this all built.
+
 ![Open Project Settings](https://github.com/RestKit/RestKit/raw/master/Docs/Images/DerivedData/03_Select_Build_Location.png)
 
 ### Solution: Check out a stable release
