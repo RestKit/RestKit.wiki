@@ -22,12 +22,14 @@ That information is provided by the user in order to give access to your applica
 With this information you setup the RKClient to consume the resources from the API:
 
 	RKObjectManager* objectManager = [RKObjectManager sharedManager];
+	NSString *urlResource = @"oauth/request_token";
 	objectManager.client.baseURL = @"YOUR_BASE_URL";
 	objectManager.client.OAuth1ConsumerKey = @"YOUR CONSUMER KEY";
 	objectManager.client.OAuth1ConsumerSecret = @"YOUR CONSUMER SECRET";
 	objectManager.client.OAuth1AccessToken = @"YOUR ACCESS TOKEN";
 	objectManager.client.OAuth1AccessTokenSecret = @"YOUR ACCESS TOKEN SECRET";
 	objectManager.client.authenticationType = RKRequestAuthenticationTypeOAuth1;
+	[objectManager.client get:urlResource delegate:self];
 	
 	
 ##OAuth 2
@@ -70,4 +72,3 @@ Just give to your instance of RKClient the access_token you got as following:
 	
 ## Final Recommendations
 We strongly encourage you to keep access_token, refresh_token, clientId and clientSecret using the iOS Keychain or other secure storage ways.
-
