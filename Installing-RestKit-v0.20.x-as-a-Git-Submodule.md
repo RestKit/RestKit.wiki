@@ -65,6 +65,16 @@ Now you need to add linkage to the required Apple provided frameworks as well. C
 
 ![Select Required Frameworks](https://github.com/RestKit/RestKit/raw/development/Docs/Images/Installation/08_Add_Required_Frameworks.png)
 
+### Add Framework Copy Phase (OS X Only)
+
+If your application targets OS X and you have linked in the **RestKit.framework** product, you need to add a **Copy Files** build phase to your target. From the **Build Phases** panel of your target's configuration, press the **Add Build Phase** menu button from the lower right hand region of the Xcode editor and select the **Add Copy Files** option. A new entry will appear in the Build Phases list. Rename this entry to "Copy RestKit Framework" and set the value for **Destination** drop down menu to **Frameworks**. Then find the **RestKit.framework** product within the RestKit project in the Project Navigator panel on the left and drag it into the build phase file list.
+
+![Add Copy Files Phase](https://github.com/RestKit/RestKit/raw/development/Docs/Images/Installation/11_Add_Copy_Files_Phase.png)
+
+![Add Framework to Copy Files Phase](https://github.com/RestKit/RestKit/raw/development/Docs/Images/Installation/12_Add_Framework_to_Copy_Files_Phase.png)
+
+## Updating the Precompiled Header File
+
 You now need to update your project's **Precompiled Header File** to include the System Configuration and Core Services header files to avoid build warnings emitted from AFNetworking. The precompiled header file is placed in the **Supporting Files** group in your Xcode project by default. It is generally named after your complete project/target with the extension `.pch`. In the example project used to build this guide named "RestKit Installation", Xcode generated a precompiled header file named "RestKit Installation.pch". Once you have found your PCH file, replace the contents of the current `#ifdef __OBJC__` with the following example code:
 
 ```objc
