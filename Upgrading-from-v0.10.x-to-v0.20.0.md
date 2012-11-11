@@ -14,6 +14,17 @@ in 0.20:
     RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
     [objectManager.HTTPClient setDefaultHeader:@"X-Custom-Header" value:@"foobar"];
 
+## Invalidate Cache
+
+in 0.10:
+
+    RKObjectManager *objectManager = [RKObjectManager sharedManager];
+    [objectManager.client.requestCache invalidateAll];
+
+in 0.20:
+
+    [[NSURLCache sharedURLCache] removeAllCachedResponses]
+
 
 ### Activity indicator
 
