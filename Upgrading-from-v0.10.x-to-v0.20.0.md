@@ -14,7 +14,7 @@ in 0.20:
     RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
     [objectManager.HTTPClient setDefaultHeader:@"X-Custom-Header" value:@"foobar"];
 
-## Invalidate Cache
+### Invalidate Cache
 
 in 0.10:
 
@@ -36,6 +36,7 @@ in 0.10:
 in 0.20:
 
     [AFNetworkActivityIndicatorManager sharedManager].enabled = YES;
+
 
 ### POSTing objects with file uploads
 
@@ -85,6 +86,34 @@ in 0.20:
         // Error handler.
     }];
 
+## Object Requests
+
+### GET objects with a loader block
+
+The big change is the lack of a loader object and the new more consistent callback signature with RKMappingResult wraps the results of the mapping.
+
+In 0.10:
+
+    [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/examples" usingBlock:^(RKObjectLoader *loader) {
+        loader.onDidLoadObjects = ^(NSArray *objects) {
+            NSLog(@"It Worked: %@", objects);
+        };
+        loader.onDidFailWithError = ^(NSError *error) {
+            NSLog(@"It Failed: %@", error);
+        };
+    }];
+
+In 0.20:
+
+    [RKObjectManager.sharedManager getObjectsAtPath:path parameters:nil success:^(RKObjectRequestOperation *operation, RKMappingResult *mappingResult)
+    {
+        NSLog(@"It Worked: %@", [mappingResult array]);
+        // Or if you're only expecting a single object:
+        NSLog(@"It Worked: %@", [mappingResult firstObject]);
+    } failure:^(RKObjectRequestOperation *operation, NSError *error) {
+        NSLog(@"It Failed: %@", error);
+    }];
+
 
 ## Core Data
 
@@ -110,7 +139,6 @@ In 0.10:
 
     [mapping mapKeyPath:@"users" toRelationship:@"users"
             withMapping:userMapping];
-
 
 In 0.20:
 
