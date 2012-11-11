@@ -1,5 +1,4 @@
-
-## Custom networking code replaced by AFNetworking
+## Using AFNetworking
 
 One of the big changes is that the custom networking code has been dropped and replaced by the widely used [AFNetworking](https://github.com/AFNetworking/AFNetworking) library.
 
@@ -52,21 +51,75 @@ in 0.10:
 
 in 0.20:
 
-    // But this time assuming you registered a RKRequestDescriptor to handle serializing the other fields.
+    // But this time assuming you registered a RKRequestDescriptor to handle
+    // serializing the other fields.
     RKObjectManager *objectManager = [RKObjectManager sharedManager];
-    NSMutableURLRequest *request = [objectManager multipartFormRequestWithObject:obj method:RKRequestMethodPOST path:nil parameters:nil constructingBodyWithBlock:^(id<AFMultipartFormData> formData) {
+    NSMutableURLRequest *request =
+    [objectManager multipartFormRequestWithObject:obj method:RKRequestMethodPOST
+                                             path:nil parameters:nil
+                        constructingBodyWithBlock:^(id<AFMultipartFormData> formData)
+    {
         [formData appendPartWithFileData:UIImageJPEGRepresentation(obj.photo, 0.7)
                                     name:@"expense[photo_file]"
                                 fileName:@"photo.jpg"
                                 mimeType:@"image/jpeg"];
-        }
     }];
-    RKObjectRequestOperation *operation = [objectManager objectRequestOperationWithRequest:request success:^(RKObjectRequestOperation *operation, RKMappingResult *mappingResult)
+    RKObjectRequestOperation *operation =
+    [objectManager objectRequestOperationWithRequest:request
+                                             success:^(RKObjectRequestOperation *operation, RKMappingResult *mappingResult)
     {
-       // Success handler.
-       NSLog(@"%@", [mappingResult firstObject]);
+        // Success handler.
+        NSLog(@"%@", [mappingResult firstObject]);
     } failure:^(RKObjectRequestOperation *operation, NSError *error) {
         // Error handler.
     }];
-    // NOTE: Must be enqueued rather than started
-    [[RKObjectManager sharedManager] enqueueObjectRequestOperation:operation];
+
+
+## Core Data
+
+TODO: summarize the changes.
+
+### Entity Mappings
+
+In 0.10:
+
+    // Defined elsewhere:
+    RKMapping *userMapping; 
+    RKManagedObjectStore *objectStore
+
+    // The meat of it:
+    RKEntityMapping* mapping = [RKEntityMapping
+                             mappingForEntityForName:@"RMHousehold"
+                                inManagedObjectStore:objectStore];
+
+    mapping.primaryKeyAttribute = @"householdId";
+
+    [mapping mapKeyPath:@"id" toAttribute:@"householdId"];
+    [mapping mapKeyPath:@"display_name" toAttribute:@"displayName"];
+
+    [mapping mapKeyPath:@"users" toRelationship:@"users"
+            withMapping:userMapping];
+
+
+In 0.20:
+
+    // Defined elsewhere:
+    RKMapping *userMapping;
+    RKManagedObjectStore *objectStore;
+
+    RKEntityMapping* mapping = [RKEntityMapping
+                             mappingForEntityForName:@"RMHousehold"
+                                inManagedObjectStore:objectStore];
+
+    mapping.primaryKeyAttribute = @"householdId";
+
+    [mapping addAttributeMappingsFromDictionary:@{
+     @"id": @"householdId",
+     @"display_name": @"displayName",
+     }];
+
+    RKRelationshipMapping *userRelationship =
+    [RKRelationshipMapping relationshipMappingFromKeyPath:@"users"
+                                                toKeyPath:@"users"
+                                              withMapping:userMapping];
+    [mapping addPropertyMapping:userRelationship];
