@@ -94,7 +94,7 @@ The big change is the lack of a loader object and the new more consistent callba
 
 In 0.10:
 
-    [[RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/examples" usingBlock:^(RKObjectLoader *loader) {
+    [ [RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/examples" usingBlock:^(RKObjectLoader *loader) {
         loader.onDidLoadObjects = ^(NSArray *objects) {
             NSLog(@"It Worked: %@", objects);
         };
