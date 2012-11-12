@@ -114,6 +114,30 @@ In 0.20:
         NSLog(@"It Failed: %@", error);
     }];
 
+### Serialization 
+
+Serialization has changed quite since the request and response have have have separate mappings. 
+
+In 0.10:
+
+    RKObjectMapping *serialization = [RKObjectMapping mappingForClass:[NSMutableDictionary class]];
+    [serialization mapKeyPath:@"amount" toAttribute:@"reimbursal[amount]"];
+    [serialization mapKeyPath:@"fromUserId" toAttribute:@"reimbursal[from_user_id]"];
+    [serialization mapKeyPath:@"toUserId" toAttribute:@"reimbursal[to_user_id]"];
+    [provider setSerializationMapping:serialization forClass:[RMReimbursal class]];
+
+In 0.20:
+
+    RKObjectMapping *requestMapping = [RKObjectMapping requestMapping];
+    [requestMapping addAttributeMappingsFromDictionary:@{
+     @"amount": @"amount",
+     @"fromUserId": @"from_user_id",
+     @"toUserId": @"to_user_id",
+     }];
+    [objectManager addRequestDescriptor:
+     [RKRequestDescriptor requestDescriptorWithMapping:requestMapping
+                                           objectClass:[RMReimbursal class]
+                                           rootKeyPath:@"reimbursal"]];
 
 ## Core Data
 
