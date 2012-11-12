@@ -23,7 +23,7 @@ in 0.10:
 
 in 0.20:
 
-    [[NSURLCache sharedURLCache] removeAllCachedResponses]
+    [[ NSURLCache sharedURLCache] removeAllCachedResponses]
 
 
 ### Activity indicator
