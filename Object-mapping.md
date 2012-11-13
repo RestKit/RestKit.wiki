@@ -444,7 +444,7 @@ take a look at how this works:
 #import <RestKit/RestKit.h>
 #import <RestKit/CoreData.h>
 
-RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURL:@"http://restkit.org"];
+RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURLString:@"http://restkit.org"];
 RKManagedObjectStore* objectStore = [RKManagedObjectStore objectStoreWithStoreFilename:@"MyApp.sqlite"];
 objectManager.objectStore = objectStore;
 ```
@@ -859,7 +859,7 @@ RKObjectRelationshipMapping* articleCommentsMapping = [RKObjectRelationshipMappi
 #import <RestKit/RestKit.h>
 #import <RestKit/CoreData/CoreData.h>
 
-RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURL:@"http://restkit.org"];
+RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURLString:@"http://restkit.org"];
 RKManagedObjectStore* objectStore = [RKManagedObjectStore objectStoreWithStoreFilename:@"MyApp.sqlite"];
 objectManager.objectStore = objectStore;
 
@@ -873,7 +873,7 @@ articleMapping.primaryKeyAttribute = @"articleID";
 
 ### Loading Using KeyPath Mapping Lookup
 ```objc
-RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURL:@"http://restkit.org"];
+RKObjectManager* objectManager = [RKObjectManager objectManagerWithBaseURLString:@"http://restkit.org"];
 RKManagedObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article class] ];
 [articleMapping mapKeyPath:@"id" toAttribute:@"articleID"];
 [objectManager.mappingProvider setMapping:articleMapping forKeyPath:@"articles"];
