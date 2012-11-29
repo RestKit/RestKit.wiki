@@ -16,4 +16,4 @@ Please note that this page contains links to documents that are a work in progre
 * [[Testing with RestKit v0.20.0]]
 
 ## API Documentation
-* [RestKit v0.20.0 API Docs](http://restkit.org/api/0.20.0-dev/index.html)
+* [RestKit v0.20.0 API Docs](http://restkit.org/api/0.20.0/index.html)
