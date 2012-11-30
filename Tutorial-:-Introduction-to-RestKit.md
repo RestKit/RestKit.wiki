@@ -172,7 +172,7 @@ We are now all set to load the data. To do this, we set up [RKObjectManager](htt
 
     - (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
         Contact *contact = [objects objectAtIndex:0];
-        NSLog(@"Loaded Contact ID #%@ -> Name: %@, Company: %@", contact.id, contact.name, contact.company);
+        NSLog(@"Loaded Contact ID #%@ -> Name: %@, Company: %@", contact.identifier, contact.name, contact.company);
     }
 
     - (void)objectLoader:(RKObjectLoader *)objectLoader didFailWithError:(NSError *)error {
