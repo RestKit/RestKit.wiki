@@ -24,7 +24,6 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 
 ## Support & Community
 * [[Solution Recipes]]
-* [[Docs and Tutorials]]
 * [[Troubleshooting]]
 * [[App Showcase]]
 * [RestKit's Google Group](https://groups.google.com/forum/#!forum/restkit)
