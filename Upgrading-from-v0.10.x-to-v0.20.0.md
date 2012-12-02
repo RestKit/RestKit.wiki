@@ -197,7 +197,7 @@ In 0.20:
     RKEntityMapping* mapping = [RKEntityMapping
                              mappingForEntityForName:@"RMHousehold"
                                 inManagedObjectStore:objectStore];
-    mapping.identificationAttributes = @"householdId";
+    mapping.identificationAttributes = @[@"householdId"] ;
 
     [mapping addAttributeMappingsFromDictionary:@{
      @"id": @"householdId",
