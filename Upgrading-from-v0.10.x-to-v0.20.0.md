@@ -1,6 +1,6 @@
 ## Using AFNetworking
 
-One of the big changes is that the custom networking code has been dropped and replaced by the widely used [AFNetworking](https://github.com/AFNetworking/AFNetworking) library.
+One of the big changes is that the custom networking code has been dropped and replaced by the widely used [AFNetworking](https://github.com/AFNetworking/AFNetworking) library. This means `RKClient` and related classes are no longer part of RestKit.
 
 ### HTTP Headers
 
