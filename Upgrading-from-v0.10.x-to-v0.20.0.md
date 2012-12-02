@@ -38,9 +38,33 @@ in 0.20:
     [AFNetworkActivityIndicatorManager sharedManager].enabled = YES;
 
 
+### Adding routes to an object manager's route set
+
+in 0.10:
+
+    [objectManager.router 
+        routeClass:[Activity class] 
+        toResourcePath:@"/activity/:identifier"] ;
+    [objectManager.router 
+        routeClass:[Activity class] 
+        toResourcePath:@"/activity" 
+        forMethod:RKRequestMethodPOST] ;
+
+in 0.20:
+
+    [objectManager.router.routeSet addRoute:[RKRoute 
+        routeWithClass:[Activity class] 
+        pathPattern:@"/activity/:identifier" 
+        method:RKRequestMethodGET]] ;
+    [objectManager.router.routeSet addRoute:[RKRoute 
+        routeWithClass:[Activity class] 
+        pathPattern:@"/activity" 
+        method:RKRequestMethodPOST]] ;
+
+
 ### POSTing objects with file uploads
 
-The sample code assumes you've registered a POST route for your object in the object manager's route set.
+The sample code assumes you've registered a POST route for your object in the object manager's route set. See "Adding routes to an object manager's route set" above.
 
 in 0.10:
 
