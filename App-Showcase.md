@@ -4,7 +4,6 @@ Have you made something awesome with RestKit?  This is the place to show off you
 
 ## Applications
 
-* [RestKit Discussion Board](https://github.com/RestKit/RKDiscussionBoard) by [Jeremy Ellison](http://github.com/jeremyellison) & [Blake Watters](http://github.com/blakewatters): An example application that explores consuming an API written with Rails including object mapping, user authentication, and more. (iOS)
 * [GateGuru](http://gateguruapp.com) by [GateGuru, Inc](https://github.com/GateGuru): GateGuru is a tool that transforms chaotic and unfamiliar airport environments into more satisfying adventures.  It assists users in locating the best food, shopping, and service options within any airport from their mobile device. (iOS)
 * [vWorkApp](http://www.vworkapp.com) by vWorkApp Inc: The painless way to track, schedule, and dispatch jobs to mobile workers. vWorkApp is a cloud-based tool that allows central dispatchers to track mobile workers, assign them jobs, and capture data from the field. (iOS)
 * [TexLege](http://www.texlege.com) by [Greg Combs](https://github.com/grgcombs).  One-stop-shop for anything and everything related to the Texas State Legislature.
