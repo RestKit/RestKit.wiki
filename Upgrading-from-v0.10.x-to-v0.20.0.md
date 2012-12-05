@@ -163,6 +163,16 @@ In 0.20:
                                            objectClass:[RMReimbursal class]
                                            rootKeyPath:@"reimbursal"]];
 
+### Cancel all requests
+
+in 0.10:
+
+    [[RKClient sharedClient].requestQueue cancelAllRequests];
+
+in 0.20:
+
+    [[RKObjectManager sharedManager].operationQueue cancelAllOperations];
+
 ## Core Data
 
 TODO: summarize the changes.
