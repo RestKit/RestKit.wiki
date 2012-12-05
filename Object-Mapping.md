@@ -386,7 +386,7 @@ NSURL *modelURL = [NSURL fileURLWithPath:[[NSBundle mainBundle] pathForResource:
 // NOTE: Due to an iOS 5 bug, the managed object model returned is immutable.
 NSManagedObjectModel *managedObjectModel = [[[NSManagedObjectModel alloc] initWithContentsOfURL:modelURL] mutableCopy];
 RKManagedObjectStore *managedObjectStore = [[RKManagedObjectStore alloc] initWithManagedObjectModel:managedObjectModel];
-objectManager.objectStore = managedObjectStore;
+objectManager.managedObjectStore = managedObjectStore;
 ```
 
 Now that we have set up the object store, we can configure persistent mappings. Let's say that we want to take our familiar Article object
@@ -770,10 +770,10 @@ RKObjectRelationshipMapping* articleCommentsMapping = [RKRelationshipMapping rel
 RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:[NSURL URLWithString:@"http://restkit.org"]];
 NSManagedObjectModel *managedObjectModel = [[[NSManagedObjectModel alloc] initWithContentsOfURL:modelURL] mutableCopy];
 RKManagedObjectStore *managedObjectStore = [[RKManagedObjectStore alloc] initWithManagedObjectModel:managedObjectModel];
-objectManager.objectStore = managedObjectStore;
+objectManager.managedObjectStore = managedObjectStore;
 NSError *error = nil;
 [objectManager addSQLitePersistentStoreAtPath:[RKApplicationDataDirectory() stringByAppendingPathComponent:@"MyApp.sqlite"] fromSeedDatabaseAtPath:nil withConfiguration:nil options:nil error:&error];
-objectManager.objectStore = objectStore;
+objectManager.managedObjectStore = objectStore;
 
 RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping mappingForClass:[Article class] ];
 [articleMapping addAttributeMappingsFromDictionary:@{
