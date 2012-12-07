@@ -132,17 +132,13 @@ Let's pull together an NSObject class to model this data:
 ```objc
     @interface Contact : NSObject
 
-    @property (nonatomic, retain) NSNumber* identifier;
-    @property (nonatomic, retain) NSString* name;
-    @property (nonatomic, retain) NSString* company;
+    @property (nonatomic, copy) NSNumber* identifier;
+    @property (nonatomic, copy) NSString* name;
+    @property (nonatomic, copy) NSString* company;
 
     @end
     
     @implementation Contact
-    
-    @synthesize identifier;
-    @synthesize name;
-    @synthesize company;
 
     @end
 ```
@@ -171,7 +167,7 @@ We are now all set to load the data. To do this, we set up [RKObjectManager](htt
     // RKObjectLoaderDelegate methods
 
     - (void)objectLoader:(RKObjectLoader *)objectLoader didLoadObjects:(NSArray *)objects {
-        Contact *contact = [objects objectAtIndex:0];
+        Contact *contact = objects[0];
         NSLog(@"Loaded Contact ID #%@ -> Name: %@, Company: %@", contact.identifier, contact.name, contact.company);
     }
 
@@ -237,7 +233,7 @@ Now that we have configured routing, we can manipulate remote object representat
 
     - (void)updateObject {
       Contact* blake = [Contact object];
-      blake.identifier = [NSNumber numberWithInt:1];
+      blake.identifier = @1;
       blake.name = @"Blake Watters"; 
       blake.company = @"RestKit";
 
@@ -247,7 +243,7 @@ Now that we have configured routing, we can manipulate remote object representat
 
     - (void)deleteObject {
       Contact* blake = [Contact object];
-      blake.identifier = [NSNumber numberWithInt:1];
+      blake.identifier = @1;
 
       // DELETE to /contacts/1
       [ [RKObjectManager sharedManager] deleteObject:blake delegate:self];
