@@ -132,7 +132,7 @@ Let's pull together an NSObject class to model this data:
 ```objc
     @interface Contact : NSObject
 
-    @property (nonatomic, copy) NSNumber* identifier;
+    @property (nonatomic, strong) NSNumber* identifier;
     @property (nonatomic, copy) NSString* name;
     @property (nonatomic, copy) NSString* company;
 
