@@ -37,7 +37,7 @@ class to hold this data that looks like the following:
     @property (nonatomic, copy) NSString* title;
     @property (nonatomic, copy) NSString* body;
     @property (nonatomic, copy) NSString* author;
-    @property (nonatomic, strong) NSDate*   publicationDate;
+    @property (nonatomic, strong) NSDate* publicationDate;
 @end
 ```
 
