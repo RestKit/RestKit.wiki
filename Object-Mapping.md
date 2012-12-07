@@ -34,10 +34,10 @@ class to hold this data that looks like the following:
 
 ```objc
 @interface Article : NSObject
-    @property (nonatomic, retain) NSString* title;
-    @property (nonatomic, retain) NSString* body;
-    @property (nonatomic, retain) NSString* author;
-    @property (nonatomic, retain) NSDate*   publicationDate;
+    @property (nonatomic, copy) NSString* title;
+    @property (nonatomic, copy) NSString* body;
+    @property (nonatomic, copy) NSString* author;
+    @property (nonatomic, strong) NSDate*   publicationDate;
 @end
 ```
 
@@ -106,10 +106,10 @@ Now, from an end-user perspective everything is done and ready to go. Provided t
 1. The response mapper operation first evaluates the content type of the response to determine if a serialization implementation is available to deserialize the response body. Serialization implementations are pluggable in RestKit via the [RKMIMETypeSerialization](http://restkit.org/api/latest/Classes/RKMIMETypeSerialization.html) class. Out of the box support for the 'application/json' content type is provided by the [RKNSJSONSerialization](http://restkit.org/api/latest/Classes/RKNSJSONSerialization.html) class, which integrates Apple's [NSJSONSerialization](http://developer.apple.com/library/ios/#documentation/Foundation/Reference/NSJSONSerialization_Class/Reference/Reference.html) class. If no serialization implementation is available to handle the response loaded, then the operation is failed with an unmappable representation error.
 1. If the response is successfully deserialized, then the response mapper operation searches the list of response descriptors to determine how to map the response. The list of response descriptors is first filtered by evaluating the URL from which the response was loaded against the path pattern of each response descriptor. A `nil` path pattern value indicates that the response descriptor matches any URL.
 1. Once the filtered set of response descriptors is constructed, the response mapper operation instantiates an instance of [RKMapperOperation](http://restkit.org/api/latest/Classes/RKMapperOperation.html) with the deserialized response body and a dictionary wherein the keys are equal to the key paths of the filtered response descriptors and the values are equal to the corresponding object mapping.
-1. The mapper operation is then started and evaluates each key path to mapping entry in turn. Recall the previous mention of the importance of key-value coding in the object mapping process. The mapper operation evaluates `valueForKeyPath:` against the deserialized response body. If any a dictionary or array of dictionaries is found at the key path, then an instance of [RKMappingOperation](http://restkit.org/api/latest/Classes/RKMappingOperation.html) is created and started to process each dictionary at the identified key path. In our example loading a list of articles, this would mean that `valueForKeyPath:@"articles"` would be invoked and an array of dictionaries would be found. This array of dictionaries would then be iterated over and an instance of `RKMappingOperation` would be started for each entry in the array. For the example above, this means that we would generate two mapping operations:
+1. The mapper operation is then started and evaluates each key path to mapping entry in turn. Recall the previous mention of the importance of key-value coding in the object mapping process. The mapper operation evaluates `valueForKeyPath:` against the deserialized response body. If a dictionary or array of dictionaries is found at the key path, then an instance of [RKMappingOperation](http://restkit.org/api/latest/Classes/RKMappingOperation.html) is created and started to process each dictionary at the identified key path. In our example loading a list of articles, this would mean that `valueForKeyPath:@"articles"` would be invoked and an array of dictionaries would be found. This array of dictionaries would then be iterated over and an instance of `RKMappingOperation` would be started for each entry in the array. For the example above, this means that we would generate two mapping operations:
 
 ```json
-// This dictionary will processed in one mapping operation
+// This dictionary will be processed in one mapping operation
 { "title": "RestKit Object Mapping Intro",
   "body": "This article details how to use RestKit object mapping...",
   "author": "Blake Watters",
@@ -123,8 +123,8 @@ Now, from an end-user perspective everything is done and ready to go. Provided t
   "publication_date": "9/4/2011"
 }
 ```
-4. Once the object mapping operation takes over, a new set of KVC key paths is examined. The attribute mappings we configured via the call to `addAttibuteMappingsFromDictionary:` are now evaluated against the dictionary. RestKit will invoke `valueForKeyPath:@"title"`, `valueForKeyPath:@"body"`, `valueForKeyPath:@"author"`, and `valueForKeyPath:@"publication_date"` against the dictionary to determine if there is any data available for mapping. If any data is found, it will set the data on the target object by invoking `setValue:forKeyPath:`. In the above example, RestKit will find the data for the title via `valueForKeyPath:@"title"` and then set the title attribute of our Article object to "RestKit Object Mapping Intro" and "RestKit 1.0 Released", respectively. This process is repeated for all the attributes and relationships defined in the object mapping. It is worth noting that although the key paths are often symmetrical between the source and destination objects (i.e. mapping a title to a title), they do not have to be and you can store your data in more logical or idiomatic names as appropriate (i.e. we mapped `publication_date` to `publicationDate` so that it fits better with Cocoa naming conventions).
-1. One all mapping operations are completed, the `RKMapperOperation` returns an [RKMappingResult](http://restkit.org/api/latest/Classes/RKMappingResult.html) to the response mapper. This mapping result is then bubbled back up to the `RKObjectRequestOperation`, which sees that the mapping was successful and executes the success completion block.
+4. Once the object mapping operation takes over, a new set of KVC key paths is examined. The attribute mappings we configured via the call to `addAttibuteMappingsFromDictionary:` are now evaluated against the dictionary. RestKit will invoke `valueForKeyPath:@"title"`, `valueForKeyPath:@"body"`, `valueForKeyPath:@"author"`, and `valueForKeyPath:@"publication_date"` against the dictionary to determine if there is any data available for mapping. If any data is found, it will set the data on the target object by invoking `setValue:forKeyPath:`. In the above example, RestKit will find the data for the title via `valueForKeyPath:@"title"` and then set the title attribute of our Article object to "RestKit Object Mapping Intro" and "RestKit 1.0 Released", respectively. This process is repeated for all the attributes and relationships defined in the object mapping. It is worth noting that although the key paths are often symmetrical between the source and destination objects (e.g., mapping a title to a title), they do not have to be and you can store your data in more logical or idiomatic names as appropriate (e.g., we mapped `publication_date` to `publicationDate` so that it fits better with Cocoa naming conventions).
+1. Once all mapping operations are completed, the `RKMapperOperation` returns an [RKMappingResult](http://restkit.org/api/latest/Classes/RKMappingResult.html) to the response mapper. This mapping result is then bubbled back up to the `RKObjectRequestOperation`, which sees that the mapping was successful and executes the success completion block.
 
 From this example, it should now be clear that object mapping can be thought of as a declarative, key-value coding chainsaw for your JSON data.  We have declared that any time data is found underneath the `@"articles"` keyPath, it should be processed using the `articleMapping` and thus transformed into one or more instances of the `Article` class. Once mappable data is found, we have declared that values existing at a given source key path should be assigned to the target object at the destination key path. This is the fundamental trick of object mapping and all other features are built upon this foundation.
 
@@ -223,8 +223,8 @@ to represent this nested dictionary as a new type in our object model -- the Aut
 
 ```objc
 @interface Author : NSObject
-    @property (nonatomic, retain) NSString* name;
-    @property (nonatomic, retain) NSString* email;
+    @property (nonatomic, copy) NSString* name;
+    @property (nonatomic, copy) NSString* email;
 @end
 ```
 
@@ -233,10 +233,10 @@ We also need to change `author` property type in `Article` from `NSString*` to `
 
 ```objc
 @interface Article : NSObject
-    @property (nonatomic, retain) NSString* title;
-    @property (nonatomic, retain) NSString* body;
-    @property (nonatomic, retain) Author* author;
-    @property (nonatomic, retain) NSDate*   publicationDate;
+    @property (nonatomic, copy) NSString* title;
+    @property (nonatomic, copy) NSString* body;
+    @property (nonatomic, strong) Author* author;
+    @property (nonatomic, strong) NSDate* publicationDate;
 @end
 ```
 
@@ -303,7 +303,7 @@ So how do these pieces connect, you may be asking? When we invoke `postObject:pa
 1. Within `appropriateObjectRequestOperationWithObject:method:path:parameters:`, the object request operation is constructed. This first involves creating an `NSURLRequest` with which to instantiate the operation. The request is obtained by invoking `requestWithObject:method:path:parameters:`, which is responsible for constructing the `NSURLRequest` object and constructing its request body. To do so, the destination URL must be obtained. There are two distinct code paths available for producing the URL: the path argument or the router. If a path is provided, then it is concatenated with the `baseURL` by invoking `[NSURL URLWithString:relativeToURL:]`. If the path is given as `nil`, then the router is searched to obtain a path configured for the object and method given. 
 1. Once the URL has been obtained, the parameters are determined. If the request method is anything other than `RKRequestMethodGET` or `RKRequestMethodDELETE`, then the `requestDescriptors` are searched for a match for the given object. If a request descriptor is found, then `[RKObjectParameterization parametersWithObject:requestDescriptor:error:]` is invoked to map the object into an `NSMutableDictionary` representation. The dictionary representation is then merged with the input parameters (if any) and passed to `[RKObjectManager requestWithMethod:path:paramters:]` to construct the request. 
 1. Within `requestWithMethod:path:paramters:`, the parameters are serialized and added to the request. For a 'GET', 'HEAD', or 'DELETE' request, the paramters are URL encoded and appended to the URL. For all other HTTP methods (i.e. 'POST', 'PUT', and 'PATCH'), the parameters are serialized via the `[RKMIMEType dataFromObject:MIMEType:error:]` method. The serialization format is determined by the value of the `requestSerializationMIMEType` property of the object manager. Once the `NSURLRequest` object is constructed, control returns to `appropriateObjectRequestOperationWithObject:method:path:parameters:`.
-1. To create the object request operation, the method must first determines the appropriate type of operation to construct. This is determined by examining the type of the object and the set of `RKResponseDescriptor` objects registered with the manager. If the object is an instance of `NSManagedObject` or one of its subclasses or the set of request descriptors contains an `RKEntityMapping`, then an instance of `RKManagedObjectRequestOperation` is created, else an `RKObjectRequestOperation` is constructed.
+1. To create the object request operation, the method must first determine the appropriate type of operation to construct. This is determined by examining the type of the object and the set of `RKResponseDescriptor` objects registered with the manager. If the object is an instance of `NSManagedObject` or one of its subclasses or the set of request descriptors contains an `RKEntityMapping`, then an instance of `RKManagedObjectRequestOperation` is created, else an `RKObjectRequestOperation` is constructed.
 1. Once the object request operation has created and configured, control returns to `postObject:path:parameters:success:failure:`, which sets the completion block and enqueues the operation.
 
 Similar variations of this process are repeated by all of the methods exposed by the object manager. Note that all of the higher level operations are built upon the more primitive public methods of the manager. This enables you to construct and configure operations very easily that don't exactly match the out of the box configurations.
@@ -424,10 +424,10 @@ articleMapping.identificationAttributes = @[ @"articleID" ];
 The astute reader will notice a couple of things:
 
 1. We changed our inheritance to `NSManagedObject` from `NSObject`
-1. Our properties are now implemented via @dynamic instead of @synthesize
+1. Our properties are implemented via @dynamic 
 1. We have added a new property -- articleID. Typically when you load a remote object it is going to include a unique
 primary key attribute that uniquely identifies that particular entity. This attribute is typically either an integer or
-a string (i.e. a UUID or permalink).
+a string (e.g., a UUID or permalink).
 1. We instantiated `RKEntityMapping` instead of `RKObjectMapping`.
 1. We have added a new key-path to attribute mapping specifying that we expect an "id" attribute in the payload. In our JSON,
 we'd see a fragment like `"id": 12345` added to the dictionary for each Article.
@@ -490,9 +490,9 @@ We might have a User class like the following:
 
 ```objc
 @interface User : NSObject
-@property (nonatomic, retain) NSString* email
-@property (nonatomic, retain) NSString* username;
-@property (nonatomic, retain) NSString* favoriteAnimal;
+@property (nonatomic, copy) NSString* email
+@property (nonatomic, copy) NSString* username;
+@property (nonatomic, copy) NSString* favoriteAnimal;
 @end
 ```
 
@@ -515,7 +515,7 @@ the remaining attribute and relationship key paths are evaluated against the par
 is substituted into the key path before it is applied. So your @"(username).email" key path becomes @"blake.email" and the
 mapping continues.
 
-Note that there annoying limitations with this. It is common for many API's to use e-mail addresses as dynamic keys in this
+Note that there are annoying limitations with this. It is common for many API's to use e-mail addresses as dynamic keys in this
 fashion. This doesn't fly with KVC because the @ character is used to denote array operations.
 
 There is also a subtlety with nesting mappings and collections like this:
@@ -710,18 +710,18 @@ the `createdAt` keyPath on the destination object.
 - **RKRelationshipMapping** - A subclass of `RKObjectAttributeMapping` that defines a mapping to a related mappable object.
 Includes an objectMapping property defining the rules for mapping the related object. Used for transforming nested arrays and dictionaries into
 related objects.
-- **RKMapperOperation** - The interface for performing object mapping on mappable data. The mapper takes an a KVC compliant object representation or array of representations and a dictionary key path to object mappings and constructs an `RKMappingResult` by by executing instances of `RKMappingOperation` and evaluating the results.
+- **RKMapperOperation** - The interface for performing object mapping on mappable data. The mapper takes an a KVC compliant object representation or array of representations and a dictionary key path to object mappings and constructs an `RKMappingResult` by executing instances of `RKMappingOperation` and evaluating the results.
 - **RKMappingOperation** - Responsible for applying an object mapping to a particular mappable representation. Evaluates the attribute mappings
 contained in the `RKObjectMapping` against the mappable dictionary and assigns the results to the target object. Recursively creates child mapping
 operations for all relationships and continues on until a full object graph has been constructed according to the mapping rules.
 - **RKMappingResult** - When `RKMapperOperation` has finished its work, it will either return nil to indicate an unrecoverable error occurred or
 will return an instance of `RKMappingResult`. The mapping result enables you to coerce the mapped results into the format you wish to work with.
 The currently available result coercions are: 
-    1. `firstObject` - Return the result as a single object. Useful when you know you have mapped a single object back (i.e. used `postObject`).
+    1. `firstObject` - Return the result as a single object. Useful when you know you have mapped a single object back (e.g., used `postObject`).
     1. `array` - Return the result as an array of mapped objects. This will take all the mapped keyPaths and combine all mapped objects
         under those keyPaths and return it as a single array of objects.
     1. `dictionary` - Return the result as a dictionary of keyPaths and mapped object pairs. Useful when you want to identify your results by keyPath.
-- **RKRouter** - Responsible for generating `NSURL` objects for accessing remote representations of objects. Capable of generating a URK by interpolating property values into a string. For example, a path of "/articles/:articleID" when applied to an Article object with a `articleID` property
+- **RKRouter** - Responsible for generating `NSURL` objects for accessing remote representations of objects. Capable of generating a URL by interpolating property values into a string. For example, a path of "/articles/:articleID" when applied to an Article object with a `articleID` property
 with the value 12345, would generate "/articles/12345". The object router is used to generate resource paths when getObject, postObject, putObject and deleteObject
 are invoked.
 - **RKErrorMessage** - A simple class providing for the mapping of server-side error messages back to NSError objects. Contains a single `errorMessage` property. When an
@@ -731,7 +731,7 @@ such as containing a server side error code or other metadata.
 - **RKPropertyInspector** - An internally used singleton object responsible for cacheing the properties and types of a target class. This is used during object mapping
 to transform values at mapping time based on the source and destination types.
 - **RKObjectParameterization** - Responsible for taking Cocoa objects are mapping them into a dictionary of paramters for transport via HTTP to a remote server.  The paramterization takes an instance of an object and maps it back into an `NSMutableDictionary` representation by creating an `RKMappingOperation`. During the mapping process, certain types are transformed into serializable
-representation (i.e. NSDate & NSDecimalNumber objects are coerced into NSString instances).
+representation (e.g., NSDate & NSDecimalNumber objects are coerced into NSString instances).
 - **RKMIMETypeSerialization** - Responsible for maintaining the association between MIME Types and the `RKSerialization` class implementations responsible for handling it. A serialization for the 'application/json' MIME Type is registered automatically for the `RKNSJSONSerialization` class.
 
 ## Tasks
@@ -771,7 +771,7 @@ RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:[NSURL URLW
 NSManagedObjectModel *managedObjectModel = [[[NSManagedObjectModel alloc] initWithContentsOfURL:modelURL] mutableCopy];
 RKManagedObjectStore *managedObjectStore = [[RKManagedObjectStore alloc] initWithManagedObjectModel:managedObjectModel];
 objectManager.managedObjectStore = managedObjectStore;
-NSError *error = nil;
+NSError *error;
 [objectManager addSQLitePersistentStoreAtPath:[RKApplicationDataDirectory() stringByAppendingPathComponent:@"MyApp.sqlite"] fromSeedDatabaseAtPath:nil withConfiguration:nil options:nil error:&error];
 objectManager.managedObjectStore = objectStore;
 
@@ -806,7 +806,7 @@ RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[NSDictionary class]
 [mapping addAttributeMappingsFromArray:@[ @"firstName", @"lastName"] ];
 
 RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:mapping objectClass:[User class] rootKeyPath:@"user"];
-NSError* error = nil;
+NSError* error;
 NSDictionary *parameters = [RKObjectParameterization parametersWithObject:object requestDescriptor:requestDescriptor error:&error];
 
 // Serialize the object to JSON
@@ -819,7 +819,7 @@ This is handled for you when using loadObjectAtResourcePath:, presented here for
 ```objc
 NSString* JSONString = @"{ \\"name\\": \\"The name\\", \\"number\\": 12345}";
 NSString* MIMEType = @"application/json";
-NSError* error = nil;
+NSError* error;
 NSData *data = [JSONString dataUsingEncoding:NSUTF8StringEncoding];
 id parsedData = [RKMIMETypeSerialization objectFromData:data error:&error]
 if (parsedData == nil && error) {
