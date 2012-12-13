@@ -1,7 +1,6 @@
-
 tl;dr:
 
-    pod 'RestKit', '~>  0.20.0pre3'
+    pod 'RestKit', '~>  0.20.0pre'
 
 # If you're new to CocoaPods
 
@@ -25,7 +24,7 @@ For more information on CocoaPods, see [http://cocoapods.org/](http://cocoapods.
 Create the Podfile in the root of your Xcode project directory. Here's an example Podfile pulling in the lastest RestKit:
 
     platform :ios, '5.0'
-    pod 'RestKit', '~>  0.20.0pre3'
+    pod 'RestKit', '~>  0.20.0pre'
 
 ## Run the pod command
 Do this from the root of your Xcode project directory, where your Podfile is.
