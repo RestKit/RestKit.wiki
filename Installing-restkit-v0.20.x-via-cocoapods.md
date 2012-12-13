@@ -6,7 +6,7 @@ tl;dr:
 
 ## CocoaPods Overview
 
-CocoaPods is a dependency manager for iOS. It lets you specify and manage your 3rd-party library dependencies in a single text file (called a "Podfile").  CocoaPods uses a command-line executable ("pod"), and it's end result is a new .xcworkspace based on you .xcodeproj, that has all the 3rd-party code pulled in.
+CocoaPods is a dependency manager for iOS. It lets you specify and manage your 3rd-party library dependencies in a single text file (called a "Podfile").  CocoaPods uses a command-line executable ("pod"), and its end result is a new .xcworkspace based on your .xcodeproj, that already has all the 3rd-party code pulled in.
 
 The process of using CocoaPods is typically:
    1. You create a Podfile.
