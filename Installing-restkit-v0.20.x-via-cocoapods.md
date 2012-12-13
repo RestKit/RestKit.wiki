@@ -26,8 +26,8 @@ Create the Podfile in the root of your Xcode project directory. Here's an exampl
     platform :ios, '5.0'
     pod 'RestKit', '~>  0.20.0pre'
 
-## Run the pod command
-Do this from the root of your Xcode project directory, where your Podfile is.
+## Running pod install
+Do this from the root of your Xcode project directory, where your Podfile is.  
 
    1. pod install 
 
