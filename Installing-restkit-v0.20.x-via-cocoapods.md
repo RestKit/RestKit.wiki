@@ -31,4 +31,22 @@ Do this from the root of your Xcode project directory, where your Podfile is.
 
    1. pod install 
 
-You should now have a .xcworkspace. Open this in Xcode and start coding :)
+You should now have a '.xcworkspace' file within your project directory. You will use this workspace going forward instead of the '.xcodeproj' file.
+
+## Adding Frameworks to the Precompiled Header File
+
+Open your project's precompiled header file within Xcode. This file is generally named after your project and has a '.pch' suffix. Add the following lines:
+
+``` objc
+#import <Availability.h>
+#if __IPHONE_OS_VERSION_MIN_REQUIRED
+  #import <SystemConfiguration/SystemConfiguration.h>
+  #import <MobileCoreServices/MobileCoreServices.h>
+#else
+  #import <SystemConfiguration/SystemConfiguration.h>
+  #import <CoreServices/CoreServices.h>
+#endif
+
+// If using Core Data, you may also wish to append
+#import <CoreData/CoreData.h>
+```
