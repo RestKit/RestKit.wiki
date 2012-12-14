@@ -27,6 +27,8 @@ Create the Podfile in the root of your Xcode project directory. Here's an exampl
     # platform :osx, '10.7'
     pod 'RestKit', '~>  0.20.0pre'
 
+Note that if you are installing into an OS X app, you'll want to comment out the `:ios` platform declaration and enable the `:osx` platform declaration instead.
+
 ## Running pod install
 Do this from the root of your Xcode project directory, where your Podfile is.  
 
