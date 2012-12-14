@@ -24,6 +24,7 @@ For more information on CocoaPods, see [http://cocoapods.org/](http://cocoapods.
 Create the Podfile in the root of your Xcode project directory. Here's an example Podfile pulling in the lastest RestKit:
 
     platform :ios, '5.0'
+    # platform :osx, '10.7'
     pod 'RestKit', '~>  0.20.0pre'
 
 ## Running pod install
