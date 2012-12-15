@@ -53,3 +53,12 @@ Open your project's precompiled header file within Xcode. This file is generally
 // If using Core Data, you may also wish to append
 #import <CoreData/CoreData.h>
 ```
+
+## Troubleshooting
+
+If you run into any issues with a CocoaPods based installation out of the box the most likely cause is that project or target contains configuration that is overriding the settings provided via CocoaPods. CocoaPods works by adding a .xcconfig file that contains configuration aggregated from the Pods you have installed. If you augment these configuration settings within your target, you have to be sure to include the `$(inherited)` value to pick up the values provided by CocoaPods.
+
+Please be check the following settings for overridden configuration and add the `$(inherited)` if necessary:
+
+1. **OTHER_LDFLAGS**
+1. **HEADER_SEARCH_PATHS**
