@@ -10,7 +10,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 * [[Installing RestKit v0.20.x via Cocoapods]]
 * [[Installing RestKit v0.20.x as a Git Submodule]]
 * [[Upgrading from v0.10.x to v0.20.0]]
-* [[Tutorial : Introduction to RestKit]]
+* [[Getting-Acquainted-with-RestKit]]
 * [API Documentation (master branch)](http://restkit.org/api/master/)
 * [API Documentation (development branch)](http://restkit.org/api/development/)
 
@@ -18,6 +18,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 * [[Object Mapping]]
 * [[Configuring Date and Time Mapping]]
 * [[Unit Testing with RestKit]]
+* [Managed Object Indexing & Search](https://github.com/RestKit/RestKit/blob/development/Code/Search/README.md)
 
 ## Support & Community
 * [[Troubleshooting]]
