@@ -10,7 +10,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 * [[Installing RestKit v0.20.x via Cocoapods]]
 * [[Installing RestKit v0.20.x as a Git Submodule]]
 * [[Upgrading from v0.10.x to v0.20.0]]
-* [[Getting-Acquainted-with-RestKit]]
+* [[Getting Acquainted with RestKit]]
 * [API Documentation (master branch)](http://restkit.org/api/master/)
 * [API Documentation (development branch)](http://restkit.org/api/development/)
 
