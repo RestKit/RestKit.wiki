@@ -6,42 +6,53 @@ One of the big changes is that the custom networking code has been dropped and r
 
 in 0.10:
 
-    RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
-    [objectManager.client setValue:@"foobar" forHTTPHeaderField:@"X-Custom-Header"];
+```objc
+RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
+[objectManager.client setValue:@"foobar" forHTTPHeaderField:@"X-Custom-Header"];
+```
 
 in 0.20:
 
+```objc
     RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
     [objectManager.HTTPClient setDefaultHeader:@"X-Custom-Header" value:@"foobar"];
+```
 
 ### Invalidate Cache
 
 in 0.10:
 
+```objc
     RKObjectManager *objectManager = [RKObjectManager sharedManager];
     [objectManager.client.requestCache invalidateAll];
+```
 
 in 0.20:
 
+```objc
     [ [NSURLCache sharedURLCache] removeAllCachedResponses]
-
+```
 
 ### Activity indicator
 
 in 0.10:
 
+```objc
     RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
     objectManager.client.requestQueue.showsNetworkActivityIndicatorWhenBusy = YES;
+```
 
 in 0.20:
 
+```objc
     [AFNetworkActivityIndicatorManager sharedManager].enabled = YES;
-
+```
 
 ### Adding routes to an object manager's route set
 
 in 0.10:
 
+```objc
     [objectManager.router 
         routeClass:[Activity class] 
         toResourcePath:@"/activity/:identifier"] ;
@@ -49,9 +60,11 @@ in 0.10:
         routeClass:[Activity class] 
         toResourcePath:@"/activity" 
         forMethod:RKRequestMethodPOST] ;
+```
 
 in 0.20:
 
+```objc
     [objectManager.router.routeSet addRoute:[RKRoute 
         routeWithClass:[Activity class] 
         pathPattern:@"/activity/:identifier" 
@@ -60,7 +73,7 @@ in 0.20:
         routeWithClass:[Activity class] 
         pathPattern:@"/activity" 
         method:RKRequestMethodPOST]] ;
-
+```
 
 ### POSTing objects with file uploads
 
@@ -68,6 +81,7 @@ The sample code assumes you've registered a POST route for your object in the ob
 
 in 0.10:
 
+```objc
     RKObjectManager *mgr = [RKObjectManager sharedManager];
     [mgr postObject:obj usingBlock:^(RKObjectLoader *loader) {
         RKParams* params = [RKParams params];
@@ -84,9 +98,11 @@ in 0.10:
             NSLog(@"%@", loaded);
         };
     }];
+```
 
 in 0.20:
 
+```objc
     // But this time assuming you registered a RKRequestDescriptor to handle
     // serializing the other fields.
     RKObjectManager *objectManager = [RKObjectManager sharedManager];
@@ -109,6 +125,7 @@ in 0.20:
     } failure:^(RKObjectRequestOperation *operation, NSError *error) {
         // Error handler.
     }];
+```
 
 ## Object Requests
 
@@ -118,6 +135,7 @@ The big change is the lack of a loader object and the new more consistent callba
 
 In 0.10:
 
+```objc
     [ [RKObjectManager sharedManager] loadObjectsAtResourcePath:@"/examples" usingBlock:^(RKObjectLoader *loader) {
         loader.onDidLoadObjects = ^(NSArray *objects) {
             NSLog(@"It Worked: %@", objects);
@@ -126,9 +144,11 @@ In 0.10:
             NSLog(@"It Failed: %@", error);
         };
     }];
+```
 
 In 0.20:
 
+```objc
     [RKObjectManager.sharedManager getObjectsAtPath:path parameters:nil success:^(RKObjectRequestOperation *operation, RKMappingResult *mappingResult)
     {
         NSLog(@"It Worked: %@", [mappingResult array]);
@@ -137,6 +157,7 @@ In 0.20:
     } failure:^(RKObjectRequestOperation *operation, NSError *error) {
         NSLog(@"It Failed: %@", error);
     }];
+```
 
 ### Serialization 
 
@@ -144,14 +165,17 @@ Serialization has changed quite since the request and response have have have se
 
 In 0.10:
 
+```objc
     RKObjectMapping *serialization = [RKObjectMapping mappingForClass:[NSMutableDictionary class]];
     [serialization mapKeyPath:@"amount" toAttribute:@"reimbursal[amount]"];
     [serialization mapKeyPath:@"fromUserId" toAttribute:@"reimbursal[from_user_id]"];
     [serialization mapKeyPath:@"toUserId" toAttribute:@"reimbursal[to_user_id]"];
     [provider setSerializationMapping:serialization forClass:[RMReimbursal class]];
+```
 
 In 0.20:
 
+```objc
     RKObjectMapping *requestMapping = [RKObjectMapping requestMapping];
     [requestMapping addAttributeMappingsFromDictionary:@{
      @"amount": @"amount",
@@ -162,16 +186,21 @@ In 0.20:
      [RKRequestDescriptor requestDescriptorWithMapping:requestMapping
                                            objectClass:[RMReimbursal class]
                                            rootKeyPath:@"reimbursal"]];
+```
 
 ### Cancel all requests
 
 in 0.10:
 
+```objc
     [[RKClient sharedClient].requestQueue cancelAllRequests];
+```
 
 in 0.20:
 
+```objc
     [[RKObjectManager sharedManager].operationQueue cancelAllOperations];
+```
 
 ## Core Data
 
@@ -181,6 +210,7 @@ TODO: summarize the changes.
 
 In 0.10:
 
+```objc
     // Defined elsewhere:
     RKMapping *userMapping; 
     RKManagedObjectStore *objectStore
@@ -197,9 +227,11 @@ In 0.10:
 
     [mapping mapKeyPath:@"users" toRelationship:@"users"
             withMapping:userMapping];
+```
 
 In 0.20:
 
+```objc
     // Defined elsewhere:
     RKMapping *userMapping;
     RKManagedObjectStore *objectStore;
@@ -219,6 +251,7 @@ In 0.20:
                                                 toKeyPath:@"users"
                                               withMapping:userMapping];
     [mapping addPropertyMapping:userRelationship];
+```
 
 ### Mapping an Object Representation Directly
 
