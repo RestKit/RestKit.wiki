@@ -219,3 +219,17 @@ In 0.20:
                                                 toKeyPath:@"users"
                                               withMapping:userMapping];
     [mapping addPropertyMapping:userRelationship];
+
+### Mapping an Object Representation Directly
+
+```objc
+RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[SomeClass class]];
+[mapping addAttributeMappingsFromDictionary:@{ @"id": @"someClassID", @"name": @"name" }];
+    
+NSDictionary *objectRepresentation = @{ @"id": @(12345), @"name": @"Some Name" };
+SomeClass *someObject = [SomeClass new];
+RKMappingOperation *operation = [[RKMappingOperation alloc] initWithSourceObject:objectRepresentation destinationObject:someObject mapping:mapping];
+RKObjectMappingOperationDataSource *dataSource = [RKObjectMappingOperationDataSource new];
+operation.dataSource = dataSource;
+[operation start];
+```
