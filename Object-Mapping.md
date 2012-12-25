@@ -695,44 +695,44 @@ and construct an error object and set the `outError`. This will cause mapping to
 Look at the NSKeyValueCoding.h and search the web for more info about key-value validation in general.
 
 ## Class Hierarchy
-- **RKObjectManager** - The external client interface for performing object mapping operations on resources
+- **[RKObjectManager](http://restkit.org/api/latest/Classes/RKObjectManager.html)** - The external client interface for performing object mapping operations on resources
 loaded from the network. The object manager is responsible for creating object request operations and brokering interactions
 between the application and object mapping subsystem.
-- **RKObjectRequestOperation** - A subclass of NSOperation that sends an HTTP request and performs an object mapping operation
-on the response body. Responsible for parsing the payload appropriately and initializing an `RKResponseMapperOperation` to handle the mapping.
-- **RKObjectMapping** - A definition of an object mapping for a particular class. Contains a collection of attribute mappings
+- **[RKObjectRequestOperation](http://restkit.org/api/latest/Classes/RKObjectReqeustOperation.html)** - A subclass of NSOperation that sends an HTTP request and performs an object mapping operation
+on the response body. Responsible for parsing the payload appropriately and initializing an [`RKResponseMapperOperation`](http://restkit.org/api/latest/Classes/RKResponseMapperOperation.html) to handle the mapping.
+- **[RKObjectMapping](http://restkit.org/api/latest/Classes/RKObjectMapping.html)** - A definition of an object mapping for a particular class. Contains a collection of attribute mappings
 defining how attributes in a particular mappable object should be mapped onto the target class. Also contains relationship mappings
 specifying how to map nested object structures into one-to-one or one-to-many relationships. Object mappings are registered with the
 mapping provider to define rules for mapping and serializing objects.
-- **RKAttributeMapping** - Defines a mapping from a source keyPath to a destination keyPath within an object mapping
+- **[RKAttributeMapping](http://restkit.org/api/latest/Classes/RKAttributeMapping.html)** - Defines a mapping from a source keyPath to a destination keyPath within an object mapping
 definition. For example, defines a rule that the NSString attribute at the `created_at` keyPath maps to the NSString property at 
 the `createdAt` keyPath on the destination object.
-- **RKRelationshipMapping** - A subclass of `RKObjectAttributeMapping` that defines a mapping to a related mappable object.
+- **[RKRelationshipMapping](http://restkit.org/api/latest/Classes/RKRelationshipMapping.html)** - A subclass of [`RKPropertyMapping`](http://restkit.org/api/latest/Classes/RKPropertyMapping.html) that defines a mapping to a related mappable object.
 Includes an objectMapping property defining the rules for mapping the related object. Used for transforming nested arrays and dictionaries into
 related objects.
-- **RKMapperOperation** - The interface for performing object mapping on mappable data. The mapper takes an a KVC compliant object representation or array of representations and a dictionary key path to object mappings and constructs an `RKMappingResult` by executing instances of `RKMappingOperation` and evaluating the results.
-- **RKMappingOperation** - Responsible for applying an object mapping to a particular mappable representation. Evaluates the attribute mappings
-contained in the `RKObjectMapping` against the mappable dictionary and assigns the results to the target object. Recursively creates child mapping
+- **[RKMapperOperation](http://restkit.org/api/latest/Classes/RKMapperOperation.html)** - The interface for performing object mapping on mappable data. The mapper takes an a KVC compliant object representation or array of representations and a dictionary key path to object mappings and constructs an [`RKMappingResult`](http://restkit.org/api/latest/Classes/RKMappingResult.html) by executing instances of [`RKMappingOperation`](http://restkit.org/api/latest/Classes/RKMappingOperation.html) and evaluating the results.
+- **[RKMappingOperation](http://restkit.org/api/latest/Classes/RKMappingOperation.html)** - Responsible for applying an object mapping to a particular mappable representation. Evaluates the attribute mappings
+contained in the [`RKObjectMapping`](http://restkit.org/api/latest/Classes/RKObjectMapping.html) against the mappable dictionary and assigns the results to the target object. Recursively creates child mapping
 operations for all relationships and continues on until a full object graph has been constructed according to the mapping rules.
-- **RKMappingResult** - When `RKMapperOperation` has finished its work, it will either return nil to indicate an unrecoverable error occurred or
-will return an instance of `RKMappingResult`. The mapping result enables you to coerce the mapped results into the format you wish to work with.
+- **[RKMappingResult](http://restkit.org/api/latest/Classes/RKMappingResult.html)** - When [`RKMapperOperation`](http://restkit.org/api/latest/Classes/RKMapperOperation.html) has finished its work, it will either return nil to indicate an unrecoverable error occurred or
+will return an instance of [`RKMappingResult`](http://restkit.org/api/latest/Classes/RKMappingResult.html). The mapping result enables you to coerce the mapped results into the format you wish to work with.
 The currently available result coercions are: 
     1. `firstObject` - Return the result as a single object. Useful when you know you have mapped a single object back (e.g., used `postObject`).
     1. `array` - Return the result as an array of mapped objects. This will take all the mapped keyPaths and combine all mapped objects
         under those keyPaths and return it as a single array of objects.
     1. `dictionary` - Return the result as a dictionary of keyPaths and mapped object pairs. Useful when you want to identify your results by keyPath.
-- **RKRouter** - Responsible for generating `NSURL` objects for accessing remote representations of objects. Capable of generating a URL by interpolating property values into a string. For example, a path of "/articles/:articleID" when applied to an Article object with a `articleID` property
+- **[RKRouter](http://restkit.org/api/latest/Classes/RKRouter.html)** - Responsible for generating `NSURL` objects for accessing remote representations of objects. Capable of generating a URL by interpolating property values into a string. For example, a path of "/articles/:articleID" when applied to an Article object with a `articleID` property
 with the value 12345, would generate "/articles/12345". The object router is used to generate resource paths when getObject, postObject, putObject and deleteObject
 are invoked.
-- **RKErrorMessage** - A simple class providing for the mapping of server-side error messages back to NSError objects. Contains a single `errorMessage` property. When an
-RKObjectManager is initialized, response descriptors with the "error" and "errors" keyPaths and mappings to RKErrorMessage are registered. This
+- **[RKErrorMessage](http://restkit.org/api/latest/Classes/RKErrorMessage)** - A simple class providing for the mapping of server-side error messages back to `NSError` objects. Contains a single `errorMessage` property. When an
+`RKObjectManager` is initialized, response descriptors with the "error" and "errors" keyPaths and mappings to RKErrorMessage are registered. This
 provides out of the box mapping support for simple error messages. The mappings can be removed or replaced by the developer to handle more advanced error return values,
 such as containing a server side error code or other metadata.
-- **RKPropertyInspector** - An internally used singleton object responsible for cacheing the properties and types of a target class. This is used during object mapping
+- **[RKPropertyInspector](http://restkit.org/api/latest/Classes/RKPropertyInspector.html)** - An internally used singleton object responsible for cacheing the properties and types of a target class. This is used during object mapping
 to transform values at mapping time based on the source and destination types.
-- **RKObjectParameterization** - Responsible for taking Cocoa objects are mapping them into a dictionary of paramters for transport via HTTP to a remote server.  The paramterization takes an instance of an object and maps it back into an `NSMutableDictionary` representation by creating an `RKMappingOperation`. During the mapping process, certain types are transformed into serializable
+- **[RKObjectParameterization](http://restkit.org/api/latest/Classes/RKObjectParameterization.html)** - Responsible for taking Cocoa objects are mapping them into a dictionary of paramters for transport via HTTP to a remote server.  The paramterization takes an instance of an object and maps it back into an `NSMutableDictionary` representation by creating an [`RKMappingOperation`](http://restkit.org/api/latest/Classes/RKMappingOperation.html). During the mapping process, certain types are transformed into serializable
 representation (e.g., NSDate & NSDecimalNumber objects are coerced into NSString instances).
-- **RKMIMETypeSerialization** - Responsible for maintaining the association between MIME Types and the `RKSerialization` class implementations responsible for handling it. A serialization for the 'application/json' MIME Type is registered automatically for the `RKNSJSONSerialization` class.
+- **[RKMIMETypeSerialization](http://restkit.org/api/latest/Classes/RKMIMETypeSerialization.html)** - Responsible for maintaining the association between MIME Types and the [`RKSerialization`](http://restkit.org/api/latest/Classes/RKSerialization.html) class implementations responsible for handling it. A serialization for the 'application/json' MIME Type is registered automatically for the [`RKNSJSONSerialization`](http://restkit.org/api/latest/Classes/RKNSJSONSerialization.html) class.
 
 ## Tasks
 
