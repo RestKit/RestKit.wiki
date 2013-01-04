@@ -4,7 +4,7 @@ RestKit includes a number of helpful classes to aid in the process of testing yo
 
 This guide focuses on the Xcode integrated SenTestingKit support as the lowest common denominator but the classes themselves will work fine under any harness.
 
-**NOTE** - The testing classes are available as of 0.10.0.
+**NOTE** - The testing classes are available as of 0.10.0. This document is current as of version 0.20.0
 
 ## Getting Started
 
@@ -129,8 +129,6 @@ NSString *MIMEType = [RKTestFixture MIMETypeForFixture:@"article.json"];
 UIImage *image = [RKTestFixture imageWithContentsOfFixture:@"file.png"];
 ```
 
-**Note** - RKTestFixture is merely a convenience wrapper for functionality provided by NSBundle+RKAdditions. See the [API docs](http://restkit.org/api/development/Categories/NSBundle+RKAdditions.html) for more info.
-
 ## Testing Object Mappings
 
 Now that we can easily access test data via the `RKTestFixture` interface, we can begin unit testing our object mappings. To do so, we'll work with the `RKMappingTest` class ([API Docs](http://restkit.org/api/development/Classes/RKMappingTest)). RKMappingTest provides an interface for setting expectations about how an object mapping operation should transform data at a source keyPath into a new representation on a destination keyPath.
@@ -158,18 +156,22 @@ Let's take a look at an example:
 - (RKObjectMapping *)articleMapping
 {
 	return [RKObjectMapping mappingForClass:[RKArticle class] usingBlock: ^(RKObjectMapping *mapping) {
-		[mapping mapKeyPath:@"article.title" toAttribute:@"title"];
-		[mapping mapKeyPath:@"article.author" toAttribute:@"author"];
-		[mapping mapKeyPath:@"article.tags" toAttribute:@"tags"];
+		[mapping addAttributeMappingsFromDictionary:@{
+			@"article.title":	@"title",
+			@"article.author":	@"author",
+			@"article.tags":	@"tags"
+		}];
 	}];
 }
 
 - (void)testMappingOfTitle
 {
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
-	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
-	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title"];
-	STAssertNoThrow([test verify], nil);
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
+	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title"]];
+	STAssertTrue([test evaluate]);
+	// or
+	STAssertNoThrow([test verify]);
 }
 
 @end
@@ -177,7 +179,7 @@ Let's take a look at an example:
 
 In this test case, we have configured `RKTestFixture` to fetch fixture data from within our testing bundled as discussed previously, then defined a simple object mapping for our example article data, and then actually performed a test by retrieving the *article.json* fixture from the bundle, configuring a single expectation, and verifying the mapping.
 
-Internally, `RKMappingTest` is implemented by conforming to the `RKObjectMappingOperationDelegate` ([API Docs](http://restkit.org/api/development/Protocols/RKObjectMappingOperationDelegate.html)) protocol and instantiating an `RKObjectMappingOperation` ([API Docs](http://restkit.org/api/development/Classes/RKObjectMappingOperation.html)) to perform the mapping expressed in the test. Each keyPath that is successfully mapped during the execution of the operation is recorded as an event. If mapping completes sucessfully, each expectation added to the mapping test is evaluated by searching for an event that satisfies the expectation. If any expectation should fail to be satisfied, an exception is raised to fail out the test. To get Xcode to report the correct line number in case of failure, the `verify` invocation is wrapped in an `STAssertNoThrow` macro.
+Internally, `RKMappingTest` is implemented by conforming to the `RKMappingOperationDelegate` ([API Docs](http://restkit.org/api/latest/Protocols/RKMappingOperationDelegate.html)) protocol and instantiating an `RKMappingOperation` ([API Docs](http://restkit.org/api/latest/Classes/RKMappingOperation.html)) to perform the mapping expressed in the test. Each keyPath that is successfully mapped during the execution of the operation is recorded as an event. If mapping completes sucessfully, each expectation added to the mapping test is evaluated by searching for an event that satisfies the expectation. If any expectation is not satisfied, then the call to `evaluate` will return `NO` (or the call to `verify` will raise an exception) and Xcode will report a failure at the specific line.
 
 ### Expecting More than just KeyPaths
 
@@ -192,24 +194,24 @@ Let's examine another example:
 - (void)testMappingOfTitleWithValue
 {
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
-	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	
 	// Check the value as well as the keyPaths
-	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"];
-	STAssertNoThrow([test verify], nil);
+	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title" value:@"RestKit Unit Testing"]];
+	STAssertTrue([test evaluate], nil);
 }
 
 - (void)testMappingOfTitleUsingBlock
 {
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
-	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	
 	// Use a block to create arbitrary expectations
-	[test expectMappingFromKeyPath:@"author.title" toKeyPath:@"title" passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"author.title" destinationKeyPath:@"title" evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
             NSString *title = (NSString *)value;
             return [title hasPrefix:@"RestKit"];
-        }];
-	STAssertNoThrow([test verify], nil);
+    }];
+	STAssertTrue([test evaluate], nil);
 }
 
 - (void)testMappingToExplicitObject
@@ -219,8 +221,8 @@ Let's examine another example:
 	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:article];
 	
 	// Check the value as well as the keyPaths
-	[test expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"];
-	STAssertNoThrow([test verify], nil);
+	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title" value:@"RestKit Unit Testing"]];
+	STAssertTrue([test evaluate], nil);
 }
 
 @end
@@ -241,9 +243,9 @@ RKMappingTest is designed for extensibility. The block based expectations provid
  */
 - (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath
 {
-  [self expectMappingFromKeyPath:sourceKeyPath toKeyPath:destinationKeyPath passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+  [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"author.title" destinationKeyPath:@"title" evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
   	return [value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]];
-  }];
+  }]];
 }
 
 /**
@@ -255,9 +257,9 @@ RKMappingTest is designed for extensibility. The block based expectations provid
  */
 - (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath withCount:(NSUInteger)count
 {
-  [self expectMappingFromKeyPath:sourceKeyPath toKeyPath:destinationKeyPath passingTest:^BOOL(RKObjectAttributeMapping *mapping, id value) {
+  [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"author.title" destinationKeyPath:@"title" evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
   	return ([value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]]) && [(NSArray *)value count] == count;
-  }];
+  }]];
 }
 
 @end
@@ -267,10 +269,10 @@ RKMappingTest is designed for extensibility. The block based expectations provid
 - (void)testMappingOfTags
 {
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
-	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	
 	[test expectMappingFromKeyPath:@"article.tags" toCollectionAtKeyPath:@"tags"];
-	STAssertNoThrow([test verify], nil);
+	STAssertTrue([test evaluate], nil);
 }
 
 - (void)testMappingOfTagsWithCount
@@ -279,15 +281,15 @@ RKMappingTest is designed for extensibility. The block based expectations provid
 	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
 	
 	[test expectMappingFromKeyPath:@"article.tags" toCollectionAtKeyPath:@"tags" withCount:3];
-	STAssertNoThrow([test verify], nil);
+	STAssertTrue([test evaluate], nil);
 }
 
 @end
 ```
 
-### Immediate Verification
+### Immediate Evaluation
 
-If you are the sort of developer who conforms to the one expectation per test pattern, `RKMappingTest` can be configured to be less verbose. Consider another example:
+If you are the sort of developer who conforms to the one expectation per test pattern, `RKMappingTest` can be used to immediately evaluate an expectation. Consider another example:
 
 ```objc
 
@@ -296,57 +298,49 @@ If you are the sort of developer who conforms to the one expectation per test pa
 - (RKMappingTest *)articleMappingTest
 {
 	RKMappingTest *articleTest = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
-	articleTest.verifiesOnExpect = YES;
 	return articleTest;
 }
 
 - (void)testMappingOfTitle
 {
-	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.title" toKeyPath:@"title" withValue:@"RestKit Unit Testing"], nil);
+	STAssertTrue([[self articleMappingTest] evaluateExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title" value:@"RestKit Unit Testing"] error:nil], nil);
 }
 
 - (void)testMappingOfAuthor
 {
-	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.author" toKeyPath:@"author" withValue:@"Blake Watters"], nil);
+	STAssertTrue([[self articleMappingTest] evaluateExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.author" destinationKeyPath:@"author" value:@"Blake Watters"] error:nil], nil);
 }
 
 - (void)testMappingOfTags
 {
-	STAssertNoThrow([[self articleMappingTest] expectMappingFromKeyPath:@"article.tags" toKeyPath:@"tags" withValue:[NSArray arrayWithObjects:@"RestKit", @"testing", @"tutorials"), nil);
+	STAssertTrue([[self articleMappingTest] evaluateExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.tags" destinationKeyPath:@"tags" value:@[ @"RestKit", @"testing", @"tutorials" ]] error:nil], nil);
 }
 
 @end
 ```
 
-## Testing Object Loaders
+## Testing Object Request Operations
 
-Up to this point we have been focused on unit testing by working with fixture data available within our application's unit testing bundle. This is a great way to test the low level details of object mapping, but what happens once we begin leveraging RestKit's object mapping engine within the context of an `RKObjectLoader` request/response cycle? To test this piece of the puzzle, we turn to the `RKTestResponseLoader` class [API docs](http://restkit.org/api/development/Classes/RKTestResponseLoader.html). The RKTestResponseLoader class provides an interface for performing asynchronous RestKit requests, but making them *feel* synchronous within the test body. This allows you to write tests in straightforward manner without worrying about callbacks and threading concerns. Instances of `RKTestResponseLoader` can act as the delegate for an `RKRequest` or an `RKObjectLoader` object and will spin the `NSRunLoop` to block the execution of the test when `waitForResponse` is invoked, allowing an asynchronous operation to execute in the background. Once a response is loaded (or a configurable timeout expires), the response loader will stop spinning the run loop and allow the test to continue executing.
+Up to this point we have been focused on unit testing by working with fixture data available within our application's unit testing bundle. This is a great way to test the low level details of object mapping, but what happens once we begin leveraging RestKit's object mapping engine within the context of an `RKObjectRequestOperation` HTTP request/response cycle? As object request operation's are `NSOperation` subclasses, they are trivially testable using the `waitUntilFinished` method or by using an `NSOperationQueue` and invoking `waitUntilAllOperationsAreFinished`. These methods will block execution of the current thread while the asynchronous HTTP and object mapping activities happen on a secondary thread. Once the operation has completed, the operation will yield control back to the main thread and allow the test to continue execution.
 
 Let's take a look at an example, again using our article.json fixture:
 
 ```objc
-- (void)testArticleObjectLoader
+- (void)testArticleObjectRequestOperation
 {
-	RKObjectMappingProvider *mappingProvider = [RKObjectMappingProvider new];
-	[mappingProvider setObjectMapping:[self articleMapping] forResourcePathPattern:@"/article.json"];
-	RKURL *URL = [RKURL URLWithString:@"http://localhost:4567/article.json"];
-	RKObjectLoader *loader = [RKObjectLoader loaderWithURL:URL mappingProvider:mappingProvider];
+	RKResponseDesriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:@"/article.json" statusCodes:[NSIndexSet indexSetWithIndex:200]];
+	NSURL *URL = [NSURL URLWithString:@"http://localhost:4567/article.json"];
+	NSURLRequest *request = [NSURLRequest requestWithURL:URL];
+	RKObjectRequestOperation *requestOperation = [[RKObjectRequestOperation alloc] initWithRequest:request responseDescriptors:@[ responseDescriptor ]];
 	
-	RKTestResponseLoader *responseLoader = [RKTestResponseLoader new];
-	loader.delegate = responseLoader;
-	[responseLoader waitForResponse];
-	STAssertTrue([responseLoader wasSuccessful], @"Expected 200 response");
-	STAssertEquals([responseLoader.objects count], 1, @"Expected to load one article");
+	[requestOperation start];
+	[requestOperation waitUntilFinished];	
+	STAssertTrue(requestOperation.response.statusCode == 200, @"Expected 200 response");
+	STAssertEquals([requestOperation.mappingResult count], 1, @"Expected to load one article");
 }
 ```
 
-The `RKTestResponseLoader` instance provides access to everything you might want to write tests against, including
-
-* `response` - The `RKResponse` returned from the dispatched request.
-* `objects` - The collection of object mapping results returned by the object loader.
-* `error` - The error (if any) generated by the dispatched request.
-
-Review the [API documentation](http://restkit.org/api/development/Classes/RKTestResponseLoader.html) for a complete reference.
+It is important to note that you typically **do not** want to use completion blocks when unit testing object request operations. This is because the completion block is dispatched asynchronously on the calling thread, so your test expectations will fire before the completion block has been invoked. There are various strategies and asynchronous testing libraries available in the iOS space (see support in Expecta, Kiwi, etc), but they are outside the scope of this article. In general, you will want to unit test directly against the `response`, `mappingResult`, and `error` properties of the object request operation.
 
 
 ### Leveraging Sinatra as a Test Server
@@ -424,13 +418,13 @@ Let's take a look at some example code highlighting how to work with the test fa
 
 - (void)testSharedSingleton
 {
-	RKClient *client = [RKTestFactory client];
-	STAssertEquals(client, [RKClient sharedClient], nil);
+	AFHTTPClient *client = [RKTestFactory client];
+	STAssertNotNil(client, nil);
 }
 
-- (void)testTearDownOfSharedClient
+- (void)testTearDownOfSharedObjectManager
 {
-	STAssertNil([RKClient sharedClient], nil);
+	STAssertNil([RKObjectManager sharedManager], nil);
 }
 
 - (void)testPersistenceToObjectStore
@@ -454,7 +448,7 @@ Let's take a look at some example code highlighting how to work with the test fa
 
 ### Customizing the Factory
 
-Out of the box, the test factory provides support for instantiating `RKClient`, `RKObjectManager`, and `RKManagedObjectStore` instances for you. During tear down, all shared singletons are disposed of. This provides adequate management of the RestKit framework level state, but what about your application's own data model concepts? To make things easy, RestKit provides a few optional callbacks into the factory for the application developer. Let's take a look at some more code:
+Out of the box, the test factory provides support for instantiating `AFHTTPClient`, `RKObjectManager`, and `RKManagedObjectStore` instances for you. During tear down, all shared singletons are disposed of. This provides adequate management of the RestKit framework level state, but what about your application's own data model concepts? To make things easy, RestKit provides a few optional callbacks into the factory for the application developer. Let's take a look at some more code:
 
 ```objc
 @interface RKTestFactory (AppExtensions)
@@ -469,7 +463,7 @@ Out of the box, the test factory provides support for instantiating `RKClient`, 
 @implementation RKTestFactory (AppExtensions)
 
 // Perform any global initialization of your testing environment
-+ (void)didInitialize
++ (void)load
 {
 	// This is a great place to configure your test bundle
 	NSBundle *testTargetBundle = [NSBundle bundleWithIdentifier:@"org.restkit.RKTestingExampleTests"];
@@ -477,31 +471,31 @@ Out of the box, the test factory provides support for instantiating `RKClient`, 
 	
 	// Or set logging levels for your tests
 	RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
-}
-
-// Perform any actions you'd like to occur when [RKTestFactory setUp] is invoked
-+ (void)didSetUp
-{
-	// Maybe clear the cache between tests?
-	[RKTestFactory clearCacheDirectory];
-}
-
-// Perform any actions you'd like to occur when [RKTestFactory tearDown] is invoked
-+ (void)didTearDown
-{
-	// Clear out the current User in our data model
-	[RKUser setCurrentUser:nil];	
-}
-
-// Add a new method that returns an Article
-+ (RKArticle *)article
-{
-	RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
-	RKArticle *article = [RKArticle createEntity];
-	article.title = @"RestKit Unit Testing";
-	article.body = @"This is some great text.";
 	
-	return article;
+	[self setSetUpBlock:^{
+		// Maybe clear the cache between tests?
+		[RKTestFactory clearCacheDirectory];
+	}];
+	
+	[self setTearDownBlock:^{
+		// Perform any actions you'd like to occur when [RKTestFactory tearDown] is invoked
+		// Clear out the current User in our data model
+		[RKUser setCurrentUser:nil];	
+	}];
+	
+	/**
+	 Define a new Factory from a block
+	 
+	 You can now build an article by invoking `[RKTestFactory objectFromFactory:@"Article"]` or `[RKTestFactory sharedObjectFromFactory:@"Article"]`. The `sharedObjectFromFactory:` will return the same object across multiple invocations within a single `setUp` and `tearDown` pair.
+	 */
+	[self defineFactory:@"Article" withBlock:^id {
+		RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
+		RKArticle *article = [RKArticle createEntity];
+		article.title = @"RestKit Unit Testing";
+		article.body = @"This is some great text.";
+		
+		return article;
+	}];
 }
 
 @end
