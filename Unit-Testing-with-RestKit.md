@@ -155,13 +155,13 @@ Let's take a look at an example:
 
 - (RKObjectMapping *)articleMapping
 {
-	return [RKObjectMapping mappingForClass:[RKArticle class] usingBlock: ^(RKObjectMapping *mapping) {
-		[mapping addAttributeMappingsFromDictionary:@{
-			@"article.title":	@"title",
-			@"article.author":	@"author",
-			@"article.tags":	@"tags"
-		}];
+	RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[RKArticle class]];
+	[mapping addAttributeMappingsFromDictionary:@{
+		@"article.title":	@"title",
+		@"article.author":	@"author",
+		@"article.tags":	@"tags"
 	}];
+	return mapping;
 }
 
 - (void)testMappingOfTitle
