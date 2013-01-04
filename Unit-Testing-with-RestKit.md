@@ -319,6 +319,115 @@ If you are the sort of developer who conforms to the one expectation per test pa
 @end
 ```
 
+## Core Data Integration
+
+The `RKMappingTest` class is fully integrated with Core Data and uses an identical API for evaluating mapping results on attributes and relationships. In addition, the `RKConnectionTestExpectation` class is provided for evaluating the results of a Core Data relatiobship connection established during mapping.
+
+To test against Core Data, a few properties must be configured appropriately on the `RKMappingTest` instance. These properties include:
+
+1. `managedObjectContext` - A required reference to the `NSManagedObjectContext` in which the mapping test is to be executed. This context can have either the `NSMainQueueConcurrencyType` or the `NSPrivateQueueConcurrencyType`, but it is recommended that you test against a private queue for reasons explained later.
+2. `dataSource` - An instance of `RKManagedObjectMappingOperationDataSource` is required to be configured on the mapping test in order to support relationship connections, object deletion, and identification/creation of managed objects in relationships.
+3. `managedObjectCache` - An object that conforms to the `RKManagedObjectCaching` protocol, such as an instance of `RKFetchRequestCache` or `RKInMemoryManagedObjectCache`.
+
+To simplify configuration, you can opt to provide only a `managedObjectContext` and `managedObjectCache` and the mapping test object will configure itself with a data source and a `RKFetchRequestCache`. These defaults are suitable for most basic unit testing, but you can customize the configuration as appropriate for your needs.
+
+### Testing Object Identification
+
+One common task when working with Core Data models is testing that object identification is proceeding as expected. This can be trivially done using a `RKMappingTest` object. The general approach is to create a `NSManagedObject` that you expect to be match your identification attributes, configure its attributes appropriately, and then evaluate the mapping test against the JSON fixture you expect to satisfy the identification criteria.
+
+Let's look at an example:
+
+```objc
+- (void)testManagedObjectIdentification
+{
+	RKManagedObjectStore *managedObjectStore = [RKTestFactory managedObjectStore];
+	RKEntityMapping *entityMapping = [RKEntityMapping mappingForEntityForName:@"Article" inManagedObjectStore:managedObjectStore];
+	entityMapping.identificationAttributes = @[ @"articleID" ];
+	[entityMapping addAttributeMappingsFromDictionary:@{
+		@"id":		@"articleID",
+		@"title":	@"title"
+	}];
+	NSDictionary *articleRepresentation = @{ "id": 1234, "title": "The Title" };
+	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping withSourceObject:articleRepresentation destinationObject:nil];
+
+	// Configure Core Data
+	mappingTest.managedObjectContext = managedObjectStore.persistentStoreManagedObjectContext;
+
+	// Create an object to match our criteria
+	NSManagedObject *article = [NSEntityDescription insertNewObjectForEntityForName:@"Article" inManagedObjectContext:managedObjectStore.persistentStoreManagedObjectContext];
+	[article setValue:@(1234) forKey:@"articleID"];
+
+	// Let the test perform the mapping
+	[mappingTest performMapping];
+
+	STAssertEquals(article, mappingTest.destinationObject, @"Expected to match the Article, but did not");
+}
+```
+
+Here we have leveraged the `RKMappingTest` to provide a convenient wrapper for executing a mapping operation and then asserted on the results. It is easy to extract the common mapping test configuration into a `setUp` or helper method, and then create derivative tests for all of the attributes, relationships, and connections used by your entities.
+
+### Testing Relationship Connections
+
+As mentioned previously, testing Core Data attributes and relationships uses the same common interface as the non-managed examples presented earlier. If you are leveraging RestKit's support for connecting relationships, then an additional expectation is available for testing the connections.
+
+Imagine that your 'Article' entity is associated with a number of 'Category' entities and they are represented within the JSON as an array of numeric ID's:
+
+```json
+	{ "articleID": 1234, "title": "Core Data Connections", "category_ids": [1,2,3,4] }
+```
+
+RestKit provides a means for establishing a relationship between these entities at mapping time through the `RKConnectionDescription` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionDescription.html])). With a connection object, you describe how your entities are related via dictionary of attributes wherein the dictionary keys correspond to attributes on the source entity (in this case, the 'Article') and the values correspond to attributes of the destination (in this case, the 'Category'). During mapping, RestKit will connect the specified relationship by finding all objects in which the source and destination attributes correspond exactly.
+
+To test these connections, the testing module includes the `RKConnectionTestExpectation` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionTestExpectation.html])), which is capable of verifying that the specified relationship was connected to the appropriate objects using the expected attributes dictionary.
+
+Let's take a look at using this expectation:
+
+```objc
+- (void)testManagedObjectRelationshipConnection
+{
+	RKManagedObjectStore *managedObjectStore = [RKTestFactory managedObjectStore];
+	RKEntityMapping *entityMapping = [RKEntityMapping mappingForEntityForName:@"Article" inManagedObjectStore:managedObjectStore];
+	entityMapping.identificationAttributes = @[ @"articleID" ];
+	[entityMapping addAttributeMappingsFromDictionary:@{
+		@"id":				@"articleID",
+		@"title":			@"title",
+		@"category_ids":	@"categoryIDs"
+	}];
+
+	// Add a connection from our Article's list of `categoryIDs` to all Category objects with a matching `categoryID`
+	[entityMapping addConnectionForRelationship:@"categories" connectedBy:@{ @"categoryIDs": @"categoryID" }];
+
+	NSDictionary *articleRepresentation = @{ @"id": @(1234), @"title": @"The Title", @"category_ids": @[ @(1), @(2), @(3), @(4) ] };
+	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping withSourceObject:articleRepresentation destinationObject:nil];
+
+	// Configure Core Data
+	mappingTest.managedObjectContext = managedObjectStore.persistentStoreManagedObjectContext;
+
+	// Create Category objects to match our criteria
+	NSManagedObject *category_1 = [NSEntityDescription insertNewObjectForEntityForName:@"Category" inManagedObjectContext:managedObjectStore.persistentStoreManagedObjectContext];
+	[category_1 setValue:@(1) forKey:@"categoryID"];
+	[category_1 setValue:@"Hacking" forKey:@"title"];
+
+	NSManagedObject *category_2 = [NSEntityDescription insertNewObjectForEntityForName:@"Category" inManagedObjectContext:managedObjectStore.persistentStoreManagedObjectContext];
+	[category_2 setValue:@(2) forKey:@"categoryID"];
+	[category_2 setValue:@"Objective-C" forKey:@"title"];
+
+	NSManagedObject *category_3 = [NSEntityDescription insertNewObjectForEntityForName:@"Category" inManagedObjectContext:managedObjectStore.persistentStoreManagedObjectContext];
+	[category_3 setValue:@(3) forKey:@"categoryID"];
+	[category_3 setValue:@"RestKit" forKey:@"title"];
+
+	NSManagedObject *category_4 = [NSEntityDescription insertNewObjectForEntityForName:@"Category" inManagedObjectContext:managedObjectStore.persistentStoreManagedObjectContext];
+	[category_4 setValue:@(4) forKey:@"categoryID"];
+	[category_4 setValue:@"Cocoa" forKey:@"title"];
+
+	// Configure an expectation for our connection
+	[mappingTest addExpectation:[RKConnectionTestExpectation expectationWithRelationshipName:@"categories" attributes:@{ @"categoryIDs": @"categoryID" } values:[NSSet setWithObjects:category_1, category_2, category_3, category_4, nil]];
+
+	BOOL success = [mappingTest evaluate];
+	STAssertTrue(success, @"Expected connection to be satisfied, but was not.")
+}
+```
+
 ## Testing Object Request Operations
 
 Up to this point we have been focused on unit testing by working with fixture data available within our application's unit testing bundle. This is a great way to test the low level details of object mapping, but what happens once we begin leveraging RestKit's object mapping engine within the context of an `RKObjectRequestOperation` HTTP request/response cycle? As object request operation's are `NSOperation` subclasses, they are trivially testable using the `waitUntilFinished` method or by using an `NSOperationQueue` and invoking `waitUntilAllOperationsAreFinished`. These methods will block execution of the current thread while the asynchronous HTTP and object mapping activities happen on a secondary thread. Once the operation has completed, the operation will yield control back to the main thread and allow the test to continue execution.
