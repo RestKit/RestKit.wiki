@@ -1,6 +1,7 @@
-tl;dr:
+# Quick Start
 
-    pod 'RestKit', '~>  0.20.0pre'
+1. `pod 'RestKit', '~>  0.20.0pre'`
+1. [Updated your Pre-compiled Header File][Adding Frameworks to the Precompiled Header File] to include Core Services, System Configuration and Core Data (if you are working with it).
 
 # If you're new to CocoaPods
 
