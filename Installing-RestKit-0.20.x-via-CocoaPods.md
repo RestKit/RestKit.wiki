@@ -1,6 +1,6 @@
 # Installing RestKit 0.20.x via CocoaPods
 
-# Quick Start
+## Quick Start
 
 1. Update your **Podfile** to include `pod 'RestKit', '~>  0.20.0pre'`
 1. Update your Pre-compiled Header File to include **System Configuration**, **Core Services** (OS X) or **Mobile Core Services** (iOS) and **Core Data** (if you are working with it).
