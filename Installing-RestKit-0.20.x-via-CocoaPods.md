@@ -20,22 +20,24 @@ The process of using CocoaPods is typically:
 For more information on CocoaPods, see [http://cocoapods.org/](http://cocoapods.org/)
 
 ## Installing CocoaPods
-   1. gem install cocoapods
-   1. pod setup
+   1. `gem install cocoapods`
+   1. `pod setup`
 
 ## Creating your Podfile 
 Create the Podfile in the root of your Xcode project directory. Here's an example Podfile pulling in the lastest RestKit:
 
+```ruby
     platform :ios, '5.0'
     # platform :osx, '10.7'
     pod 'RestKit', '~>  0.20.0pre'
+```
 
 Note that if you are installing into an OS X app, you'll want to comment out the `:ios` platform declaration and enable the `:osx` platform declaration instead.
 
 ## Running pod install
 Do this from the root of your Xcode project directory, where your Podfile is.  
 
-   1. pod install 
+   1. `pod install`
 
 You should now have a '.xcworkspace' file within your project directory. You will use this workspace going forward instead of the '.xcodeproj' file.
 
