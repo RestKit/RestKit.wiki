@@ -12,10 +12,10 @@ Read below for more details.
 CocoaPods is a dependency manager for iOS. It lets you specify and manage your 3rd-party library dependencies in a single text file (called a "Podfile").  CocoaPods uses a command-line executable ("pod"), and its end result is a new .xcworkspace based on your .xcodeproj, that already has all the 3rd-party code pulled in.
 
 The process of using CocoaPods is typically:
-   1. You create a Podfile.
-   1. You run "pod install Podfile".
+   1. Create a **Podfile** and configure library dependencies.
+   1. Execute `pod install`.
    1. CocoaPods downloads the 3rd-party code and creates a new .xcworkspace.
-   1. From now on, you use that .xcworkspace to open your project in Xcode.
+   1. From now on, you use the .xcworkspace file to open your project in Xcode.
 
 For more information on CocoaPods, see [http://cocoapods.org/](http://cocoapods.org/)
 
