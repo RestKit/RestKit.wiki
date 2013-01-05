@@ -48,6 +48,31 @@ in 0.20:
     [AFNetworkActivityIndicatorManager sharedManager].enabled = YES;
 ```
 
+
+### Network Reachability Alert
+
+In 0.10:
+
+```objc
+objectManager.client.serviceUnavailableAlertEnabled = YES;
+
+```
+
+In 0.20:
+
+```objc
+[objectManager.HTTPClient setReachabilityStatusChangeBlock:^(AFNetworkReachabilityStatus status) {
+    if (status == AFNetworkReachabilityStatusNotReachable) {
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"No network connection"
+                                                        message:@"You must be connected to the internet to use this app."
+                                                       delegate:nil
+                                              cancelButtonTitle:@"OK"
+                                              otherButtonTitles:nil];
+        [alert show];
+    }
+}];
+```
+
 ### Adding routes to an object manager's route set
 
 in 0.10:
