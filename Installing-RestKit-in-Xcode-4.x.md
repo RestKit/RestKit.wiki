@@ -1,5 +1,11 @@
 # RestKit Installation on Xcode 4.x as a Git Submodule
 
+## Outdated Warning
+
+This document covers RestKit 0.10.x. If you are looking for 0.20.x, please refer to: [[Installing RestKit v0.20.x as a Git Submodule]]
+
+--
+
 This document describes the installation process for getting RestKit installed into an iOS project built using Xcode 4.x. If you have trouble building or running your app after completing the guide, please refer to the [[Installation Troubleshooting]] wiki page.
 
 ## Adding the Submodule
