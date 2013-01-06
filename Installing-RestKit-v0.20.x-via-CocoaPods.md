@@ -1,4 +1,4 @@
-# Installing RestKit 0.20.x via CocoaPods
+# Installing RestKit v0.20.x via CocoaPods
 
 # Quick Start
 
