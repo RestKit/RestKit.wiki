@@ -2,7 +2,7 @@
 
 ## Outdated Warning
 
-This document covers RestKit 0.10.x. If you are looking for 0.20.x, please refer to: [[Installing RestKit v0.20.x as a Git Submodule]]
+This document covers RestKit **v0.10.x**. If you are looking for **v0.20.x**, please refer to: [[Installing RestKit v0.20.x as a Git Submodule]]
 
 --
 
