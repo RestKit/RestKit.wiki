@@ -6,7 +6,7 @@ This document describes the installation process for getting RestKit installed i
 
 The recommended installation mechanism for RestKit is via CocoaPods. CocoaPods is an Objective-C library dependency manager that streamlines the process of installing, configuring, and updating third-party libraries.
 
-Please consult the [[Installation via CocoaPods]] page if you wish to utilize CocoaPods to install RestKit.
+Please consult the [[Installing RestKit v0.20.x via CocoaPods]] page if you wish to utilize CocoaPods to install RestKit.
 
 You can learn more about CocoaPods at the website: [http://cocoapods.org/](http://cocoapods.org/)
 
