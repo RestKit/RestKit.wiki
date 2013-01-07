@@ -32,7 +32,8 @@ All of RestKit's higher level functionality is built on top of the network layer
 RKClient is a web client object configured to talk to a particular web server. It is initialized with a base URL and allows you to set configuration that is common to the requests in your application, such as HTTP headers and authentication information. There are currently 2 authentication techniques supported: [[HTTP Authentication Support on RestKit]] and [[OAuth Support on RestKit]] (which includes OAuth1 and OAuth2). While you are free to initialize as many instances of RKClient as is appropriate for your application, there is a shared singleton instance that is globally available. This singleton instance is often configured in your app delegate's `applicationDidFinishLaunching:withOptions:` method:
 
 ```objc
-    - (void)applicationDidFinishLaunching:(UIApplication*)application withOptions:(NSDictionary*)options {
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+    {
         [RKClient clientWithBaseURLString:@"http://restkit.org"];
     }
 ```
