@@ -827,9 +827,10 @@ if (parsedData == nil && error) {
 }
 
 NSDictionary *mappingsDictionary = @{ @"someKeyPath": someMapping };
-RKMapperOperation* mapper = [[RKMapperOperation alloc] initWithObject:parsedData mappingsDictionary:mappingsDictionary];
-RKMappingResult* result = [mapper performMapping];
-if (result) {
+RKMapperOperation *mapper = [[RKMapperOperation alloc] initWithRepresentation:parsedData mappingsDictionary:mappingsDictionary];
+NSError *mappingError = nil;
+BOOL isMapped = [mapper execute:&mappingError];
+if (isMapped && !mappingError) {
     // Yay! Mapping finished successfully
 }
 ```
