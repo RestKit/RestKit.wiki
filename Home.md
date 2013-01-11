@@ -29,7 +29,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 
 ## Developer Documentation
 * [[Contributing to RestKit]]
-* [[Running & Writing Tests]]
+* [Running & Writing Tests](https://github.com/RestKit/RestKit/blob/development/Tests/README.md)
 * [[Authoring Documentation]]
 
 ## Version History
