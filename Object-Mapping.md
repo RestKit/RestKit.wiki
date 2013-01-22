@@ -500,7 +500,7 @@ You will note that this JSON is problematic compared to our earlier examples bec
 exists as the key in a dictionary, rather than a value. We handle this by creating an object mapping and using a new
 type of mapping definition:
 
-```json
+```objc
 RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class] ];
 [mapping addAttributeMappingFromKeyOfRepresentationToAttribute:@"username"];
 [mapping addAttributeMappingsFromDictionary:@{
@@ -536,7 +536,7 @@ There is also a subtlety with nesting mappings and collections like this:
 In these cases it is impossible for RestKit to automatically determine if the dictionary represents a single object or
 a collection with dynamic attributes. In these cases, you must give RestKit a hint if you have a collection:
 
-```json
+```objc
 RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class] ];
 mapping.forceCollectionMapping = YES;
 [mapping addAttributeMappingFromKeyOfRepresentationToAttribute:@"username"];
