@@ -150,6 +150,7 @@ in 0.20:
     } failure:^(RKObjectRequestOperation *operation, NSError *error) {
         // Error handler.
     }];
+    [objectManager enqueueObjectRequestOperation:operation];
 ```
 
 ## Object Requests
