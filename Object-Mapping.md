@@ -753,7 +753,7 @@ RKObjectAttributeMapping* titleMapping = [RKAttributeMapping mappingFromKeyPath:
 }];
 
 // Configure relationship mappings
-RKObjectMapping* commentMapping = [RKObjectMapping MappingForClass:[Comment class] ];
+RKObjectMapping* commentMapping = [RKObjectMapping mappingForClass:[Comment class] ];
 // Direct configuration of instances
 RKObjectRelationshipMapping* articleCommentsMapping = [RKRelationshipMapping relationshipMappingFromKeyPath:@"comments" toKeyPath:@"comments" withMapping:commentMapping];
 [mapping addPropertyMapping:articleCommentsMapping];
