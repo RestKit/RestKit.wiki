@@ -821,7 +821,7 @@ NSString* JSONString = @"{ \\"name\\": \\"The name\\", \\"number\\": 12345}";
 NSString* MIMEType = @"application/json";
 NSError* error;
 NSData *data = [JSONString dataUsingEncoding:NSUTF8StringEncoding];
-id parsedData = [RKMIMETypeSerialization objectFromData:data error:&error]
+id parsedData = [RKMIMETypeSerialization objectFromData:data MIMEType:MIMEType error:&error];
 if (parsedData == nil && error) {
     // Parser error...
 }
