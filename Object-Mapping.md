@@ -257,9 +257,14 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
 }];
 
 // Define the relationship mapping
-[articleMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"author" toKeyPath:@"author" withMapping:authorMapping]];
+[articleMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"author"
+                                                                               toKeyPath:@"author"
+                                                                             withMapping:authorMapping]];
 
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:nil keyPath:@"articles" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping
+                                                                                   pathPattern:nil
+                                                                                       keyPath:@"articles"
+                                                                                   statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 ```
 
 That's all there is to it. RestKit is now configured to map the above JSON into an array of Article objects, each of which has a related Author object. The
