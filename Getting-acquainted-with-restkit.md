@@ -1,2 +1,0 @@
-There is currently no "Getting Acquainted with RestKit" page for the latest version.
-There is an [old version of this page](https://github.com/RestKit/RestKit/wiki/Getting-Acquainted-with-RestKit-%28Up-to-version-v0.10%29).
