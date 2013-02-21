@@ -186,7 +186,7 @@ In 0.20:
 
 ### Serialization 
 
-Serialization has changed quite since the request and response have have have separate mappings. 
+Serialization has changed quite a bit since the request and response have separate mappings. 
 
 In 0.10:
 
