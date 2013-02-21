@@ -299,7 +299,7 @@ we have constructed a request descriptor expressing how the mapping and our clas
 Article* article = [Article new];
 article.title = @"This is my new article!";
 article.body = @"RestKit is pretty cool. This is kinda slick.";
-[[RKObjectManager sharedManager] postObject:article path:@"/articles/1234" parameters:nil success:nil failure:nil];
+[[RKObjectManager sharedManager] postObject:article path:@"/articles" parameters:nil success:nil failure:nil];
 ```
 
 So how do these pieces connect, you may be asking? When we invoke `postObject:path:parameters:success:failure:`, we are asking the object message to create and enqueue an object request operation in which the given object has been parameterized (that is, object mapped into a dictionary of parameters) and set as the request body. Behind the scenes, there is quite a bit of magic to this process. Let's take a look:
