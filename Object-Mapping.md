@@ -364,7 +364,7 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
 
 RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:@"/articles" keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 
-[[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor]];
+[[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
 ```
 
 Rather than configuring the request descriptor by key path, we have specified a path pattern. This pattern is evaluated against the URL from which the response was loaded by stripping the `baseURL` string from the URL and then passing the remaining path into an instance of `RKPathMatcher`. The path matcher evaluates URL patterns to produce matches with patterns such as '/articles/:articleID', which would match against '/articles/1234' or '/articles/some-great-article'.
