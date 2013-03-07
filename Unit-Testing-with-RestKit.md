@@ -44,9 +44,15 @@ Add your test target to this scheme
 8. Input *"bundle loader"* into the search bar on the top right of Xcode's main editing pane to filter the list of Build Settings. Double click on **Bundle Loader** and input `"$(BUILT_PRODUCTS_DIR)/YOUR_APP_NAME_HERE.app/YOUR_APP_NAME_HERE"`, appropriately substituting **YOUR_APP_NAME_HERE** with the actual name of your app. In the example case, the app name is `RKTestingExample`, so the value for the Bundle Loader setting configured as `$(BUILT_PRODUCTS_DIR)/RKTestingExample.app/RKTestingExample`. Type enter to dismiss the dialog.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/06-Set_Bundle_Loader.png)
 9. Clear the search text and replace it with *"test host"*. Double click on the **Test Host** setting to reveal the editing sheet and enter `$(BUNDLE_LOADER)` into the text field, then type enter to dismiss the dialog.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/07-Set_Test_Host.png)
 8. Clear the search text and replace it with *"header search paths"*. Double click on the **Header Search Paths** setting to reveal the editing sheet. Click the **+** button to add a new entry, input `"$(BUILT_PRODUCTS_DIR)/../../Headers"` and type enter to save the entry. Click outside of the dialog to dismiss it and save the entry.  ![](http://dl.dropbox.com/u/2670210/RestKit/Assets/Testing/08-Add_Header_Search_Path.png)
-9. If you installed RestKit with CocoaPods, you have to do the following additional steps.
-10. On the **Header Search Paths** setting, click the + button to add a new entry and input `${PODS_HEADERS_SEARCH_PATHS}` and type enter to save the entry. Click outside of the dialog to dismiss it and save the entry.
-11. If you encounter errors like `someRestKitLibrary.h not found` while you are at **Verifying the Setup**, then it probably means that CocoaPods did not configure your test target to use the pods (dependencies). To fix, go to Project > Info > Configurations > change `Based on Configuration File` to `Pods`. Like this:
+
+#### CocoaPods
+If you installed RestKit with CocoaPods, you have to do the following additional steps:
+
+1. Ensure that you have included the `RestKit/Testing` subspec in your Podfile. The testing classes are not included with the default RestKit installation.
+1. Ensure that your **Framework Search Paths** includes `$(inherited)`. If no entry exists, click the + button to add a new entry and input `$(inherited)` and type enter to save the entry. Click outside of the dialog to dismiss it and save the entry.
+1. Ensure that your **Header Search Paths** includes `$(inherited)`
+1. Ensure that your **Library Search Paths** includes `$(inherited)`
+1. Ensure that your Test Target is configured to use the CocoaPods Configuration File. To do so, go to Project > Info > Configurations > change `Based on Configuration File` to `Pods`. Like this:
 
 ![](http://samwize.com/images/cocoapods-unit-test-configure.png)
 
