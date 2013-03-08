@@ -815,7 +815,7 @@ NSError* error;
 NSDictionary *parameters = [RKObjectParameterization parametersWithObject:object requestDescriptor:requestDescriptor error:&error];
 
 // Serialize the object to JSON
-NSData *JSON = [RKMIMETypeSerialization dataFromObject:user MIMEType:RKMIMETypeJSON error:&error];
+NSData *JSON = [RKMIMETypeSerialization dataFromObject:parameters MIMEType:RKMIMETypeJSON error:&error];
 ```
 
 ### Performing a Mapping
