@@ -245,7 +245,7 @@ Now we just need to configure RestKit to map the data appropriately. Let's exten
 ```objc
 // Create our new Author mapping
 RKObjectMapping* authorMapping = [RKObjectMapping mappingForClass:[Author class] ];
-// NOTE: When your source and destination key paths are symmetrical, you can use mapAttributes: as a shortcut
+// NOTE: When your source and destination key paths are symmetrical, you can use mapAttributesFromArray: as a shortcut instead of mapAttributesFromDictionary
 [authorMapping addAttributeMappingsFromArray:@[ @"name", @"email" ]];
 
 // Now configure the Article mapping
