@@ -2,7 +2,7 @@
 
 # Quick Start
 
-1. Update your **Podfile** to include `pod 'RestKit', '~>  0.20.0pre'`
+1. Update your **Podfile** to include `pod 'RestKit', '~>  0.20.0'`
 1. Update your Pre-compiled Header File to include **System Configuration**, **Core Services** (OS X) or **Mobile Core Services** (iOS) and **Core Data** (if you are working with it).
 
 Read below for more details.
@@ -29,7 +29,7 @@ Create the Podfile in the root of your Xcode project directory. Here's an exampl
 ```ruby
     platform :ios, '5.0'
     # platform :osx, '10.7'
-    pod 'RestKit', '~>  0.20.0pre'
+    pod 'RestKit', '~>  0.20.0'
 ```
 
 Note that if you are installing into an OS X app, you'll want to comment out the `:ios` platform declaration and enable the `:osx` platform declaration instead.
