@@ -19,6 +19,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 * [[Configuring Date and Time Mapping]]
 * [[Unit Testing with RestKit]]
 * [Managed Object Indexing & Search](https://github.com/RestKit/RestKit/blob/development/Code/Search/README.md)
+* [[RestKit Extensions]]
 
 ## Support & Community
 * [[Troubleshooting]]
