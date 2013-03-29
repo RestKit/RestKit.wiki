@@ -842,5 +842,5 @@ if (isMapped && !mappingError) {
 
 ### Registering a Serialization Class
 ```objc
-[RKMIMEType registerClass:[MySerialization class] forMIMEType:@"this/that"];
+[RKMIMETypeSerialization registerClass:[MySerialization class] forMIMEType:@"this/that"];
 ```
