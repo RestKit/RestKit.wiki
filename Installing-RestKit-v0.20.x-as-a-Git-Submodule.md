@@ -11,7 +11,7 @@ Please consult the [[Installing RestKit v0.20.x via CocoaPods]] page if you wish
 You can learn more about CocoaPods at the website: [http://cocoapods.org/](http://cocoapods.org/)
 
 ## Adding the Submodule
-We recommend using a Git submodule to manage your installation of RestKit. The first step to installation is to add the submodule to your project:
+If you do not wish to use CocoaPods then the secondary recommendation is to use a submodule. This allows you to easily track updates using standard Git commands. The first step to installation is to add the submodule to your project:
 
 ```
 $ cd /path/to/MyApplication
