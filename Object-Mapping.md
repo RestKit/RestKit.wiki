@@ -614,7 +614,7 @@ RKObjectMapping* boyMapping = [RKObjectMapping mappingForClass:[Boy class] ];
 [boyMapping addAttributeMappingsFromArray:@[ @"name" ]];
 RKObjectMapping* girlMapping = [RKObjectMapping mappingForClass:[Girl class] ];
 [girlMapping addAttributeMappingsFromArray:@[ @"name" ]];
-`RKDynamicMapping`* dynamicMapping = [`RKDynamicMapping` dynamicMapping];
+RKDynamicMapping* dynamicMapping = [RKDynamicMapping dynamicMapping];
 [boyMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toRelationship:@"friends" withMapping:dynamicMapping]];
 [girlMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toRelationship:@"friends" withMapping:dynamicMapping]];
 
