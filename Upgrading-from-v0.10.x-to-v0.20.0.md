@@ -20,7 +20,7 @@ See the [API Docs](http://restkit.org/api/latest/Classes/RKObjectRequestOperatio
 
 Aside from the basic success/failure scenarios, AFNetworking exposes many common tasks via the [`AFHTTPURLConnection`](http://afnetworking.github.io/AFNetworking/Classes/AFURLConnectionOperation.html) class, which is the superclass of [`AFHTTPRequestOperation`](http://afnetworking.github.io/AFNetworking/Classes/AFHTTPRequestOperation.html) and implements the [`NSURLConnectionDelegate`](https://developer.apple.com/library/mac/#documentation/Foundation/Reference/NSURLConnectionDelegate_Protocol/Reference/Reference.html) and [`NSURLConnectionDataDelegate`](http://developer.apple.com/library/ios/#documentation/Foundation/Reference/NSURLConnectionDataDelegate_protocol/Reference/Reference.html) protocols. You can utilize these blocks and subclassing strategies to accomplish all other tasks that were previously done via `RKRequest` or `RKObjectLoader`.
 
-Additional detail about the specific interactions between RestKit, AFNetworking, and NSURLConnection are explored in detail in the [AFNetworking Integration] guide.
+Additional detail about the specific interactions between RestKit, AFNetworking, and NSURLConnection are explored in detail in the [[AFNetworking Integration]] guide.
 
 ### HTTP Headers
 
