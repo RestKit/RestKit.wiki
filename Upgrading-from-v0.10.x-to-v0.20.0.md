@@ -2,6 +2,26 @@
 
 One of the big changes is that the custom networking code has been dropped and replaced by the widely used [AFNetworking](https://github.com/AFNetworking/AFNetworking) library. This means `RKClient` and related classes are no longer part of RestKit.
 
+### Delegates
+
+The delegate protocols `RKRequestDelegate` and `RKObjectLoaderDelegate` have been removed from the project in favor of block based approaches. The most common, required methods of these protocols such as `request:didLoadResponse:`, `request:didLoadError:`, `objectLoader:didLoadObjects:`, and `objectLoader:didLoadError:` have been replaced with completion blocks on the `AFHTTPRequestOperation` and `RKObjectRequestOperation` classes. In general, these completion blocks are specified as a pair of `success` and `failure` blocks:
+
+``` objc
+RKObjectRequestOperation *operation = [[RKObjectRequestOperation alloc] initWithRequest:request responseDescriptors:@[responseDescriptor]]; 
+[operation setCompletionBlockWithSuccess:^(RKObjectRequestOperation *operation, RKMappingResult *result) {
+    // This is the success block
+} failure:^(RKObjectRequestOperation *operation, NSError *error) {
+    // This is the failure block
+}];
+[operation start];
+```
+
+See the [API Docs](http://restkit.org/api/latest/Classes/RKObjectRequestOperation.html#//api/name/setCompletionBlockWithSuccess:failure:) for more information.
+
+Aside from the basic success/failure scenarios, AFNetworking exposes many common tasks via the [`AFHTTPURLConnection`](http://afnetworking.github.io/AFNetworking/Classes/AFURLConnectionOperation.html) class, which is the superclass of [`AFHTTPRequestOperation`](http://afnetworking.github.io/AFNetworking/Classes/AFHTTPRequestOperation.html) and implements the [`NSURLConnectionDelegate`](https://developer.apple.com/library/mac/#documentation/Foundation/Reference/NSURLConnectionDelegate_Protocol/Reference/Reference.html) and [`NSURLConnectionDataDelegate`](http://developer.apple.com/library/ios/#documentation/Foundation/Reference/NSURLConnectionDataDelegate_protocol/Reference/Reference.html) protocols. You can utilize these blocks and subclassing strategies to accomplish all other tasks that were previously done via `RKRequest` or `RKObjectLoader`.
+
+Additional detail about the specific interactions between RestKit, AFNetworking, and NSURLConnection are explored in detail in the [AFNetworking Integration] guide.
+
 ### HTTP Headers
 
 in 0.10:
