@@ -615,8 +615,8 @@ RKObjectMapping* boyMapping = [RKObjectMapping mappingForClass:[Boy class] ];
 RKObjectMapping* girlMapping = [RKObjectMapping mappingForClass:[Girl class] ];
 [girlMapping addAttributeMappingsFromArray:@[ @"name" ]];
 RKDynamicMapping* dynamicMapping = [RKDynamicMapping new];
-[boyMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toRelationship:@"friends" withMapping:dynamicMapping]];
-[girlMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toRelationship:@"friends" withMapping:dynamicMapping]];
+[boyMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toKeyPath:@"friends" withMapping:dynamicMapping]];
+[girlMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toKeyPath:@"friends" withMapping:dynamicMapping]];
 
 // Connect a response descriptor for our dynamic mapping
 RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:dynamicMapping pathPattern:nil keyPath:@"people" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
