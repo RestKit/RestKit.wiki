@@ -303,13 +303,15 @@ In 0.20:
 In 0.10
 
 ```objc
-    [RKManagedObjectMapping mappingForClass:[self class] inManagedObjectStore:[RKObjectManager sharedManager].objectStore];
+    [RKManagedObjectMapping mappingForClass:[RMHousehold class]
+                       inManagedObjectStore:[RKObjectManager sharedManager].objectStore];
 ```
 
 In 0.20
 
 ```objc
-    [RKEntityMapping mappingForEntityForName:[[self class] description] inManagedObjectStore:[RKObjectManager sharedManager].managedObjectStore];
+    [RKEntityMapping mappingForEntityForName:@"RMHousehold"
+                        inManagedObjectStore:[RKObjectManager sharedManager].managedObjectStore];
 ```
 
 ### Mapping an Object Representation Directly
