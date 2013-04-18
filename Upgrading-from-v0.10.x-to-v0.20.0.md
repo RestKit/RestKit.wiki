@@ -298,6 +298,20 @@ In 0.20:
     [mapping addPropertyMapping:userRelationship];
 ```
 
+### RKManagedObjectMapping
+
+In 0.10
+
+```objc
+    [RKManagedObjectMapping mappingForClass:[self class] inManagedObjectStore:[RKObjectManager sharedManager].objectStore];
+```
+
+In 0.20
+
+```objc
+    [RKEntityMapping mappingForEntityForName:[[self class] description] inManagedObjectStore:[RKObjectManager sharedManager].managedObjectStore];
+```
+
 ### Mapping an Object Representation Directly
 
 ```objc
