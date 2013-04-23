@@ -327,3 +327,17 @@ RKObjectMappingOperationDataSource *dataSource = [RKObjectMappingOperationDataSo
 operation.dataSource = dataSource;
 [operation start];
 ```
+
+## Miscellaneous
+
+In 0.10
+
+```objc
+NSString *directory = [RKDirectory applicationDataDirectory];
+```
+
+In 0.20
+```objc
+NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+NSString *directory = ([paths count] > 0) ? [paths objectAtIndex:0] : nil;
+```
