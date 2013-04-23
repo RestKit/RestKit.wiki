@@ -314,6 +314,20 @@ In 0.20
                         inManagedObjectStore:[RKObjectManager sharedManager].managedObjectStore];
 ```
 
+### RKManagedObjectStore
+
+In 0.10
+
+```objc
+    RKManagedObjectStore *managedObjectStore = [RKManagedObjectStore managedObjectStoreWithStoreFilename:storeFilename];
+```
+
+In 0.20
+
+```objc
+// TODO
+```
+
 ### Mapping an Object Representation Directly
 
 ```objc
