@@ -319,7 +319,8 @@ In 0.20
 In 0.10
 
 ```objc
-    RKManagedObjectStore *managedObjectStore = [RKManagedObjectStore managedObjectStoreWithStoreFilename:storeFilename];
+RKManagedObjectStore *managedObjectStore =
+[RKManagedObjectStore managedObjectStoreWithStoreFilename:storeFilename];
 ```
 
 In 0.20
