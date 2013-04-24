@@ -50,7 +50,7 @@ in 0.10:
 in 0.20:
 
 ```objc
-    [ [NSURLCache sharedURLCache] removeAllCachedResponses]
+    [[NSURLCache sharedURLCache] removeAllCachedResponses];
 ```
 
 ### Activity indicator
