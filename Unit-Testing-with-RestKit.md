@@ -390,9 +390,9 @@ Imagine that your 'Article' entity is associated with a number of 'Category' ent
 	{ "articleID": 1234, "title": "Core Data Connections", "category_ids": [1,2,3,4] }
 ```
 
-RestKit provides a means for establishing a relationship between these entities at mapping time through the `RKConnectionDescription` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionDescription.html])). With a connection object, you describe how your entities are related via dictionary of attributes wherein the dictionary keys correspond to attributes on the source entity (in this case, the 'Article') and the values correspond to attributes of the destination (in this case, the 'Category'). During mapping, RestKit will connect the specified relationship by finding all objects in which the source and destination attributes correspond exactly.
+RestKit provides a means for establishing a relationship between these entities at mapping time through the `RKConnectionDescription` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionDescription.html)). With a connection object, you describe how your entities are related via dictionary of attributes wherein the dictionary keys correspond to attributes on the source entity (in this case, the 'Article') and the values correspond to attributes of the destination (in this case, the 'Category'). During mapping, RestKit will connect the specified relationship by finding all objects in which the source and destination attributes correspond exactly.
 
-To test these connections, the testing module includes the `RKConnectionTestExpectation` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionTestExpectation.html])), which is capable of verifying that the specified relationship was connected to the appropriate objects using the expected attributes dictionary.
+To test these connections, the testing module includes the `RKConnectionTestExpectation` class ([API Docs](http://restkit.org/api/development/Classes/RKConnectionTestExpectation.html)), which is capable of verifying that the specified relationship was connected to the appropriate objects using the expected attributes dictionary.
 
 Let's take a look at using this expectation:
 
