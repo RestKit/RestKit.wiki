@@ -362,7 +362,7 @@ Let's look at an example:
 		@"title":	@"title"
 	}];
 	NSDictionary *articleRepresentation = @{ "id": 1234, "title": "The Title" };
-	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping withSourceObject:articleRepresentation destinationObject:nil];
+	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping sourceObject:articleRepresentation destinationObject:nil];
 
 	// Configure Core Data
 	mappingTest.managedObjectContext = managedObjectStore.persistentStoreManagedObjectContext;
@@ -412,7 +412,7 @@ Let's take a look at using this expectation:
 	[entityMapping addConnectionForRelationship:@"categories" connectedBy:@{ @"categoryIDs": @"categoryID" }];
 
 	NSDictionary *articleRepresentation = @{ @"id": @(1234), @"title": @"The Title", @"category_ids": @[ @(1), @(2), @(3), @(4) ] };
-	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping withSourceObject:articleRepresentation destinationObject:nil];
+	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping sourceObject:articleRepresentation destinationObject:nil];
 
 	// Configure Core Data
 	mappingTest.managedObjectContext = managedObjectStore.persistentStoreManagedObjectContext;
