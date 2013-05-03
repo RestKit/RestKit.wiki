@@ -145,7 +145,7 @@ UIImage *image = [RKTestFixture imageWithContentsOfFixture:@"file.png"];
 
 ## Testing Object Mappings
 
-Now that we can easily access test data via the `RKTestFixture` interface, we can begin unit testing our object mappings. To do so, we'll work with the `RKMappingTest` ([API Docs](http://restkit.org/api/latest/Classes/RKMappingTest)) and `RKPropertyMappingTestExpectation` ([API Docs](http://restkit.org/api/latest/Classes/RKPropertyMappingTestExpectation)) classes. RKMappingTest provides an interface for setting expectations about how an object mapping operation should transform data at a source keyPath into a new representation on a destination keyPath.
+Now that we can easily access test data via the `RKTestFixture` interface, we can begin unit testing our object mappings. To do so, we'll work with the `RKMappingTest` ([API Docs](http://restkit.org/api/latest/Classes/RKMappingTest.html)) and `RKPropertyMappingTestExpectation` ([API Docs](http://restkit.org/api/latest/Classes/RKPropertyMappingTestExpectation.html)) classes. RKMappingTest provides an interface for setting expectations about how an object mapping operation should transform data at a source keyPath into a new representation on a destination keyPath.
 
 Let's take a look at an example:
 
