@@ -117,7 +117,7 @@ Once fixtures have been added to your testing target, we will need to determine 
 
 ### Accessing Fixtures
 
-Now that fixtures have been added to the target and we have determined the bundle identifier for the testing bundle, we are ready to begin working with the fixtures within our tests. To do so, we will work with RestKit's `RKTestFixture` class ([API Docs](http://restkit.org/api/development/Classes/RKTestFixture.html])). RKTestFixture provides a simple static interface for retrieving resources within a designated fixture bundle. To configure the interface, we'll obtain a reference to our Testing Target's bundle and set it as the fixture bundle:
+Now that fixtures have been added to the target and we have determined the bundle identifier for the testing bundle, we are ready to begin working with the fixtures within our tests. To do so, we will work with RestKit's `RKTestFixture` class ([API Docs](http://restkit.org/api/development/Classes/RKTestFixture.html)). RKTestFixture provides a simple static interface for retrieving resources within a designated fixture bundle. To configure the interface, we'll obtain a reference to our Testing Target's bundle and set it as the fixture bundle:
 
 ```objc
 // NOTE: Replace org.restkit.RKTestingExampleTests with your target's bundle identifier
