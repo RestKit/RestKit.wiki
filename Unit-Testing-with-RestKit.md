@@ -265,12 +265,7 @@ RKMappingTest is designed for extensibility. The block based expectations provid
  @param sourceKeyPath A key path on the sourceObject that should be mapped from.
  @param destinationKeyPath A key path on the destinationObject that should be mapped to.
  */
-- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath
-{
-  [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:sourceKeyPath destinationKeyPath:destinationKeyPath evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
-  	return [value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]];
-  }]];
-}
+- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath;
 
 /**
  Adds an expectation that a mapping occurred between source and destination keyPath with a value that is either an NSSet or an NSArray and has a specific number of objects in the mapped collection.
@@ -279,16 +274,32 @@ RKMappingTest is designed for extensibility. The block based expectations provid
  @param destinationKeyPath A key path on the destinationObject that should be mapped to.
  @param count The number of objects the value is expected to contain.
  */
+- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath withCount:(NSUInteger)count;
+
+@end
+```
+```objc
+@implementation RKMappingTest (RKTestingExampleExpectations)
+
+- (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath
+{
+    [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:sourceKeyPath destinationKeyPath:destinationKeyPath evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
+        return [mappedValue isKindOfClass:[NSArray class]] || [mappedValue isKindOfClass:[NSSet class]];
+    }]];
+}
+
 - (void)expectMappingFromKeyPath:(NSString *)sourceKeyPath toCollectionAtKeyPath:(NSString *)destinationKeyPath withCount:(NSUInteger)count
 {
-  [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:sourceKeyPath destinationKeyPath:destinationKeyPath evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
-  	return ([value isKindOfClass:[NSArray class]] || [value isKindOfClass:[NSSet class]]) && [(NSArray *)value count] == count;
-  }]];
+    [self addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:sourceKeyPath destinationKeyPath:destinationKeyPath evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
+        return ([mappedValue isKindOfClass:[NSArray class]] || [mappedValue isKindOfClass:[NSSet class]]) && [(NSArray *)mappedValue count] == count;
+    }]];
 }
 
 @end
+```
+```objc
 
-@implementation RKMappingTest (ExampleExpectation)
+@implementation RKArticleMappingTest (ExampleExpectation)
 
 - (void)testMappingOfTags
 {
