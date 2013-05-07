@@ -148,6 +148,16 @@ UIImage *image = [RKTestFixture imageWithContentsOfFixture:@"file.png"];
 Now that we can easily access test data via the `RKTestFixture` interface, we can begin unit testing our object mappings. To do so, we'll work with the `RKMappingTest` ([API Docs](http://restkit.org/api/latest/Classes/RKMappingTest.html)) and `RKPropertyMappingTestExpectation` ([API Docs](http://restkit.org/api/latest/Classes/RKPropertyMappingTestExpectation.html)) classes. RKMappingTest provides an interface for setting expectations about how an object mapping operation should transform data at a source keyPath into a new representation on a destination keyPath.
 
 Let's take a look at an example:
+```objc
+@interface RKArticle : NSObject
+
+@property (nonatomic, strong) NSString * title;
+@property (nonatomic, strong) NSString * author;
+@property (nonatomic, strong) NSArray * tags;
+@property (nonatomic, strong) NSDate * createdAt;
+
+@end
+```
 
 ```objc
 #import <SenTestingKit/SenTestingKit.h>
