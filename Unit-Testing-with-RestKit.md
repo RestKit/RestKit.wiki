@@ -349,7 +349,8 @@ If you are the sort of developer who conforms to the one expectation per test pa
 
 - (void)testMappingOfTags
 {
-	STAssertTrue([[self articleMappingTest] evaluateExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.tags" destinationKeyPath:@"tags" value:@[ @"RestKit", @"testing", @"tutorials" ]] error:nil], nil);
+	// We add parenthesis around the array declaration because the macro that processes this syntax is currently broken for the new objective c literals.
+	STAssertTrue([[self articleMappingTest] evaluateExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.tags" destinationKeyPath:@"tags" value:(@[ @"RestKit", @"testing", @"tutorials" ])] error:nil], nil);
 }
 
 @end
