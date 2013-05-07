@@ -384,7 +384,7 @@ Let's look at an example:
 		@"id":		@"articleID",
 		@"title":	@"title"
 	}];
-	NSDictionary *articleRepresentation = @{ "id": 1234, "title": "The Title" };
+	NSDictionary *articleRepresentation = @{ "@id": @1234, @"title": @"The Title" };
 	RKMappingTest *mappingTest = [RKMappingTest testForMapping:entityMapping sourceObject:articleRepresentation destinationObject:nil];
 
 	// Configure Core Data
