@@ -332,6 +332,7 @@ If you are the sort of developer who conforms to the one expectation per test pa
 
 - (RKMappingTest *)articleMappingTest
 {
+	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
 	RKMappingTest *articleTest = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	return articleTest;
 }
