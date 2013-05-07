@@ -332,7 +332,7 @@ If you are the sort of developer who conforms to the one expectation per test pa
 
 - (RKMappingTest *)articleMappingTest
 {
-	RKMappingTest *articleTest = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	RKMappingTest *articleTest = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	return articleTest;
 }
 
