@@ -299,7 +299,7 @@ RKMappingTest is designed for extensibility. The block based expectations provid
 ```
 ```objc
 
-@implementation RKArticleMappingTest (ExampleExpectation)
+@implementation RKArticleMappingTest
 
 - (void)testMappingOfTags
 {
