@@ -302,7 +302,7 @@ RKMappingTest is designed for extensibility. The block based expectations provid
 - (void)testMappingOfTagsWithCount
 {
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
-	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] object:parsedJSON];
+	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	
 	[test expectMappingFromKeyPath:@"article.tags" toCollectionAtKeyPath:@"tags" withCount:3];
 	STAssertTrue([test evaluate], nil);
