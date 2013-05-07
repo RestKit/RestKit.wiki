@@ -326,7 +326,17 @@ RKManagedObjectStore *managedObjectStore =
 In 0.20
 
 ```objc
-// TODO
+self.objectStore = [[RKManagedObjectStore alloc] initWithManagedObjectModel:[NSManagedObjectModel mergedModelFromBundles:nil]];
+NSString *path = [RKApplicationDataDirectory() stringByAppendingPathComponent:@"StoreFileName.sqlite"];
+[self.objectStore addSQLitePersistentStoreAtPath:path
+                          fromSeedDatabaseAtPath:nil
+                               withConfiguration:nil
+                                         options:@{
+              NSInferMappingModelAutomaticallyOption: @YES,
+        NSMigratePersistentStoresAutomaticallyOption: @YES
+     };
+                                           error:nil];
+[self.objectStore createManagedObjectContexts];
 ```
 
 ### Mapping an Object Representation Directly
