@@ -458,7 +458,7 @@ Let's take a look at using this expectation:
 	[category_4 setValue:@"Cocoa" forKey:@"title"];
 
 	// Configure an expectation for our connection
-	[mappingTest addExpectation:[RKConnectionTestExpectation expectationWithRelationshipName:@"categories" attributes:@{ @"categoryIDs": @"categoryID" } values:[NSSet setWithObjects:category_1, category_2, category_3, category_4, nil]];
+	[mappingTest addExpectation:[RKConnectionTestExpectation expectationWithRelationshipName:@"categories" attributes:@{ @"categoryIDs": @"categoryID" } value:[NSSet setWithObjects:category_1, category_2, category_3, category_4, nil]]];
 
 	BOOL success = [mappingTest evaluate];
 	STAssertTrue(success, @"Expected connection to be satisfied, but was not.")
