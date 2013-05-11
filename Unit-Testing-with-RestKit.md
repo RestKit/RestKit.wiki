@@ -576,9 +576,9 @@ Let's take a look at some example code highlighting how to work with the test fa
 - (void)testPersistenceToObjectStore
 {
 	RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
-	RKArticle *article = [RKArticle createEntity];
+	RKArticle *article = [NSEntityDescription insertNewObjectForEntityForName:@"Article" inManagedObjectContext:objectStore.mainQueueManagedObjectContext];
 	article.title = @"Whatever";
-	STAssertNoThrow([objectStore save:nil], nil);
+	STAssertNoThrow([objectStore.mainQueueManagedObjectContext saveToPersistentStore:nil], nil);
 }
 
 - (void)testIsolationOfTestCases
@@ -636,7 +636,7 @@ Out of the box, the test factory provides support for instantiating `AFHTTPClien
 	 */
 	[self defineFactory:@"Article" withBlock:^id {
 		RKManagedObjectStore *objectStore = [RKTestFactory managedObjectStore];
-		RKArticle *article = [RKArticle createEntity];
+		RKArticle *article = [NSEntityDescription insertNewObjectForEntityForName:@"Article" inManagedObjectContext:objectStore.mainQueueManagedObjectContext];
 		article.title = @"RestKit Unit Testing";
 		article.body = @"This is some great text.";
 		
