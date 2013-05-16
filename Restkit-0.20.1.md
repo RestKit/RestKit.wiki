@@ -7,7 +7,7 @@ We are very pleased to announce the immediate availability of RestKit 0.20.1. Th
 ## Release Details
 The full details of all features and fixes present in the release are available on Github…
 
-* [0.20.1 Milestone](https://github.com/RestKit/RestKit/issues?milestone=5&state=closed)
+* [0.20.1 Milestone](https://github.com/RestKit/RestKit/issues?milestone=20&state=closed)
 * [Comparison to 0.20.0](https://github.com/RestKit/RestKit/compare/0.20.0...0.20.1)
 * [Browse 0.20.1 Sources](https://github.com/RestKit/RestKit/tree/0.20.1)
 * [API Docs](http://restkit.org/api/0.20.1)
