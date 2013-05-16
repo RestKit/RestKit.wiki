@@ -1,5 +1,5 @@
 # RestKit v0.20.1 Released
-Released: **May 15, 2013**
+Released: **May 15, 2013**  
 [Install via CocoaPods](): `pod 'RestKit', '~> 0.20.1'`
 
 We are very pleased to announce the immediate availability of RestKit 0.20.1. This release builds on strengths of RestKit 0.20.0 and includes numerous bugfixes and performance improvements.
