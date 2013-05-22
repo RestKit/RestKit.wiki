@@ -371,7 +371,7 @@ Rather than configuring the request descriptor by key path, we have specified a 
 
 ### Mapping Values without Key Paths
 
-Another somewhat common mapping case where RestKit's reliance on KVC breaks down is in the mapping of raw values that have no nesting key-path. Consider for exammple the following JSON document:
+Another somewhat common mapping case where RestKit's reliance on KVC breaks down is in the mapping of raw values that have no nesting key-path. Consider for example the following JSON document:
 
 ```json
     { "user_ids": [1234, 5678] }
