@@ -369,6 +369,74 @@ RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescrip
 
 Rather than configuring the request descriptor by key path, we have specified a path pattern. This pattern is evaluated against the URL from which the response was loaded by stripping the `baseURL` string from the URL and then passing the remaining path into an instance of `RKPathMatcher`. The path matcher evaluates URL patterns to produce matches with patterns such as '/articles/:articleID', which would match against '/articles/1234' or '/articles/some-great-article'.
 
+### Mapping Values without Key Paths
+
+Another somewhat common mapping case where RestKit's reliance on KVC breaks down is in the mapping of raw values that have no nesting key-path. Consider for exammple the following JSON document:
+
+```json
+    { "user_ids": [1234, 5678] }
+```
+
+And the corresponding model:
+
+```objc
+@interface RKExampleUser : NSObject
+@property (nonatomic, strong) NSNumber *userID;
+@end
+```
+
+In this case, our JSON contains an array in which each value within the array is a value that we wish to map to the `userID` attribute. In order to perform this mapping, we make use of a special value for the source key path: `nil`. Whenever the mapping engine encounters a source key path of `nil`, it interprets the mapping as specifying that the current value is to be mapped without traversing any further down the representation. Recall that RestKit interprets arrays as collections that are to be interated and each value mapped as a nested representation -- it is this behavior, when combined with the `nil` source key path, that allows us to perform the mapping:
+
+```objc
+RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
+[userMapping addPropertyMapping:[RKAttributeMapping attributeMappingFromKeyPath:nil toKeyPath:@"userID"]];
+
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping pathPattern:nil keyPath:@"user_ids" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+[[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
+```
+
+When the mapping is performed, RestKit will fetch the value at the key-path "users" (as declared in the response descriptor) and then attempt to perform a mapping for each value in the array. In this case, since each value is an `NSNumber` there is no key-path that could possibly work -- other than `nil`. Finding an attribute mapping with a `nil` source key-path, RestKit will directly assign the value to the `userID` attribute.
+
+#### Composing Relationships with the Nil Key Path
+
+It is also worth noting that the `nil` source key path can also be useful when mapping relationships. There are times when a JSON document may contain non-nested values that you wish to compose a relationship from. Consider the following JSON:
+
+```json
+    { "first_name": "Example", "last_name": "McUser", "city": "New York City", "state": "New York", "zip": 10038 }
+```
+
+and the corresponding models:
+
+```objc
+@interface RKExampleAddress : NSObject
+@property (nonatomic, copy) NSString *city;
+@property (nonatomic, copy) NSString *state;
+@property (nonatomic, copy) NSNumber *zipCode;
+@end
+
+@interface RKExampleUser : NSObject
+@property (nonatomic, copy) NSString *firstName;
+@property (nonatomic, copy) NSString *lastName;
+@property (nonatomic, strong) RKExampleAddress *address;
+@end
+```
+
+Notice that we have a flat JSON structure, but wish to construct two models from this JSON. Let's take a look at the mapping configuration:
+
+```objc
+RKObjectMapping *addressMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
+[addressMapping addAttributeMappingsFromDictionary:@{ @"city": @"city", @"state": @"state", @"zip": @"zipCode" }];
+
+RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
+[userMapping addAttributeMappingsFromDictionary:@{ @"first_name": @"firstName", @"last_name": @"lastName" }];
+[userMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:nil toKeyPath:@"address"]];
+
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping pathPattern:nil keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+[[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
+```
+
+Notice the use of the `nil` source key path in the construction of the `RKRelationshipMapping`. Because the source key is `nil`, all of the key-paths within the `addressMapping` are evaluated against the original JSON representation, but the mapped `RKExampleAddress` object is assigned to the `address` property on the parent `RKExampleAddress`.
+
 ### Core Data
 
 Until now we have focused on transient objects within RestKit. For many applications transient objects are completely the right choice --
