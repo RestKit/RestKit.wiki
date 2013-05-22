@@ -1,6 +1,6 @@
 # Object Mapping
 
-This document details the design of object mapping in RestKit as of version 0.20.0-pre2.
+This document details the design of object mapping in RestKit as of version 0.20.1
 
 ## Object Mapping Overview
 
@@ -275,7 +275,7 @@ mapping and assign the mapped collection back to the destination property.
 
 Until now we have been concerned with loading remote object representations into our applications and mapping them into local objects. RestKit also supports
 an object mapping powered mechanism for parameterizing and serializing local objects for submission back to your backend system for processing. This facility
-is provided by the `RKObjectParameterization` class. It is important to note that serialization is just another object mapping operation -- it leverages the same core
+is provided by the [`RKObjectParameterization`](http://restkit.org/api/latest/Classes/RKObjectParameterization.html) class. It is important to note that serialization is just another object mapping operation -- it leverages the same core
 engine that is used to map parsed objects into local domain objects. The fundamental difference is that the target output of a serialization operation is an 
 `NSMutableDictionary`. The attributes and relationships of your local domain objects are mapped into an intermediate dictionary implementation so that they can
 then be run through an encoder to produce URL Form Encoded or JSON data to be sent in the body of the request.
