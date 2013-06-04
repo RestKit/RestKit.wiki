@@ -334,7 +334,7 @@ NSString *path = [RKApplicationDataDirectory() stringByAppendingPathComponent:@"
                                          options:@{
               NSInferMappingModelAutomaticallyOption: @YES,
         NSMigratePersistentStoresAutomaticallyOption: @YES
-     };
+     }
                                            error:nil];
 [self.objectStore createManagedObjectContexts];
 ```
