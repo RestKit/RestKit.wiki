@@ -2,7 +2,7 @@
 Released: **June 4, 2013**  
 [Install via CocoaPods](): `pod 'RestKit', '~> 0.20.2'`
 
-We are very pleased to announce the immediate availability of RestKit 0.20.2. This release fixes a number of bugs that were present in 0.20.1
+We are very pleased to announce the immediate availability of RestKit 0.20.2. This release fixes a number of bugs that were present in [[RestKit 0.20.1]]
 
 ## Release Details
 The full details of all features and fixes present in the release are available on Github…
