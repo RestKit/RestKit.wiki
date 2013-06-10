@@ -424,7 +424,7 @@ and the corresponding models:
 Notice that we have a flat JSON structure, but wish to construct two models from this JSON. Let's take a look at the mapping configuration:
 
 ```objc
-RKObjectMapping *addressMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
+RKObjectMapping *addressMapping = [RKObjectMapping mappingForClass:[RKExampleAddress class]];
 [addressMapping addAttributeMappingsFromDictionary:@{ @"city": @"city", @"state": @"state", @"zip": @"zipCode" }];
 
 RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
