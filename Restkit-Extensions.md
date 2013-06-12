@@ -11,3 +11,4 @@ There are a number of official and third-party extension libraries available for
 ## Third Party
 
 * [LaneKit](https://github.com/larryaasen/LaneKit) - A Ruby commandline tool for generating models and associated mappings for use with RestKit.
+* [RKBSONSerialization](https://github.com/paulmelnikow/RKBSONSerialization) - A RestKit [BSON][http://bsonspec.org/] serialization implementation using [ObjCMongoDB][https://github.com/paulmelnikow/ObjCMongoDB]
