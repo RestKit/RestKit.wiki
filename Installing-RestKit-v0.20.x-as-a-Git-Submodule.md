@@ -51,7 +51,6 @@ Once the Target Dependency has been configured, you now need to link the RestKit
 Select the RestKit static libraries appropriate for your configuration. The appropriate libraries to select depends on the platform (iOS or OS X) you are targeting:
 
 * **libRestKit.a** - RestKit for iOS static library
-* **RestKit.framework** - RestKit for OS X framework
 
 ![Select RestKit Static Libraries](https://github.com/RestKit/RestKit/raw/development/Docs/Images/Installation/07_Add_RestKit_Static_Libraries.png)
 
