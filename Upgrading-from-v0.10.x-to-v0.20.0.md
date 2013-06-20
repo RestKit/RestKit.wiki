@@ -34,7 +34,7 @@ RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
 in 0.20:
 
 ```objc
-    RKObjectManager* objectManager = [RKObjectManager managerWithBaseURLString:url];
+    RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:[NSURL URLWithString:url]];
     [objectManager.HTTPClient setDefaultHeader:@"X-Custom-Header" value:@"foobar"];
 ```
 
