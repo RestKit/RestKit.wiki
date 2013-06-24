@@ -695,7 +695,7 @@ RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescrip
 [dynamicMapping setObjectMapping:girlMapping whenValueOfKeyPath:@"type" isEqualTo:@"Girl"];
 
 // Option 2: Configure the dynamic mapping via a block
-[dynamicMapping setObjectMappingForRepresentationBlock:RKObjectMapping *^(id representation) {
+[dynamicMapping setObjectMappingForRepresentationBlock:^RKObjectMapping *(id representation) {
     if ([[representation valueForKey:@"type"] isEqualToString:@"Boy"]) {
         return boyMapping;
     } else if ([[representation valueForKey:@"type"] isEqualToString:@"Girl"]) {
