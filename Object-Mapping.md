@@ -429,7 +429,7 @@ RKObjectMapping *addressMapping = [RKObjectMapping mappingForClass:[RKExampleAdd
 
 RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
 [userMapping addAttributeMappingsFromDictionary:@{ @"first_name": @"firstName", @"last_name": @"lastName" }];
-[userMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:nil toKeyPath:@"address"]];
+[userMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:nil toKeyPath:@"address" withMapping:addressMapping]];
 
 RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping pathPattern:nil keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 [[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
