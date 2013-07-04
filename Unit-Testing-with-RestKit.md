@@ -193,9 +193,9 @@ Let's take a look at an example:
 	id parsedJSON = [RKTestFixture parsedObjectWithContentsOfFixture:@"article.json"];
 	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title"]];
-	STAssertTrue([test evaluate]);
+	STAssertTrue([test evaluate], @"The title has not been set up!");
 	// or
-	STAssertNoThrow([test verify]);
+	STAssertNoThrow([test verify], @"The title has not been set up!");
 }
 
 @end
