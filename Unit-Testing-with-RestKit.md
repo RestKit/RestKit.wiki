@@ -474,7 +474,7 @@ Let's take a look at an example, again using our article.json fixture:
 ```objc
 - (void)testArticleObjectRequestOperation
 {
-	RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:@"/article.json" statusCodes:[NSIndexSet indexSetWithIndex:200]];
+	RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:@"/article.json" keyPath:nil statusCodes:[NSIndexSet indexSetWithIndex:200]];
 	NSURL *URL = [NSURL URLWithString:@"http://localhost:4567/article.json"];
 	NSURLRequest *request = [NSURLRequest requestWithURL:URL];
 	RKObjectRequestOperation *requestOperation = [[RKObjectRequestOperation alloc] initWithRequest:request responseDescriptors:@[ responseDescriptor ]];
