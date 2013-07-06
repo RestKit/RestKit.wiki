@@ -482,7 +482,7 @@ Let's take a look at an example, again using our article.json fixture:
 	[requestOperation start];
 	[requestOperation waitUntilFinished];	
 	STAssertTrue(requestOperation.HTTPRequestOperation.response.statusCode == 200, @"Expected 200 response");
-	STAssertEquals([requestOperation.mappingResult count], 1, @"Expected to load one article");
+	STAssertEquals([requestOperation.mappingResult count], (NSUInteger)1, @"Expected to load one article");
 }
 ```
 
