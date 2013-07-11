@@ -721,7 +721,7 @@ This can be useful to filter out unwanted information deep within an object grap
 RestKit supports the use of key-value validation at mapping time. This permits a number of helpful additions to your
 workflow. Using KVC validation, you can:
 
-1. Reject inappropriate values coming back from the server.
+1. Reject inappropriate values coming back from the server (note that for Core Data the entire object must be rejected from being saved and support must be enabled using the [`discardsInvalidObjectsOnInsert`](http://restkit.org/api/latest/Classes/RKEntityMapping.html#//api/name/discardsInvalidObjectsOnInsert) property)
 1. Perform custom transformations of values returned from the server.
 1. Fail out the mapping operation using custom logic.
 
