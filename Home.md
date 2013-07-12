@@ -34,6 +34,7 @@ RestKit 0.20 is currently in pre-release and will be the final release series pr
 * [[Authoring Documentation]]
 
 ## Version History
+* [[RestKit 0.20.3]] - Released July 12, 2013
 * [[RestKit 0.20.2]] - Released June 4, 2013
 * [[RestKit 0.20.1]] - Released May 15, 2013
 * [[RestKit 0.20.0]] - Released March 20, 2013
