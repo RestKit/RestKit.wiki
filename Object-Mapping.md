@@ -1,5 +1,3 @@
-# Object Mapping
-
 This document details the design of object mapping in RestKit as of version 0.20.1
 
 ## Object Mapping Overview
