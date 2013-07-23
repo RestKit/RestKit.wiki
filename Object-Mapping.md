@@ -733,13 +733,13 @@ Let's take a look at how you can leverage key-value validation to perform the ab
 @implementation Article
 - (BOOL)validateTitle:(id *)ioValue error:(NSError **)outError {
     // Force the title to uppercase
-    *ioValue = [(NSString*)ioValue uppercaseString];
+    *ioValue = [(NSString*)*ioValue uppercaseString];
     return YES;
 }
 
 - (BOOL)validateArticleID:(id *)ioValue error:(NSError **)outError {
     // Reject an article ID of zero. By returning NO, we refused the assignment and the value will not be set
-    if ([(NSNumber*)ioValue intValue] == 0) {
+    if ([(NSNumber*)*ioValue intValue] == 0) {
         return NO;
     }
     
@@ -748,7 +748,7 @@ Let's take a look at how you can leverage key-value validation to perform the ab
  
 - (BOOL)validateBody:(id *)ioValue error:(NSError **)outError {
     // If the body is blank, return NO and fail out the operation.
-    if ([(NSString*)ioValue length] == 0) {
+    if ([(NSString*)*ioValue length] == 0) {
         *outError = [NSError errorWithDomain:RKRestKitErrorDomain code:RKObjectMapperErrorUnmappableContent userInfo:nil];
         return NO;
     }
