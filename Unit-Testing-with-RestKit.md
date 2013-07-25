@@ -397,7 +397,11 @@ Let's look at an example:
 	// Let the test perform the mapping
 	[mappingTest performMapping];
 
-	STAssertEquals(article, mappingTest.destinationObject, @"Expected to match the Article, but did not");
+	//Generate objects for comparison - have to be pulled like this, because STAssertEqualsObjects calls isEqual: 
+	//on the objects, and NSManagedObject's isEqual: does not hash its attributes for comparison
+	id object1 = [article valueForKey:@"articleID"];
+	id object2 = [mappingTest.destinationObject valueForKey:@"articleID"];
+	STAssertEqualsObjects(object1, object2, @"Expected to match the Article, but did not");
 }
 ```
 
