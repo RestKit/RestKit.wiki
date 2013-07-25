@@ -763,6 +763,8 @@ is a pointer to a pointer of the object reference that will be assigned to attri
 being assigned to anything that we want. If we return NO from the function, the assignment will not take place. We can also return NO
 and construct an error object and set the `outError`. This will cause mapping to fail and the error will bubble back up the RestKit stack.
 
+> __Edit:__ while this is true, a side effect of the way RestKit maps values means that the property validation methods will only be called when the source and destination objects are of the same class. Practically speaking, this means you can't use this mechanism to convert an `NSString *` into a `UIColor *`, for example.
+
 Look at the NSKeyValueCoding.h and search the web for more info about key-value validation in general.
 
 ## Class Hierarchy
