@@ -613,6 +613,8 @@ Out of the box, the test factory provides support for instantiating `AFHTTPClien
  */
 + (RKArticle *)article;
 
++ (void)load;
+
 @end
 
 @implementation RKTestFactory (AppExtensions)
