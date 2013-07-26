@@ -601,6 +601,9 @@ Let's take a look at some example code highlighting how to work with the test fa
 Out of the box, the test factory provides support for instantiating `AFHTTPClient`, `RKObjectManager`, and `RKManagedObjectStore` instances for you. During tear down, all shared singletons are disposed of. This provides adequate management of the RestKit framework level state, but what about your application's own data model concepts? To make things easy, RestKit provides a few optional callbacks into the factory for the application developer. Let's take a look at some more code:
 
 ```objc
+#import <RestKit/Testing.h>
+#import "RKArticle.h"
+#import "RKUser.h"
 @interface RKTestFactory (AppExtensions)
 
 /**
@@ -622,7 +625,7 @@ Out of the box, the test factory provides support for instantiating `AFHTTPClien
 	// Or set logging levels for your tests
 	RKLogConfigureByName("RestKit/ObjectMapping", RKLogLevelDebug);
 	
-	[self setSetUpBlock:^{
+	[self setSetupBlock:^{
 		// Maybe clear the cache between tests?
 		[RKTestFactory clearCacheDirectory];
 	}];
