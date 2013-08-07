@@ -1,7 +1,7 @@
 Writing Documentation
 =====================
 
-RestKit utilizes the excellent [Appledoc](http://www.gentlebytes.com/home/appledocapp/) utility from [Gentle Bytes](http://www.gentlebytes.com/). 
+RestKit utilizes the excellent [Appledoc](http://gentlebytes.com/appledoc/) utility from [Gentle Bytes](http://www.gentlebytes.com/). 
 Appledoc provides a commandline utility for parsing and generating documentation from Objective-C code in HTML and DocSet format. This HTML can be
 published to the Web and installed directly within Xcode. 
 
