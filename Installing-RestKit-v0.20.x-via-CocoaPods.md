@@ -59,6 +59,24 @@ Open your project's precompiled header file within Xcode. This file is generally
 #import <CoreData/CoreData.h>
 ```
 
+In case you still get errors and the Build fails, follow the following steps:
+1. In the Project Navigator on the left in your Xcode, click on the name of the project. 
+2. Click on the name of your app in the 'Targets' header.
+3. Click on the 'Build Phases' tab.
+4. Expand the 'Link Binary With Libraries' and make sure you've added the following list of frameworks in case they are already not their in the list:
+
+* MobileCoreServices.framework
+* Security.framework
+* CFNetwork.framework
+* SystemConfiguration.framework
+* CoreData.framework
+* UIKit.framework
+* Foundation.framework
+* CoreGraphics.framework 
+
+5. Build and Run.
+
+
 ## Troubleshooting
 
 If you run into any issues with a CocoaPods based installation out of the box the most likely cause is that project or target contains configuration that is overriding the settings provided via CocoaPods. CocoaPods works by adding a `.xcconfig` file that contains configuration aggregated from the Pods you have installed. If you augment these configuration settings within your target, you have to be sure to include the `$(inherited)` value to pick up the values provided by CocoaPods.
