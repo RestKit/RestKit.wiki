@@ -60,21 +60,24 @@ Open your project's precompiled header file within Xcode. This file is generally
 ```
 
 In case you still get errors and the Build fails, follow the following steps:
-1. In the Project Navigator on the left in your Xcode, click on the name of the project. 
-2. Click on the name of your app in the 'Targets' header.
-3. Click on the 'Build Phases' tab.
-4. Expand the 'Link Binary With Libraries' and make sure you've added the following list of frameworks in case they are already not their in the list:
 
-* MobileCoreServices.framework
-* Security.framework
-* CFNetwork.framework
-* SystemConfiguration.framework
-* CoreData.framework
-* UIKit.framework
-* Foundation.framework
-* CoreGraphics.framework 
+<ol>
+<li> In the Project Navigator on the left in your Xcode, click on the name of the project. </li>
+<li> Click on the name of your app in the 'Targets' header. </li>
+<li> Click on the 'Build Phases' tab. </li>
+<li> Expand the 'Link Binary With Libraries' and make sure you've added the following list of frameworks in case they are already not their in the list:</li>
 
-5. Build and Run.
+<ul>
+<li> MobileCoreServices.framework </li>
+<li> Security.framework </li>
+<li> CFNetwork.framework </li>
+<li> SystemConfiguration.framework </li>
+<li> CoreData.framework </li>
+<li> UIKit.framework </li>
+<li> Foundation.framework </li>
+<li> CoreGraphics.framework </li>
+</ul> 
+</ol>
 
 
 ## Troubleshooting
