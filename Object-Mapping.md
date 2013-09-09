@@ -35,7 +35,7 @@ class to hold this data that looks like the following:
     @property (nonatomic, copy) NSString* title;
     @property (nonatomic, copy) NSString* body;
     @property (nonatomic, copy) NSString* author;
-    @property (nonatomic, strong) NSDate*   publicationDate;
+    @property (nonatomic) NSDate*   publicationDate;
 @end
 ```
 
@@ -233,8 +233,8 @@ We also need to change `author` property type in `Article` from `NSString*` to `
 @interface Article : NSObject
     @property (nonatomic, copy) NSString* title;
     @property (nonatomic, copy) NSString* body;
-    @property (nonatomic, strong) Author* author;
-    @property (nonatomic, strong) NSDate* publicationDate;
+    @property (nonatomic) Author* author;
+    @property (nonatomic) NSDate* publicationDate;
 @end
 ```
 
@@ -379,7 +379,7 @@ And the corresponding model:
 
 ```objc
 @interface RKExampleUser : NSObject
-@property (nonatomic, strong) NSNumber *userID;
+@property (nonatomic) NSNumber *userID;
 @end
 ```
 
@@ -415,7 +415,7 @@ and the corresponding models:
 @interface RKExampleUser : NSObject
 @property (nonatomic, copy) NSString *firstName;
 @property (nonatomic, copy) NSString *lastName;
-@property (nonatomic, strong) RKExampleAddress *address;
+@property (nonatomic) RKExampleAddress *address;
 @end
 ```
 
