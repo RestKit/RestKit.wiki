@@ -1,4 +1,4 @@
-This document details the design of object mapping in RestKit as of version 0.20.1
+This document details the design of object mapping in RestKit as of version 0.21.0
 
 ## Object Mapping Overview
 
@@ -130,9 +130,13 @@ From this example, it should now be clear that object mapping can be thought of 
 
 Now that we have established a foundation for the basics of object mapping, we can explore the remaining portions of the system. We'll examine various use-cases of object mapping in turn with brief discussion and code samples.
 
-### Type Transformation
+### Value Transformation
 
-One of the notable features of object mapping is that it infers a great deal of information about your intentions by leveraging the dynamic features of the Objective-C runtime. RestKit will examine the source and destination types of your attribute at mapping time and perform a variety of type transformations for you. This feature eliminates a great deal of glue code that you would otherwise have to write if you were assigning a parsed data structure to your object model manually. The following table enumerates a number of available transformations from a source type to a destination type that are automatically applied when you define an attribute mapping:
+One of the notable features of object mapping is that it infers a great deal of information about your intentions by leveraging the dynamic features of the Objective-C runtime. RestKit will examine the source and destination types of your attribute at mapping time and perform a variety of type transformations for you. This feature eliminates a great deal of glue code that you would otherwise have to write if you were assigning a parsed data structure to your object model manually. 
+
+Value Transformation is performed by a separate, but tightly integrated library called [RKValueTransformers](https://github.com/RestKit/RKValueTransformers). RKValueTransformers provides a simple, generalized architecture for handling transformations that commonly occur as data is transformed between representations. The core of the system is a protocol called `RKValueTransforming` which can be adopted by any object that wishes to act as a value transformer. 
+
+RKValueTransformers is a "batteries included" library that ships with a rich set of transformers that covers the most common transformation tasks encountered when interacting with a RESTful web services API. The following table enumerates a number of available transformations that are built into RKValueTransformers and are thus automatically applied any time you define an attribute mapping:
 
 <table>
     <tr style="font-weight: bold;">
@@ -143,7 +147,7 @@ One of the notable features of object mapping is that it infers a great deal of 
     <tr>
         <td>NSString</td>
         <td>NSDate</td>
-        <td>NSString values are mapped to NSDate properties by applying the date format strings from the RKObjectMapping instance.</td>
+        <td>NSString values are mapped to NSDate properties via `NSFormatter` or `NSDateFormatter` transformers.</td>
     </tr>
     <tr>
         <td>NSString</td>
@@ -196,6 +200,49 @@ One of the notable features of object mapping is that it infers a great deal of 
         <td>Any mappable value can be mapped to an NSString property if the object responds to the stringValue selector. This works for NSNumbers, etc.</td>
     </tr>
 </table>
+
+All of these default transformers are described in detail in the [README.md](https://github.com/RestKit/RKValueTransformers) on the [RKValueTransformers Github page](https://github.com/RestKit/RKValueTransformers).
+
+#### Customizing Value Transformation
+
+In addition to the default value transformers, you can manually configure a transformer to perform any sort of transformation that your application may need. Each `RKPropertyMapping` (the abstract superclass of `RKAttributeMapping` and `RKPropertyMapping`) declares a `valueTransformer` property. By default, this property is set to a copy of `[RKValueTransformer defaultValueTransformer]` but can be set to any object that conforms to the `RKValueTransforming` protocol.
+
+To facilitate the easy creation of new value transformers RKValueTransformers includes the `RKBlockValueTransformer` class, which provides an interface for implementing a new value transformer using Objective-C blocks. Implementing a new transformer is simple: you only need to implement the transformation itself and optionally provide a validation routine, which lets RKValueTransformers know what type of data your transformer can work with.
+
+Let's take a look at a simple example transformer implementation. The following code implements a new value transformer that transforms an `NSString` value into a new `NSString` representation in which all characters have been converted into uppercase:
+
+```objc
+RKValueTransformer *uppercaseStringTransformer = [RKBlockValueTransformer valueTransformerWithValidationBlock:^BOOL(__unsafe_unretained Class sourceClass, __unsafe_unretained Class destinationClass) {
+        // We transform a `NSString` into another `NSString`
+        return ([sourceClass isSubclassOfClass:[NSString class]] && [destinationClass isSubclassOfClass:[NSURL class]]);
+    } transformationBlock:^BOOL(id inputValue, __autoreleasing id *outputValue, Class outputValueClass, NSError *__autoreleasing *error) {
+        // Validate the input and output
+        RKValueTransformerTestInputValueIsKindOfClass(inputValue, [NSString class], error);
+        RKValueTransformerTestOutputValueClassIsSubclassOfClass(outputValueClass, [NSString class], error);
+
+        // Perform the transformation
+        *outputValue = [(NSString *)inputValue uppercaseString];
+        return YES;
+    }];
+```
+
+This compact bit of code implements the `RKValueTransforming` protocol and constructs a value transformer that ensures that its input and output types are correct before proceeding with the transformation. This ensures that RKValueTransformers will never crash your application in the event it encounters data of an unexpected data while applying transformers.
+
+Once a value transformer has been declared, it can be plugged directly into a specific `RKPropertyMapping` or registered as a default value transformer for use across your entire application:
+
+```objc
+// All our article titles are IN UPPERCASE
+RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Article class]];
+RKAttributeMapping *titleMapping = [RKAttributeMapping attributeMappingFromKeyPath:@"title" toKeyPath:@"title"];
+titleMapping.valueTransformer = uppercaseStringTransformer;
+
+// We want all our strings to be IN UPPERCASE
+[[RKValueTransformer defaultValueTransformer] addValueTransformer:uppercaseStringTransformer];
+```
+
+Now, obviously the above example of transforming strings into uppercase strings is a bit contrived. More realistic implementations of value transformers include transforming strings and numbers into database specific types (such as a `BSONObjectID` for MongoDB) or into non-Foundation types (such as a `CLLocation` representations of geographic coordinate data), transforming between numeric values and enumerated types, or performing transparant encryption or compression during mapping.
+
+For a more concrete example of how to implement and work with a custom value transformer implementation take a look at [RKCLLocationValueTransformer](https://github.com/RestKit/RKCLLocationValueTransformer), which provides support for mapping to and from `CLLocation` objects that can be used with MapKit.
 
 ### Relationships
 
