@@ -1,3 +1,7 @@
+**Deprecated in v0.21.0**
+
+> This document details date and time transformation API's that were deprecated in RestKit v0.21.0. Please consult the Object Mapping document in the [Transforming Date and Time Representations](https://github.com/RestKit/RestKit/wiki/Object-Mapping#transforming-date-and-time-representations) subsection of the Value Transformation reference for information about working with RKValueTransformers instead.
+
 RestKit is capable of parsing string representations containing dates and times
 and mapping them into local NSDate attributes as well as serializing local NSDate
 properties into strings for transport over HTTP. This document details the specifics
