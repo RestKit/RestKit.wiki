@@ -203,6 +203,18 @@ RKValueTransformers is a "batteries included" library that ships with a rich set
 
 All of these default transformers are described in detail in the [README.md](https://github.com/RestKit/RKValueTransformers) on the [RKValueTransformers Github page](https://github.com/RestKit/RKValueTransformers).
 
+#### Transforming Date and Time Representations
+
+One of the most common types of value transformation encountered by an application that exchanges data in the JSON format is the conversion between date and time representations, as JSON does not have a native date type. RestKit and RKValueTransformers view this problem as a subset of the large value transformation landscape and thus handle it using the RKValueTransformers architecture.
+
+When date and time data is transmitted via JSON it is typically represented either a numeric value (such as the number of seconds since the epoch) or encoded within a string in a standard format (such as ISO-8601). On the Cocoa side of things, date and time data is represented using the `NSDate` class and is converted between `NSString` and `NSDate` representations via the `NSDateFormatter` class. 
+
+To reconcile these facts and present a simple, uniform interface for value transformation, RKValueTransformers simply makes all `NSDateFormatter` objects conform to the `RKValueTransforming` protocol. This means that any interface that accepts an `id<RKValueTransforming>` input value will accept **any** `NSDateFormatter` object. 
+
+The default value transformer (available via `[RKValueTransformer defaultValueTransformer]`) contains several pre-configured `NSDateFormatter` instances and you are free to register more, remove the existing instances, or reorder them via the `RKCompoundValueTransformer` API's. An `RKCompoundValueTransformer` is simply a value transformer that encapsulated an arbitrary number of underlying value transformers and attempts to transformer an input value using each one in turn. This means that any `NSString` <-> `NSDate` value transformer registered with the default transformer will be given an opportunity to transform an input string into a date. If it fails, the next transformer in the stack is given a chance to try. This has the side-effect of ensuring that the `NSDateFormatter` instances (which are notoriously expensive to construct and mutate) used to process your data are cached across objet mapping operations.
+
+While `NSDateFormatter` is integrated into the RKValueTransformers architecture and is available to use it is important to realize that it is internally considered only as a value transformer that has expressed the ability to handle transformations between `NSDate` and `NSString` representations. This means that you can implement your own `NSString` to `NSDate` transformation routines that do not use `NSDateFormatter` at all.
+
 #### Customizing Value Transformation
 
 In addition to the default value transformers, you can manually configure a transformer to perform any sort of transformation that your application may need. Each `RKPropertyMapping` (the abstract superclass of `RKAttributeMapping` and `RKPropertyMapping`) declares a `valueTransformer` property. By default, this property is set to a copy of `[RKValueTransformer defaultValueTransformer]` but can be set to any object that conforms to the `RKValueTransforming` protocol.
