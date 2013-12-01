@@ -56,7 +56,7 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
     @"publication_date": @"publicationDate"
 }];
 
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:nil keyPath:@"articles" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping method:RKRequestMethodAny pathPattern:nil keyPath:@"articles" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 ```
 
 Let's consider what we've done here. In the first line, we created an instance of `RKObjectMapping` defining a mapping for the `Article` class. We then configured the mapping to define rules for transforming data within the parsed payload to attributes on an instance of `Article`. Finally, we constructed a response descriptor specifying that the `articleMapping` is to be used whenever a response is encountered in the 2xx (Successful) status code range and the deserialized response document contains an object representation or array of object representations at the `@"articles"` key path. 
