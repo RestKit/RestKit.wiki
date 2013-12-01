@@ -74,7 +74,7 @@ Now that we have configured our object mapping and response descriptor, we can l
         @"publication_date": @"publicationDate"
     }];
 
-    RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:nil keyPath:@"articles" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+    RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping method:RKRequestMethodAny pathPattern:nil keyPath:@"articles" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
     
     NSURL *URL = [NSURL URLWithString:@"http://restkit.org/articles"];
     NSURLRequest *request = [NSURLRequest requestWithURL:URL];
@@ -319,6 +319,7 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
                                                                              withMapping:authorMapping]];
 
 RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping
+                                                                                        method:RKRequestMethodAny
                                                                                    pathPattern:nil
                                                                                        keyPath:@"articles"
                                                                                    statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
@@ -345,7 +346,7 @@ RKObjectMapping* articleRequestMapping = [RKObjectMapping requestMapping ]; // S
 [articleRequestMapping addAttributeMappingsFromArray:@[ @"name", @"body", @"publicationDate" ]];
 
 // Now configure the request descriptor
-RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:articleRequestMapping objectClass:[Article class] rootKeyPath:@"article"];
+RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:articleRequestMapping objectClass:[Article class] rootKeyPath:@"article" method:RKRequestMethodAny];
 ```
 
 We have now built an object mapping that can take our local `Article` objects and turn them back into `NSMutableDictionary` instances and 
@@ -419,7 +420,7 @@ RKObjectMapping* articleMapping = [RKObjectMapping mappingForClass:[Article clas
     @"publication_date": @"publicationDate"
 }];
 
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping pathPattern:@"/articles" keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:articleMapping method:RKRequestMethodAny pathPattern:@"/articles" keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 
 [[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
 ```
@@ -448,7 +449,7 @@ In this case, our JSON contains an array in which each value within the array is
 RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser class]];
 [userMapping addPropertyMapping:[RKAttributeMapping attributeMappingFromKeyPath:nil toKeyPath:@"userID"]];
 
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping pathPattern:nil keyPath:@"user_ids" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping method:RKRequestMethodAny pathPattern:nil keyPath:@"user_ids" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 [[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
 ```
 
@@ -488,7 +489,7 @@ RKObjectMapping *userMapping = [RKObjectMapping mappingForClass:[RKExampleUser c
 [userMapping addAttributeMappingsFromDictionary:@{ @"first_name": @"firstName", @"last_name": @"lastName" }];
 [userMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:nil toKeyPath:@"address" withMapping:addressMapping]];
 
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping pathPattern:nil keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:userMapping method:RKRequestMethodAny pathPattern:nil keyPath:nil statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 [[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
 ```
 
@@ -744,7 +745,7 @@ RKDynamicMapping* dynamicMapping = [RKDynamicMapping new];
 [girlMapping addPropertyMapping:[RKRelationshipMapping relationshipMappingFromKeyPath:@"friends" toKeyPath:@"friends" withMapping:dynamicMapping]];
 
 // Connect a response descriptor for our dynamic mapping
-RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:dynamicMapping pathPattern:nil keyPath:@"people" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
+RKResponseDescriptor *responseDescriptor = [RKResponseDescriptor responseDescriptorWithMapping:dynamicMapping method:RKRequestMethodAny pathPattern:nil keyPath:@"people" statusCodes:RKStatusCodeIndexSetForClass(RKStatusCodeClassSuccessful)];
 [[RKObjectManager sharedManager] addResponseDescriptor:responseDescriptor];
 
 // Option 1: Configure the dynamic mapping via matchers
@@ -937,7 +938,7 @@ user.lastName = @"Watters";
 RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[NSDictionary class] ];
 [mapping addAttributeMappingsFromArray:@[ @"firstName", @"lastName"] ];
 
-RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:mapping objectClass:[User class] rootKeyPath:@"user"];
+RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:mapping objectClass:[User class] rootKeyPath:@"user" method:RKRequestMethodAny];
 NSError* error;
 NSDictionary *parameters = [RKObjectParameterization parametersWithObject:object requestDescriptor:requestDescriptor error:&error];
 
