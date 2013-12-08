@@ -343,7 +343,7 @@ Enough theory, let's take a look at how we configure object parameterization. Wh
 ```objc
 // Configure a request mapping for our Article class. We want to send back title, body, and publicationDate
 RKObjectMapping* articleRequestMapping = [RKObjectMapping requestMapping ]; // Shortcut for [RKObjectMapping mappingForClass:[NSMutableDictionary class] ]
-[articleRequestMapping addAttributeMappingsFromArray:@[ @"name", @"body", @"publicationDate" ]];
+[articleRequestMapping addAttributeMappingsFromArray:@[ @"title", @"body", @"publicationDate" ]];
 
 // Now configure the request descriptor
 RKRequestDescriptor *requestDescriptor = [RKRequestDescriptor requestDescriptorWithMapping:articleRequestMapping objectClass:[Article class] rootKeyPath:@"article" method:RKRequestMethodAny];
