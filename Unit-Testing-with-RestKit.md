@@ -231,10 +231,10 @@ Let's examine another example:
 	RKMappingTest *test = [RKMappingTest testForMapping:[self articleMapping] sourceObject:parsedJSON destinationObject:nil];
 	
 	// Use a block to create arbitrary expectations
-	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"author.title" destinationKeyPath:@"title" evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
-            NSString *title = (NSString *)value;
+	[test addExpectation:[RKPropertyMappingTestExpectation expectationWithSourceKeyPath:@"article.title" destinationKeyPath:@"title" evaluationBlock:^BOOL(RKPropertyMappingTestExpectation *expectation, RKPropertyMapping *mapping, id mappedValue, NSError **error) {
+            NSString *title = (NSString *)mappedValue;
             return [title hasPrefix:@"RestKit"];
-    }];
+    }]];
 	STAssertTrue([test evaluate], nil);
 }
 
