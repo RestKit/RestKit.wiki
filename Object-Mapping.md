@@ -809,7 +809,7 @@ Let's take a look at how you can leverage key-value validation to perform the ab
 - (BOOL)validateBody:(id *)ioValue error:(NSError **)outError {
     // If the body is blank, return NO and fail out the operation.
     if ([(NSString*)*ioValue length] == 0) {
-        *outError = [NSError errorWithDomain:RKRestKitErrorDomain code:RKObjectMapperErrorUnmappableContent userInfo:nil];
+        *outError = [NSError errorWithDomain:RKErrorDomain code:RKObjectMapperErrorUnmappableContent userInfo:nil];
         return NO;
     }
     
