@@ -535,9 +535,9 @@ interface & implementation, then configure a managed object mapping:
 
 @implementation Article
 // We use @dynamic for the properties in Core Data
+@dynamic articleID;
 @dynamic title;
 @dynamic body;
-@dynamic author;
 @dynamic publicationDate;
 @end
 
