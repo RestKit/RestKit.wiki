@@ -1,6 +1,6 @@
 # RestKit v0.20.3 Released
 Released: **July 12, 2013**  
-[Install via CocoaPods](): `pod 'RestKit', '~> 0.20.3'`
+[Install via CocoaPods](): `pod 'RestKit', '~> 0.20.3'` 
 
 We are very pleased to announce the immediate availability of RestKit 0.20.3. This was a quick release that focused on fixing several high priority bugs and introduced several new feature enhancements in the network layer.
 
