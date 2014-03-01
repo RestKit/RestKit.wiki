@@ -2,10 +2,6 @@
 
 RestKit is a framework for iOS and Mac OS X providing network access to RESTful HTTP web services, a powerful object mapping engine, and integration with Apple's Core Data framework for local persistence of objects existing in a remote backend system. 
 
-## RestKit v0.20
-
-RestKit 0.20 is currently in pre-release and will be the final release series prior to 1.0. The release includes numerous backwards incompatible API changes. Major revisions to the documentation and content of this wiki are in progress in preparation for the final release. Some pages may be incomplete. Please bear with us while we get the house in order.
-
 ## Getting Started
 * [[Installing RestKit v0.20.x via Cocoapods]]
 * [[Installing RestKit v0.20.x as a Git Submodule]]
