@@ -857,7 +857,7 @@ The currently available result coercions are:
 - **[RKRouter](http://restkit.org/api/latest/Classes/RKRouter.html)** - Responsible for generating `NSURL` objects for accessing remote representations of objects. Capable of generating a URL by interpolating property values into a string. For example, a path of "/articles/:articleID" when applied to an Article object with a `articleID` property
 with the value 12345, would generate "/articles/12345". The object router is used to generate resource paths when getObject, postObject, putObject and deleteObject
 are invoked.
-- **[RKErrorMessage](http://restkit.org/api/latest/Classes/RKErrorMessage)** - A simple class providing for the mapping of server-side error messages back to `NSError` objects. Contains a single `errorMessage` property. When an
+- **[RKErrorMessage](http://restkit.org/api/latest/Classes/RKErrorMessage.html)** - A simple class providing for the mapping of server-side error messages back to `NSError` objects. Contains a single `errorMessage` property. When an
 `RKObjectManager` is initialized, response descriptors with the "error" and "errors" keyPaths and mappings to RKErrorMessage are registered. This
 provides out of the box mapping support for simple error messages. The mappings can be removed or replaced by the developer to handle more advanced error return values,
 such as containing a server side error code or other metadata.
