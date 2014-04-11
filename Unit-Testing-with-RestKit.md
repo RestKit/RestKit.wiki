@@ -378,6 +378,10 @@ Let's look at an example:
 - (void)testManagedObjectIdentification
 {
 	RKManagedObjectStore *managedObjectStore = [RKTestFactory managedObjectStore];
+        NSError *error = nil;
+        [managedObjectStore addInMemoryPersistentStore:&error];
+        [managedObjectStore createManagedObjectContexts];
+
 	RKEntityMapping *entityMapping = [RKEntityMapping mappingForEntityForName:@"Article" inManagedObjectStore:managedObjectStore];
 	entityMapping.identificationAttributes = @[ @"articleID" ];
 	[entityMapping addAttributeMappingsFromDictionary:@{
