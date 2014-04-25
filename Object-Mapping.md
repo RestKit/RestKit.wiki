@@ -217,7 +217,7 @@ While `NSDateFormatter` is integrated into the RKValueTransformers architecture 
 
 #### Customizing Value Transformation
 
-In addition to the default value transformers, you can manually configure a transformer to perform any sort of transformation that your application may need. Each `RKPropertyMapping` (the abstract superclass of `RKAttributeMapping` and `RKPropertyMapping`) declares a `valueTransformer` property. By default, this property is set to a copy of `[RKValueTransformer defaultValueTransformer]` but can be set to any object that conforms to the `RKValueTransforming` protocol.
+In addition to the default value transformers, you can manually configure a transformer to perform any sort of transformation that your application may need. Each `RKPropertyMapping` (the abstract superclass of `RKAttributeMapping` and `RKRelationshipMapping`) declares a `valueTransformer` property. By default, this property is set to a copy of `[RKValueTransformer defaultValueTransformer]` but can be set to any object that conforms to the `RKValueTransforming` protocol.
 
 To facilitate the easy creation of new value transformers RKValueTransformers includes the `RKBlockValueTransformer` class, which provides an interface for implementing a new value transformer using Objective-C blocks. Implementing a new transformer is simple: you only need to implement the transformation itself and optionally provide a validation routine, which lets RKValueTransformers know what type of data your transformer can work with.
 
