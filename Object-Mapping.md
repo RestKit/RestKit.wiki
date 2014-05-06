@@ -905,8 +905,8 @@ NSManagedObjectModel *managedObjectModel = [[[NSManagedObjectModel alloc] initWi
 RKManagedObjectStore *managedObjectStore = [[RKManagedObjectStore alloc] initWithManagedObjectModel:managedObjectModel];
 objectManager.managedObjectStore = managedObjectStore;
 NSError *error;
-[objectManager addSQLitePersistentStoreAtPath:[RKApplicationDataDirectory() stringByAppendingPathComponent:@"MyApp.sqlite"] fromSeedDatabaseAtPath:nil withConfiguration:nil options:nil error:&error];
-objectManager.managedObjectStore = objectStore;
+[managedObjectStore addSQLitePersistentStoreAtPath:[RKApplicationDataDirectory() stringByAppendingPathComponent:@"MyApp.sqlite"] fromSeedDatabaseAtPath:nil withConfiguration:nil options:nil error:&error];
+objectManager.managedObjectStore = managedObjectStore;
 
 RKManagedObjectMapping* articleMapping = [RKManagedObjectMapping mappingForClass:[Article class] ];
 [articleMapping addAttributeMappingsFromDictionary:@{
