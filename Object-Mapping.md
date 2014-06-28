@@ -567,6 +567,46 @@ understand how to uniquely identify your objects and perform intelligent updates
 to look up an existing object instance by one or more attributes and map updates onto that object instance. If you do not specify a 
 value for `identificationAttributes`, then you will get new objects created every time you trigger object mapping.
 
+#### Connecting Non-Nested Relationships Using Foreign Keys
+
+JSON attributes are sometimes foreign key identifiers to existing Core Data entities, such as entities obtained by a separate `RKObjectRequestOperation`. RestKit provides a method to map to an entity using a foreign key identifier.  Consider the following JSON:
+
+```json
+{ "cities": [
+      { "cityID": 1, "cityName": "Chicago" },
+      { "cityID": 2, "cityName": "New York" }],
+  "users": [
+      { "userID":101, "userName": "Jeff", "cityID": 1 },
+      { "userID":102, "userName": "Mary", "cityID": 2 },
+      { "userID":103, "userName": "Sam",  "cityID": 1 }]
+}
+ 
+```
+
+and the corresponding models where `User` has an relationship to `City`:
+
+```objc
+@interface City: NSManagedObject
+    @property (nonatomic, retain) NSNumber* cityID;
+    @property (nonatomic, retain) NSString* cityName;
+@end
+
+@interface User: NSManagedObject
+    @property (nonatomic, retain) NSNumber* userID;
+    @property (nonatomic, retain) NSString* userName;
+    @property (nonatomic, retain) NSNumber* cityID;
+    @property (nonatomic, retain) City* city;
+@end
+```
+
+To connect the `User` entity to the `City` entity referenced by `cityID` property, you do the following after creating the `RKEntityMapping` for the `User`:
+
+```objc
+[userMapping addConnectionForRelationship:@"city" connectedBy:@{@"cityID": @"cityID"}];
+```
+
+The relationship value `@"city"` specifies the relationship object or name of the relationship object that is to be connected.  The `connectedBy:` parameter is an `NSDictionary` mapping the `User` attribute to the `City` attribute.  Since the attribute names are identical, the `connectedBy:` parameter can be specified by an `NSString`, i.e. `@"cityID"`.
+
 ### Handling Multiple Root Objects in Core Data Post/Put
 
 Sometimes when performing a PUT or POST with a `NSManagedObject` using `RKObjectManager`, you want to receive more than just the original object in response from the server. For example, your JSON may look like the following if you were using primary keys to build relationships:
