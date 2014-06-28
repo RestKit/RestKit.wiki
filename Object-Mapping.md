@@ -583,7 +583,7 @@ JSON attributes are sometimes foreign key identifiers to existing Core Data enti
  
 ```
 
-and the corresponding models where `User` has an relationship to `City`:
+and the corresponding models where `User` has a Core Data relationship to `City`:
 
 ```objc
 @interface City: NSManagedObject
@@ -605,7 +605,7 @@ To connect the `User` entity to the `City` entity referenced by `cityID` propert
 [userMapping addConnectionForRelationship:@"city" connectedBy:@{@"cityID": @"cityID"}];
 ```
 
-The relationship value `@"city"` specifies the relationship object or name of the relationship object that is to be connected.  The `connectedBy:` parameter is an `NSDictionary` mapping the `User` attribute to the `City` attribute.  Since the attribute names are identical, the `connectedBy:` parameter can be specified by an `NSString`, i.e. `@"cityID"`.
+The relationship value `@"city"` specifies the relationship object or name of the relationship object that is to be connected.  The `connectedBy:` parameter is an `NSDictionary` mapping the `User` attribute to the `City` attribute.  Since the attribute names are identical, the `connectedBy:` parameter can be also specified by an `NSString`, i.e. `@"cityID"`.
 
 ### Handling Multiple Root Objects in Core Data Post/Put
 
