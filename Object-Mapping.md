@@ -676,7 +676,7 @@ RKObjectMapping* mapping = [RKObjectMapping mappingForClass:[User class] ];
 [mapping addAttributeMappingFromKeyOfRepresentationToAttribute:@"username"];
 [mapping addAttributeMappingsFromDictionary:@{
     @"(username).email": @"email",
-    @"(username).favorite_animal": "favoriteAnimal"
+    @"(username).favorite_animal": @"favoriteAnimal"
 }];
 ```
 
