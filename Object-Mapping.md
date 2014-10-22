@@ -247,6 +247,7 @@ Once a value transformer has been declared, it can be plugged directly into a sp
 RKObjectMapping *mapping = [RKObjectMapping mappingForClass:[Article class]];
 RKAttributeMapping *titleMapping = [RKAttributeMapping attributeMappingFromKeyPath:@"title" toKeyPath:@"title"];
 titleMapping.valueTransformer = uppercaseStringTransformer;
+[mapping addPropertyMapping:titleMapping]
 
 // We want all our strings to be IN UPPERCASE
 [[RKValueTransformer defaultValueTransformer] addValueTransformer:uppercaseStringTransformer];
