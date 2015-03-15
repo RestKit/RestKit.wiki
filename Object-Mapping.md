@@ -939,7 +939,7 @@ RKObjectRelationshipMapping* articleCommentsMapping = [RKRelationshipMapping rel
 ### Configuring a Core Data Object Mapping
 ```objc
 #import <RestKit/RestKit.h>
-#import <RestKit/CoreData/CoreData.h>
+#import <RestKit/CoreData.h>
 
 RKObjectManager* objectManager = [RKObjectManager managerWithBaseURL:[NSURL URLWithString:@"http://restkit.org"]];
 NSManagedObjectModel *managedObjectModel = [[[NSManagedObjectModel alloc] initWithContentsOfURL:modelURL] mutableCopy];
