@@ -30,6 +30,14 @@ RestKit is a framework for iOS and Mac OS X providing network access to RESTful 
 * [[Authoring Documentation]]
 
 ## Version History
+* [RestKit 0.24.1](https://github.com/RestKit/RestKit/releases/tag/v0.24.1) - Released Apr 3, 2015
+* [RestKit 0.24.0](https://github.com/RestKit/RestKit/releases/tag/v0.24.0) - Released Nov 21, 2014
+* [RestKit 0.23.3](https://github.com/RestKit/RestKit/releases/tag/v0.23.3) - Released Aug 16, 2014
+* [RestKit 0.23.2](https://github.com/RestKit/RestKit/releases/tag/v0.23.2) - Released Jul 16, 2014
+* [RestKit 0.23.1](https://github.com/RestKit/RestKit/releases/tag/v0.23.1) - Released Apr 23, 2014
+* [RestKit 0.23.0](https://github.com/RestKit/RestKit/releases/tag/v0.23.0) - Released Apr 23, 2014
+* [RestKit 0.22.0](https://github.com/RestKit/RestKit/releases/tag/v0.22.0) - Released Nov 15, 2013
+* [RestKit 0.21.0](https://github.com/RestKit/RestKit/releases/tag/v0.21.0) - Released Sep 28, 2013
 * [[RestKit 0.20.3]] - Released July 12, 2013
 * [[RestKit 0.20.2]] - Released June 4, 2013
 * [[RestKit 0.20.1]] - Released May 15, 2013
