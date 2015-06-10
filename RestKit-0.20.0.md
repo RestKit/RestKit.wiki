@@ -1,5 +1,5 @@
 # RestKit 0.20.0 
-Release Date: **To Be Determined**
+Release Date: Mar 20, 2013
 
 RestKit 0.20.0 includes significant improvements across the entire project code base. This document details the changes made during the release cycle.
 
