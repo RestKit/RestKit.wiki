@@ -253,7 +253,7 @@ titleMapping.valueTransformer = uppercaseStringTransformer;
 [[RKValueTransformer defaultValueTransformer] addValueTransformer:uppercaseStringTransformer];
 ```
 
-Now, obviously the above example of transforming strings into uppercase strings is a bit contrived. More realistic implementations of value transformers include transforming strings and numbers into database specific types (such as a `BSONObjectID` for MongoDB) or into non-Foundation types (such as a `CLLocation` representations of geographic coordinate data), transforming between numeric values and enumerated types, or performing transparant encryption or compression during mapping.
+Now, obviously the above example of transforming strings into uppercase strings is a bit contrived. More realistic implementations of value transformers include transforming strings and numbers into database specific types (such as a `BSONObjectID` for MongoDB) or into non-Foundation types (such as a `CLLocation` representations of geographic coordinate data), transforming between numeric values and enumerated types, or performing transparant encryption or compression during mapping. An example of RKValueTransformer from NSString to NS_ENUM can be found on the wiki at [RKValueTransformer NS_ENUM Example](https://github.com/RestKit/RestKit/wiki/RKValueTransformer-Example%3A-Mapping-NSString-to-NS_ENUM)
 
 For a more concrete example of how to implement and work with a custom value transformer implementation take a look at [RKCLLocationValueTransformer](https://github.com/RestKit/RKCLLocationValueTransformer), which provides support for mapping to and from `CLLocation` objects that can be used with MapKit.
 
