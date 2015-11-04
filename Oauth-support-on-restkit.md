@@ -3,7 +3,7 @@ The sample iOS application for client authorization with OAuth 2 authentication 
 The strategy used there is to wrap the request inside of the authorization.  The authorization checks the currency of the OAuth2 authorization token.  Finding the token current, it tries the request and checks the return status.  Finding the token expired, or finding a 401 status return from the request, it will refresh the authorization token and try the request one more time.
 
 Here is the meat of the `OACSAuthOpRK` class:
-```
+```objective-c
 - (void)queueOpWith:(NSString*)authToken callback:(void (^)())callback
 {
     [self.objectManager.HTTPClient setDefaultHeader:@"Authorization" value:[NSString stringWithFormat:@"Bearer %@", authToken]];
@@ -32,7 +32,7 @@ Here is the meat of the `OACSAuthOpRK` class:
 ```
 
 The retry logic in the `OACSAuthClient` class is as follows:
-```
+```objective-c
 - (void)authorizedOp:(id<AuthOp>)op
            onSuccess:(void (^)())success
            onFailure:(void (^)(NSString *))failure
